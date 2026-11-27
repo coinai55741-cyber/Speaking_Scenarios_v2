@@ -7,3 +7,7 @@ hf_space_asr/__pycache__/
 *.pyc
 *.psd
 
+# Old duplicate build copy (archived 2026-11-27) and Clip Studio art sources
+dist/
+*.clip
+
