@@ -28,7 +28,7 @@
 * **卡片內容**：
   * 標題：`口說生活短句`
   * 說明：「從問候、吃飯、上課與活動句開始，把短句變成日常能用的話。」
-  * 圖片：`./assets/area-life-situations.png`
+  * 圖片：`./assets/area-life-situations.webp`
   * 按鈕狀態：`<button class="start-learning-btn is-disabled" disabled>即將推出</button>`
 * **製作規劃**：
   1. 規劃生活短句分類（問候、用餐、課堂、校園活動）。
@@ -40,7 +40,7 @@
 * **所在位置**：`app.js` (`scenarios` 陣列註解區，Line 55-68)
 * **卡片內容**：
   * 標題：`逛街吃飯記`
-  * 圖片：`./assets/scenario-shopping-food.png`
+  * 圖片：`./assets/scenario-shopping-food.webp`
   * 說明：「和同學出門逛街，到了中午去吃飯，練習在餐廳用客語表達需求。」
   * 原始設定流程：
     1. 先說：明天我要跟同學去逛街。
@@ -56,7 +56,7 @@
 * **所在位置**：`app.js` (`scenarios` 陣列註解區，Line 69-83)
 * **卡片內容**：
   * 標題：`阿明的一天`
-  * 圖片：`./assets/scenario-aming-day.png`
+  * 圖片：`./assets/scenario-aming-day.webp`
   * 說明：「看著早上、白天和晚上的圖片，照順序說出阿明一天的安排。」
   * 原始設定流程：
     1. 先練：你每天早上幾點起床？

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "GenSekiGothic2TW";
-  src: url("./assets/fonts/GenSekiGothic2TW-R.otf") format("opentype");
+  src: url("./assets/fonts/GenSekiGothic2TW-R-subset.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "GenSekiGothic2TW";
-  src: url("./assets/fonts/GenSekiGothic2TW-B.otf") format("opentype");
+  src: url("./assets/fonts/GenSekiGothic2TW-B-subset.woff2") format("woff2");
   font-weight: 700 900;
   font-style: normal;
   font-display: swap;
@@ -194,15 +194,15 @@ select,
 
 .scene-intro,
 .scene-layer:not(.scene-teaching-b):not(.scene-map):not(.scene-mission) {
-  background-image: url("assets/scene-game-1-2/intro-school-friends.png");
+  background-image: url("assets/scene-game-1-2/intro-school-friends.webp");
 }
 
 .scene-teaching-b {
-  background-image: url("assets/scene-game-1-2/teaching-house-arrival-v3.png");
+  background-image: url("assets/scene-game-1-2/teaching-house-arrival-v3.webp");
 }
 
 .scene-mission {
-  background-image: url("assets/scene-game-1-2/mission1-phone-transport-ui-safe-clean.png");
+  background-image: url("assets/scene-game-1-2/mission1-phone-transport-ui-safe-clean.webp");
   background-position: center;
 }
 

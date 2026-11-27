@@ -1119,7 +1119,7 @@ const QUIZ=(()=>{
 
 /* ── 即時辨識取票服務。空白 = 毋開口說考驗 ──
    跑 asr_server.js 以後，改做 "http://localhost:8788/ticket" */
-const ASR_URL = (window.location.hostname === "localhost" && window.location.port === "8788") ? "http://localhost:8788/token" : "/api/realtime-ticket";
+const ASR_URL = (window.location.hostname === "localhost" && window.location.port === "8788") ? "http://localhost:8788/ticket" : "/api/realtime-ticket";
 
 /* ===== 即時辨識：跟等唸完，同已知答案逐字比對 ===== */
 /* ASR_URL 空白就完全毋會動著，遊戲同原本一模一樣 */

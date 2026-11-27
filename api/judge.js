@@ -7,8 +7,50 @@
  * 金鑰安全隔離於後端 .env。
  */
 
+// ---------------------------------------------------------------------------
+// 防濫用：只接受本站與本機開發的請求、限制提示詞長度、每個 IP 每分鐘次數上限
+// ALLOWED_ORIGINS 環境變數可額外加入網域（逗號分隔，例如 https://example.com）
+// ---------------------------------------------------------------------------
+// 情境闖關（chain-quest）的 userPrompt 會帶多輪對話歷程，上限需保留餘裕
+const MAX_SYSTEM_PROMPT_CHARS = 30000;
+const MAX_USER_PROMPT_CHARS = 12000;
+const RATE_LIMIT_PER_MINUTE = 20;
+const rateBuckets = new Map();
+
+function isAllowedOrigin(req) {
+  const origin = String(req.headers.origin || "").trim();
+  if (!origin) return false;
+  let host;
+  try {
+    host = new URL(origin).hostname;
+  } catch (e) {
+    return false;
+  }
+  if (host === "localhost" || host === "127.0.0.1") return true;
+  if (host === "speaking-scenarios-v2.vercel.app") return true;
+  if (/^speaking-scenarios-v2-[a-z0-9-]+\.vercel\.app$/.test(host)) return true;
+  const extra = String(process.env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((v) => v.trim().replace(/\/$/, ""))
+    .filter(Boolean);
+  return extra.includes(origin.replace(/\/$/, ""));
+}
+
+function isRateLimitedIp(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip) || [];
+  const recent = bucket.filter((t) => now - t < 60000);
+  recent.push(now);
+  rateBuckets.set(ip, recent);
+  if (rateBuckets.size > 5000) rateBuckets.clear();
+  return recent.length > RATE_LIMIT_PER_MINUTE;
+}
+
 function json(res, statusCode, payload) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const origin = res.__allowedOrigin;
+  res.setHeader("Access-Control-Allow-Origin", origin || "https://speaking-scenarios-v2.vercel.app");
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -269,10 +311,10 @@ async function callGemini(apiKey, models, systemPrompt, userPrompt) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), Math.min(12000, remaining));
     try {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
       const geminiRes = await fetch(geminiUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         signal: controller.signal,
         body: JSON.stringify({
           contents: [
@@ -362,7 +404,14 @@ function resolveLlmConfig() {
 module.exports = async function handler(req, res) {
   loadEnv();
 
+  const originOk = isAllowedOrigin(req);
+  if (originOk) res.__allowedOrigin = req.headers.origin;
+
   if (req.method === "OPTIONS") {
+    if (!originOk) {
+      json(res, 403, { ok: false, error: "Origin not allowed" });
+      return;
+    }
     json(res, 204, { ok: true });
     return;
   }
@@ -386,9 +435,28 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  if (!originOk) {
+    json(res, 403, { ok: false, error: "Origin not allowed" });
+    return;
+  }
+
+  if (isRateLimitedIp(req)) {
+    json(res, 429, { ok: false, isRateLimited: true, error: "請求太頻繁，請稍後再試。" });
+    return;
+  }
+
   try {
     const body = await readBody(req);
     const { systemPrompt, userPrompt } = body;
+
+    if (typeof systemPrompt !== "string" || typeof userPrompt !== "string" || !userPrompt.trim()) {
+      json(res, 400, { ok: false, error: "缺少 systemPrompt 或 userPrompt。" });
+      return;
+    }
+    if (systemPrompt.length > MAX_SYSTEM_PROMPT_CHARS || userPrompt.length > MAX_USER_PROMPT_CHARS) {
+      json(res, 413, { ok: false, error: "提示詞過長。" });
+      return;
+    }
 
     // 判斷模型提供者 (目前僅 Gemini；Claude 由 ENABLE_CLAUDE 控制)
     const { apiKey, primaryModel, endpoint, isClaude, isGemini } = resolveLlmConfig();
@@ -476,10 +544,12 @@ module.exports = async function handler(req, res) {
     });
   } catch (error) {
     const isRateLimited = error.message?.includes("429") || error.message?.includes("ResourceExhausted") || error.message?.includes("quota") || error.message?.includes("high demand") || error.message?.includes("503");
+    // 上游錯誤細節只寫進伺服器紀錄，不回傳給瀏覽器
+    console.error("[judge] LLM error:", error.message);
     json(res, isRateLimited ? 429 : 500, {
       ok: false,
       isRateLimited: !!isRateLimited,
-      error: error.message || "LLM 評估伺服器處理異常"
+      error: isRateLimited ? "AI 評審目前忙碌，請稍後再試。" : "AI 評審暫時無法使用。"
     });
   }
 };

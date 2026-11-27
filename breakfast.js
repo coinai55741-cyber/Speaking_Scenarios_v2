@@ -1,11 +1,11 @@
 const foods = [
-  { chinese: "白飯", hakka: "飯", pinyin: "fan", image: "./assets/lesson-1-vocab-rice.png", alt: "一碗白飯" },
-  { chinese: "荷包蛋", hakka: "卵包", pinyin: "lonˋ bauˊ", image: "./assets/lesson-1-vocab-egg.png", alt: "一盤荷包蛋" },
-  { chinese: "蘿蔔糕", hakka: "蘿蔔粄", pinyin: "loˇ ped banˋ", image: "./assets/lesson-1-vocab-radish-cake.png", alt: "一盤蘿蔔糕" },
-  { chinese: "豬肉包", hakka: "豬肉包仔", pinyin: "zuˊ ngiugˋ bauˊ eˋ", image: "./assets/lesson-1-vocab-pork-bun.png", alt: "一顆豬肉包" },
-  { chinese: "豆漿", hakka: "豆乳", pinyin: "teu nen", image: "./assets/lesson-1-vocab-soy-milk.png", alt: "一杯豆漿" },
-  { chinese: "麵包", hakka: "麵包", pinyin: "mien bauˊ", image: "./assets/lesson-1-vocab-bread.png", alt: "兩片麵包" },
-  { chinese: "牛奶", hakka: "牛乳", pinyin: "ngiuˇ nen", image: "./assets/lesson-1-vocab-milk.png", alt: "一杯牛奶和一瓶牛奶" }
+  { chinese: "白飯", hakka: "飯", pinyin: "fan", image: "./assets/lesson-1-vocab-rice.webp", alt: "一碗白飯" },
+  { chinese: "荷包蛋", hakka: "卵包", pinyin: "lonˋ bauˊ", image: "./assets/lesson-1-vocab-egg.webp", alt: "一盤荷包蛋" },
+  { chinese: "蘿蔔糕", hakka: "蘿蔔粄", pinyin: "loˇ ped banˋ", image: "./assets/lesson-1-vocab-radish-cake.webp", alt: "一盤蘿蔔糕" },
+  { chinese: "豬肉包", hakka: "豬肉包仔", pinyin: "zuˊ ngiugˋ bauˊ eˋ", image: "./assets/lesson-1-vocab-pork-bun.webp", alt: "一顆豬肉包" },
+  { chinese: "豆漿", hakka: "豆乳", pinyin: "teu nen", image: "./assets/lesson-1-vocab-soy-milk.webp", alt: "一杯豆漿" },
+  { chinese: "麵包", hakka: "麵包", pinyin: "mien bauˊ", image: "./assets/lesson-1-vocab-bread.webp", alt: "兩片麵包" },
+  { chinese: "牛奶", hakka: "牛乳", pinyin: "ngiuˇ nen", image: "./assets/lesson-1-vocab-milk.webp", alt: "一杯牛奶和一瓶牛奶" }
 ];
 
 const questions = [
@@ -13,7 +13,7 @@ const questions = [
   { type: "看圖選拼音", title: "這係麼个？", prompt: "請看拼音，選出正確的早餐圖卡。", answer: "卵包", field: "hakka", food: "卵包", hint: "再試著念看看喔！", playMode: "scene" },
   { type: "看圖選拼音", title: "這係麼个？", prompt: "請看拼音，選出正確的早餐圖卡。", answer: "蘿蔔粄", field: "hakka", food: "蘿蔔粄", hint: "再試著念看看喔！", playMode: "scene" },
   { type: "看圖選拼音", title: "這係麼个？", prompt: "請看拼音，選出正確的早餐圖卡。", answer: "豆乳", field: "hakka", food: "豆乳", hint: "再試著念看看喔！", playMode: "scene" },
-  { type: "綜合挑戰", title: "𠊎好食麼个？", prompt: "阿公：「𠊎好食mien bauˊ，也愛啉ngiuˇ nen。」", answer: ["麵包", "牛乳"], field: "hakka", choiceMode: "image", image: "./assets/lesson-1-question-grandpa-breakfast.png", alt: "阿公和小孩在早餐情境中思考吃什麼", hint: "再試著念看看喔！" }
+  { type: "綜合挑戰", title: "𠊎好食麼个？", prompt: "阿公：「𠊎好食mien bauˊ，也愛啉ngiuˇ nen。」", answer: ["麵包", "牛乳"], field: "hakka", choiceMode: "image", image: "./assets/lesson-1-question-grandpa-breakfast.webp", alt: "阿公和小孩在早餐情境中思考吃什麼", hint: "再試著念看看喔！" }
 ];
 
 const LESSON_QUESTIONS = {
@@ -1200,7 +1200,7 @@ function renderSceneStage(question, selectedChoice = null) {
   const pictures = targetFoods.map(food => `<img src="${food.image}" alt="${food.alt}">`).join("");
   els.imageStage.innerHTML = `
     <div class="breakfast-scene">
-      <img class="scene-bg" src="./assets/lesson-1-breakfast-game-scene.png?v=20260909-table" alt="早餐廚房與桌面">
+      <img class="scene-bg" src="./assets/lesson-1-breakfast-game-scene.webp?v=20260909-table" alt="早餐廚房與桌面">
       <div class="scene-question hakka-font" lang="hak">${question.title}</div>
       <div class="table-foods" aria-label="看圖說出食物名稱">${pictures}</div>
     </div>`;

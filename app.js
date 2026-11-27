@@ -14,7 +14,7 @@ const scenarios = [
     id: "holiday",
     title: "休假日",
     artClass: "art-holiday",
-    image: "./assets/holiday-task-1-invite.png",
+    image: "./assets/holiday-task-1-invite.webp",
     description: "到公園走走，和朋友一起活動，練習用客語說出休假日看到的事情。",
     flow: [
       "先說：下午要不要一起去打籃球？",
@@ -27,7 +27,7 @@ const scenarios = [
     id: "scene-game-1-2",
     title: "你家在哪",
     artClass: "art-home",
-    image: "./assets/scene-game-1-2/intro-school-friends.png",
+    image: "./assets/scene-game-1-2/intro-school-friends.webp",
     description: "放學後大家討論要去誰家玩，聽一聽、問一問，完成任務吧！",
     flow: [
       "先聽同學討論要去哪裡。",
@@ -56,7 +56,7 @@ const scenarios = [
     id: "shopping-food",
     title: "逛街吃飯記",
     artClass: "art-food",
-    image: "./assets/scenario-shopping-food.png",
+    image: "./assets/scenario-shopping-food.webp",
     description: "和同學出門逛街，到了中午去吃飯，練習在餐廳用客語表達需求。",
     disabled: true,
     flow: [
@@ -70,7 +70,7 @@ const scenarios = [
     id: "aming-day",
     title: "阿明的一天",
     artClass: "art-day",
-    image: "./assets/scenario-aming-day.png",
+    image: "./assets/scenario-aming-day.webp",
     description: "看著早上、白天和晚上的圖片，照順序說出阿明一天的安排。",
     disabled: true,
     flow: [
@@ -137,63 +137,63 @@ const participationVoteGroups = [
     title: "1. 基礎內容",
     value: "基礎學習",
     description: "先補強常用詞、聽辨與短句口說。",
-    image: "./assets/area-basic-learning.png",
+    image: "./assets/area-basic-learning.webp",
     children: [
       {
         title: "口說詞彙卡",
         value: "基礎學習｜口說詞彙卡",
         description: "聽音跟讀，累積生活對話基本功。",
-        image: "./assets/area-basic-learning.png",
+        image: "./assets/area-basic-learning.webp",
         children: [
-          { title: "客語互動場景", value: "口說詞彙卡｜客語互動場景", description: "觀察場景，點選物件進行詞語互動。", image: "./assets/vocabulary-card-primary-scene.png" },
-          { title: "戶外教學趣", value: "口說詞彙卡｜戶外教學趣", description: "聽示範，跟著說出客庄詞語。", image: "./assets/lesson-card-2-outdoor-learning.png" },
-          { title: "拼音磚", value: "口說詞彙卡｜拼音磚", description: "生詞拼音與口說複誦，點亮燈籠解鎖圖卡。", image: "./assets/vocabulary-card-middle-tiles.png" },
-          { title: "課文朗誦", value: "口說詞彙卡｜課文朗誦", description: "課文短句朗讀評測，挑戰逐字對齊命中率。", image: "./assets/scenario-picture-book-reading.png" }
+          { title: "客語互動場景", value: "口說詞彙卡｜客語互動場景", description: "觀察場景，點選物件進行詞語互動。", image: "./assets/vocabulary-card-primary-scene.webp" },
+          { title: "戶外教學趣", value: "口說詞彙卡｜戶外教學趣", description: "聽示範，跟著說出客庄詞語。", image: "./assets/lesson-card-2-outdoor-learning.webp" },
+          { title: "拼音磚", value: "口說詞彙卡｜拼音磚", description: "生詞拼音與口說複誦，點亮燈籠解鎖圖卡。", image: "./assets/vocabulary-card-middle-tiles.webp" },
+          { title: "課文朗誦", value: "口說詞彙卡｜課文朗誦", description: "課文短句朗讀評測，挑戰逐字對齊命中率。", image: "./assets/scenario-picture-book-reading.webp" }
         ]
       },
-      { title: "聽音辨字", value: "基礎學習｜聽音辨字", description: "聽客語原音，練習辨識與輸入。", image: "./assets/area-basic-learning2.png" },
-      { title: "口說生活短句", value: "基礎學習｜口說生活短句", description: "從問候、吃飯、上課等短句開始。", image: "./assets/area-life-situations.png" }
+      { title: "聽音辨字", value: "基礎學習｜聽音辨字", description: "聽客語原音，練習辨識與輸入。", image: "./assets/area-basic-learning2.webp" },
+      { title: "口說生活短句", value: "基礎學習｜口說生活短句", description: "從問候、吃飯、上課等短句開始。", image: "./assets/area-life-situations.webp" }
     ]
   },
   {
     title: "2. 課堂互動測驗",
     value: "課堂互動測驗",
     description: "想要更多課堂裡能直接玩的互動測驗。",
-    image: "./assets/area-classroom-quiz.png",
+    image: "./assets/area-classroom-quiz.webp",
     children: [
-      { title: "單元快問快答", value: "課堂互動測驗｜單元快問快答", description: "聽題、看圖、開口說出正確應答。", image: "./assets/area-classroom-quiz.png" },
-      { title: "繪本朗讀", value: "課堂互動測驗｜繪本朗讀", description: "看課文朗讀，聽自己的聲音再練習。", image: "./assets/scenario-picture-book-reading.png" }
+      { title: "單元快問快答", value: "課堂互動測驗｜單元快問快答", description: "聽題、看圖、開口說出正確應答。", image: "./assets/area-classroom-quiz.webp" },
+      { title: "繪本朗讀", value: "課堂互動測驗｜繪本朗讀", description: "看課文朗讀，聽自己的聲音再練習。", image: "./assets/scenario-picture-book-reading.webp" }
     ]
   },
   {
     title: "3. 客語認證模擬評分",
     value: "客語認證模擬評分",
     description: "想要更多口說評量與認證練習。",
-    image: "./assets/test-card-learning.png",
+    image: "./assets/test-card-learning.webp",
     children: [
-      { title: "分級測驗", value: "客語認證模擬評分｜分級測驗", description: "限時口說作答，查看發音與內容回饋。", image: "./assets/test-card-learning.png" }
+      { title: "分級測驗", value: "客語認證模擬評分｜分級測驗", description: "限時口說作答，查看發音與內容回饋。", image: "./assets/test-card-learning.webp" }
     ]
   },
   {
     title: "4. 情境遊戲",
     value: "情境遊戲",
     description: "想要更多生活任務與遊戲式情境。",
-    image: "./assets/holiday-task-1-invite.png",
+    image: "./assets/holiday-task-1-invite.webp",
     children: [
-      { title: "休假日", value: "情境遊戲｜休假日", description: "邀請朋友活動，看圖說出發生的事。", image: "./assets/holiday-task-1-invite.png" },
-      { title: "你家在哪", value: "情境遊戲｜你家在哪", description: "問朋友怎麼來，完成前往任務。", image: "./assets/scene-game-1-2/intro-school-friends.png" },
+      { title: "休假日", value: "情境遊戲｜休假日", description: "邀請朋友活動，看圖說出發生的事。", image: "./assets/holiday-task-1-invite.webp" },
+      { title: "你家在哪", value: "情境遊戲｜你家在哪", description: "問朋友怎麼來，完成前往任務。", image: "./assets/scene-game-1-2/intro-school-friends.webp" },
       {
         title: "連鎖生活任務",
         value: "情境遊戲｜連鎖生活任務",
         description: "多步驟生活情境，練習連續對話。",
         image: "./assets/zoo_chain.jpg",
         children: [
-          { title: "動物園連鎖", value: "連鎖生活任務｜動物園連鎖", description: "購票、驗票、問路與展區互動。", image: "./chain-quest-prototype/assets/zoo-ticket-booth.png" },
-          { title: "客家美食點餐", value: "連鎖生活任務｜客家美食點餐", description: "點餐、客製化需求與結帳評價。", image: "./chain-quest-prototype/assets/food-counter-order.png" },
-          { title: "校外教學打包", value: "連鎖生活任務｜校外教學打包", description: "整理背包，準備出發。", image: "./chain-quest-prototype/assets/field-trip-room-ready.png" },
-          { title: "搭車與街頭問路", value: "連鎖生活任務｜搭車與街頭問路", description: "問公車路線，確認站牌與方向。", image: "./chain-quest-prototype/assets/bus-ask-passerby.png" },
-          { title: "健康中心求助", value: "連鎖生活任務｜健康中心求助", description: "說明身體不適，聽護理師叮嚀。", image: "./chain-quest-prototype/assets/health-room-empty.png" },
-          { title: "今日天氣與出門穿搭", value: "連鎖生活任務｜今日天氣與出門穿搭", description: "觀察天氣，選擇合適穿搭。", image: "./chain-quest-prototype/assets/weather-choose-clothes.png" }
+          { title: "動物園連鎖", value: "連鎖生活任務｜動物園連鎖", description: "購票、驗票、問路與展區互動。", image: "./chain-quest-prototype/assets/zoo-ticket-booth.webp" },
+          { title: "客家美食點餐", value: "連鎖生活任務｜客家美食點餐", description: "點餐、客製化需求與結帳評價。", image: "./chain-quest-prototype/assets/food-counter-order.webp" },
+          { title: "校外教學打包", value: "連鎖生活任務｜校外教學打包", description: "整理背包，準備出發。", image: "./chain-quest-prototype/assets/field-trip-room-ready.webp" },
+          { title: "搭車與街頭問路", value: "連鎖生活任務｜搭車與街頭問路", description: "問公車路線，確認站牌與方向。", image: "./chain-quest-prototype/assets/bus-ask-passerby.webp" },
+          { title: "健康中心求助", value: "連鎖生活任務｜健康中心求助", description: "說明身體不適，聽護理師叮嚀。", image: "./chain-quest-prototype/assets/health-room-empty.webp" },
+          { title: "今日天氣與出門穿搭", value: "連鎖生活任務｜今日天氣與出門穿搭", description: "觀察天氣，選擇合適穿搭。", image: "./chain-quest-prototype/assets/weather-choose-clothes.webp" }
         ]
       }
     ]

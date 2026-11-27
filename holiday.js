@@ -137,7 +137,7 @@ const tasks = [
     question: "",
     mandarin: "下午要不要一起去打籃球？",
     audio: "https://dn9mvjhbyvvpc.cloudfront.net/files/66079_4d91b320010330a8105c5893e5fc96a1.mp3",
-    image: "./assets/holiday-task-1-invite.png",
+    image: "./assets/holiday-task-1-invite.webp",
     alt: "小達抱著籃球，阿明邀請他一起打籃球"
   },
   {
@@ -147,7 +147,7 @@ const tasks = [
     question: "我每次打籃球都投不準。",
     mandarin: "我每次打籃球都投不準。",
     audio: "https://dn9mvjhbyvvpc.cloudfront.net/files/66070_a4747f47f0c1b7c691fe36e1e5dc03f6.mp3",
-    image: "./assets/holiday-task-2-miss.png",
+    image: "./assets/holiday-task-2-miss.webp",
     alt: "小達投籃沒有投進，阿明在旁邊鼓勵他"
   },
   {
@@ -157,7 +157,7 @@ const tasks = [
     question: "觀察圖片，用客語完整回答-阿明在哪裡做什麼？",
     mandarin: "阿明喜歡在公園裡打籃球",
     audio: "",
-    image: "./assets/scenario-holiday-basketball-hoodie.png",
+    image: "./assets/scenario-holiday-basketball-hoodie.webp",
     alt: "阿明穿著帽T在公園打籃球"
   }
 ];
@@ -404,7 +404,7 @@ function showReview() {
     els.missionLayout.classList.add("is-complete");
     els.missionLayout.innerHTML = `
       <section class="completion-card" aria-labelledby="completionTitle">
-        <img class="completion-medal" src="./assets/holiday-completion-medal.png" alt="休假日任務完成獎牌">
+        <img class="completion-medal" src="./assets/holiday-completion-medal.webp" alt="休假日任務完成獎牌">
         <p class="completion-kicker">休假日任務完成</p>
         <h2 id="completionTitle">通過測驗～</h2>
         <p class="completion-copy">恭喜你完成「休假日」任務！</p>

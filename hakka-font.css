@@ -9,7 +9,7 @@
 }
 @font-face {
   font-family: "GenSekiGothic2TW";
-  src: url("./assets/fonts/GenSekiGothic2TW-R.otf") format("opentype");
+  src: url("./assets/fonts/GenSekiGothic2TW-R-subset.woff2") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
@@ -17,7 +17,7 @@
 
 @font-face {
   font-family: "GenSekiGothic2TW";
-  src: url("./assets/fonts/GenSekiGothic2TW-B.otf") format("opentype");
+  src: url("./assets/fonts/GenSekiGothic2TW-B-subset.woff2") format("woff2");
   font-weight: 600 700 900;
   font-style: normal;
   font-display: swap;

@@ -1192,7 +1192,7 @@ function transportPanel(mission) {
 function completePanel() {
   return `
     <section class="complete-panel completion-card" aria-labelledby="missionCompleteTitle">
-      <img class="completion-medal" src="./assets/holiday-completion-medal.png" alt="任務完成獎章">
+      <img class="completion-medal" src="./assets/holiday-completion-medal.webp" alt="任務完成獎章">
       <h2 id="missionCompleteTitle">任務完成！</h2>
       <div class="completion-stars" aria-hidden="true">
         <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
