@@ -87,6 +87,11 @@
   .k.tone:hover{background:#F3DEA3;border-color:#F3DEA3}
   .k.fn{font-family:inherit;font-size:13px;min-width:62px;color:rgba(253,251,245,.75)}
   .k:focus-visible{outline:2px solid var(--grain);outline-offset:2px}
+  @media (max-width:600px){             /* 手機：按鍵放大，手指較好撳 */
+    .k{min-width:42px;min-height:44px;font-size:17px}
+    .k.tone{min-width:54px;min-height:48px}
+    .k.fn{min-height:44px}
+  }
 
   /* 念看啊 */
   .say{margin-top:14px;background:rgba(232,200,122,.1);
@@ -130,7 +135,7 @@
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   @media (max-width:420px){
-    .hak{font-size:36px}.k{min-width:32px;font-size:14px;padding:7px 0}
+    .hak{font-size:36px}.k{min-width:34px;font-size:16px;padding:7px 0}
     .k.fn{min-width:54px}
   }
 
@@ -356,7 +361,7 @@
   <div class="kb" id="kb">
     <div class="lab">字母</div>
     <div class="keys" id="kbabc"></div>
-    <div class="lab">聲調（四縣腔用頭三粒）</div>
+    <div class="lab">聲調（實體鍵盤：2 ˊ、3 ˇ、4 ˋ）</div>
     <div class="keys" id="kbtone"></div>
   </div>
 
@@ -496,10 +501,14 @@ const IMG_DIR    = "img/";
 const IMG_EXT    = ["png","jpg","webp"];
 
 /* ── 客語拼音鍵盤 ──────────────────────────────
-   聲調五粒：ˊ ˇ ˋ 四縣腔用會著；ˆ ⁺ 係別腔（饒平、詔安、
-   海陸、大埔）个調號，先囥等，換腔个時節毋使再改鍵盤。 */
+   聲調順序同客字磚、來上客官網一樣：ˋ ˇ ˆ ˊ ⁺。
+   ˆ ⁺ 係別腔（饒平、詔安、海陸、大埔）个調號，四縣腔只顯示 ˋ ˇ ˊ；
+   換腔个時節改 DIALECT_TONES 就好。
+   實體鍵盤：字母直接打；2 ˊ、3 ˇ、4 ˋ、5 ˆ、8 ⁺（同客字磚）；空白鍵；Backspace 退一格。 */
 const LETTERS = "abcdefghijklmnopqstuvxz".split("");
-const TONES = ["ˊ","ˇ","ˋ","ˆ","⁺"];
+const TONES = ["ˋ","ˇ","ˆ","ˊ","⁺"];
+const DIALECT_TONES = ["ˋ","ˇ","ˊ"];          /* 四縣腔 */
+const TONE_KEYS = { "2":"ˊ", "3":"ˇ", "4":"ˋ", "5":"ˆ", "8":"⁺" };
 
 /* ── 狀態 ──────────────────────────────────────── */
 const $ = id => document.getElementById(id);
@@ -589,21 +598,37 @@ $("peek").onclick = () => {
 function draw(){
   $("kbabc").innerHTML = LETTERS.map(k =>
     '<button class="k ini" data-t="'+k+'">'+k+'</button>').join("");
-  $("kbtone").innerHTML = TONES.map(t =>
+  $("kbtone").innerHTML = TONES.filter(t => DIALECT_TONES.includes(t)).map(t =>
     '<button class="k tone" data-t="'+t+'">'+t+'</button>').join("")
     + '<button class="k fn" data-t=" ">空白</button>'
     + '<button class="k fn" data-a="back">退一格</button>'
     + '<button class="k fn" data-a="clear">清淨</button>';
   document.querySelectorAll(".k").forEach(b => {
-    b.onclick = () => {
-      if(stage !== "spell") return;
-      if(b.dataset.a === "back") typed = typed.slice(0,-1);
-      else if(b.dataset.a === "clear") typed = "";
-      else typed += b.dataset.t;
-      render();
-    };
+    b.onclick = () => press(b.dataset.a || null, b.dataset.t);
   });
 }
+
+function press(action, text){
+  if(stage !== "spell") return;
+  if(action === "back") typed = typed.slice(0,-1);
+  else if(action === "clear") typed = "";
+  else typed += text;
+  render();
+}
+
+/* 實體鍵盤：拼字階段正作用，打字框（開發者面板）裡肚毋攔 */
+document.addEventListener("keydown", e => {
+  if(stage !== "spell" || e.ctrlKey || e.altKey || e.metaKey) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  const tone = TONE_KEYS[key] || (TONES.includes(key) ? key : null);
+  if(LETTERS.includes(key)) press(null, key);
+  else if(tone && DIALECT_TONES.includes(tone)) press(null, tone);
+  else if(key === " ") press(null, " ");
+  else if(key === "Backspace") press("back");
+  else return;
+  e.preventDefault();
+});
 
 /* ── 比對 ──────────────────────────────────────── */
 function render(){
