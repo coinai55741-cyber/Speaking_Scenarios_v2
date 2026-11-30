@@ -3,74 +3,26 @@
  * Vercel Serverless Function: /api/judge
  * ============================================================================
  * LLM-as-a-Judge 後端轉發評估介面
- * 支援 Google Gemini 3.6 Flash / 3.5 Flash 及 OpenAI 格式 API。
- * 金鑰安全隔離於後端 .env。
+ *
+ * 【正式環境設定】
+ * - 正式站目前只用 Google Gemini（主模型 gemini-3.6-flash，忙碌時改用 gemini-3.1-flash-lite）。
+ * - Vercel 環境變數必須設定 GEMINI_API_KEY（也接受 GOOGLE_API_KEY 或非 sk-ant- 開頭的 LLM_API_KEY）。
+ * - Claude 通道由下方常數 ENABLE_CLAUDE 控制，目前為 false（關閉）；callClaude 保留備用。
+ * - 本機開發時金鑰由 dev-server.js 啟動時從 .env 載入，函式本身不讀檔。
+ *
+ * 防濫用：來源檢查（api/_lib/http.js 的 isAllowedOrigin，與其他 API 共用）、
+ * 提示詞長度上限、每個 IP 每分鐘次數上限。
  */
 
-// ---------------------------------------------------------------------------
-// 防濫用：只接受本站與本機開發的請求、限制提示詞長度、每個 IP 每分鐘次數上限
-// ALLOWED_ORIGINS 環境變數可額外加入網域（逗號分隔，例如 https://example.com）
-// ---------------------------------------------------------------------------
+const { HttpError, guardRequest, sendJson, readJsonBody, createRateLimiter } = require("./_lib/http");
+
 // 情境闖關（chain-quest）的 userPrompt 會帶多輪對話歷程，上限需保留餘裕
 const MAX_SYSTEM_PROMPT_CHARS = 30000;
 const MAX_USER_PROMPT_CHARS = 12000;
+// 中文字以 UTF-8 計約 3 bytes，請求本體上限依上面兩個字數上限換算並保留 JSON 外框餘裕
+const MAX_BODY_BYTES = 256 * 1024;
 const RATE_LIMIT_PER_MINUTE = 20;
-const rateBuckets = new Map();
-
-function isAllowedOrigin(req) {
-  const origin = String(req.headers.origin || "").trim();
-  if (!origin) return false;
-  let host;
-  try {
-    host = new URL(origin).hostname;
-  } catch (e) {
-    return false;
-  }
-  if (host === "localhost" || host === "127.0.0.1") return true;
-  if (host === "speaking-scenarios-v2.vercel.app") return true;
-  if (/^speaking-scenarios-v2-[a-z0-9-]+\.vercel\.app$/.test(host)) return true;
-  const extra = String(process.env.ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((v) => v.trim().replace(/\/$/, ""))
-    .filter(Boolean);
-  return extra.includes(origin.replace(/\/$/, ""));
-}
-
-function isRateLimitedIp(req) {
-  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
-  const now = Date.now();
-  const bucket = rateBuckets.get(ip) || [];
-  const recent = bucket.filter((t) => now - t < 60000);
-  recent.push(now);
-  rateBuckets.set(ip, recent);
-  if (rateBuckets.size > 5000) rateBuckets.clear();
-  return recent.length > RATE_LIMIT_PER_MINUTE;
-}
-
-function json(res, statusCode, payload) {
-  const origin = res.__allowedOrigin;
-  res.setHeader("Access-Control-Allow-Origin", origin || "https://speaking-scenarios-v2.vercel.app");
-  res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.statusCode = statusCode;
-  res.end(JSON.stringify(payload));
-}
-
-async function readBody(req) {
-  if (req.method !== "POST") return {};
-  if (req.body && typeof req.body === "object") return req.body;
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const raw = Buffer.concat(chunks).toString("utf8").trim();
-  if (!raw) return {};
-  try {
-    return JSON.parse(raw);
-  } catch (error) {
-    return {};
-  }
-}
+const isRateLimitedIp = createRateLimiter(RATE_LIMIT_PER_MINUTE);
 
 const CLAUDE_GROUNDING_RULES = `
 
@@ -349,36 +301,6 @@ async function callGemini(apiKey, models, systemPrompt, userPrompt) {
   throw new Error(errors.join(" | ") || "All Gemini candidate models failed.");
 }
 
-const fs = require("fs");
-const path = require("path");
-
-function loadEnv() {
-  const envPaths = [
-    path.join(__dirname, "../.env"),
-    path.join(__dirname, ".env"),
-    path.join(process.cwd(), ".env"),
-    path.join(process.cwd(), "chain-quest-prototype/.env")
-  ];
-  for (const p of envPaths) {
-    if (fs.existsSync(p)) {
-      try {
-        const lines = fs.readFileSync(p, "utf8").split("\n");
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (trimmed && !trimmed.startsWith("#") && trimmed.includes("=")) {
-            const idx = trimmed.indexOf("=");
-            const k = trimmed.slice(0, idx).trim();
-            const v = trimmed.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
-            if (!process.env[k]) {
-              process.env[k] = v;
-            }
-          }
-        }
-      } catch (e) {}
-    }
-  }
-}
-
 // 目前僅使用 Gemini 通道；Claude 通道暫時停用（callClaude 保留），需恢復時改為 true
 const ENABLE_CLAUDE = false;
 
@@ -402,19 +324,8 @@ function resolveLlmConfig() {
 }
 
 module.exports = async function handler(req, res) {
-  loadEnv();
-
-  const originOk = isAllowedOrigin(req);
-  if (originOk) res.__allowedOrigin = req.headers.origin;
-
-  if (req.method === "OPTIONS") {
-    if (!originOk) {
-      json(res, 403, { ok: false, error: "Origin not allowed" });
-      return;
-    }
-    json(res, 204, { ok: true });
-    return;
-  }
+  if (guardRequest(req, res)) return;
+  const json = (r, statusCode, payload) => sendJson(req, r, statusCode, payload);
 
   if (req.method === "GET") {
     const { primaryModel, isClaude, isGemini } = resolveLlmConfig();
@@ -435,18 +346,22 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  if (!originOk) {
-    json(res, 403, { ok: false, error: "Origin not allowed" });
-    return;
-  }
-
   if (isRateLimitedIp(req)) {
     json(res, 429, { ok: false, isRateLimited: true, error: "請求太頻繁，請稍後再試。" });
     return;
   }
 
   try {
-    const body = await readBody(req);
+    let body;
+    try {
+      body = await readJsonBody(req, MAX_BODY_BYTES);
+    } catch (error) {
+      if (error instanceof HttpError) {
+        json(res, error.statusCode, { ok: false, error: error.publicMessage });
+        return;
+      }
+      throw error;
+    }
     const { systemPrompt, userPrompt } = body;
 
     if (typeof systemPrompt !== "string" || typeof userPrompt !== "string" || !userPrompt.trim()) {

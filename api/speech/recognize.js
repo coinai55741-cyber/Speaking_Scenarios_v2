@@ -1,43 +1,13 @@
+/**
+ * Vercel Serverless Function: /api/speech/recognize
+ * 接收前端上傳的錄音（multipart），交給客委會檔案辨識 API，輪詢到完成後回傳辨識文字。
+ */
+
+const { BODY_LIMITS, HttpError, guardRequest, sendJson, sendError, readRawBody, fetchWithTimeout } = require("../_lib/http");
+const { hakkaLogin, hakkaFetch, payloadData } = require("../_lib/hakka");
+
 const FILE_ASR_BASE_URL = "https://fileasr.bronci.com.tw";
-
-let cachedToken = null;
-let tokenExpiresAt = 0;
-
-function requestOrigin(req) {
-  return String(req.headers.origin || "").replace(/\/+$/, "");
-}
-
-function allowedOrigins() {
-  return String(process.env.ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((item) => item.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
-}
-
-function isAllowedOrigin(req) {
-  const origin = requestOrigin(req);
-  if (!origin) return true;
-  const allowed = allowedOrigins();
-  return allowed.length ? allowed.includes(origin) : true;
-}
-
-function json(req, res, statusCode, payload) {
-  const origin = requestOrigin(req);
-  res.setHeader("Access-Control-Allow-Origin", origin || "*");
-  res.setHeader("Vary", "Origin");
-  res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.statusCode = statusCode;
-  res.end(JSON.stringify(payload));
-}
-
-function payloadData(payload) {
-  const data = payload && payload.data;
-  if (Array.isArray(data) && data.length) return data[0] || {};
-  if (data && typeof data === "object") return data;
-  return {};
-}
+const CORS = { methods: "POST,OPTIONS" };
 
 function unwrapTaskPayload(payload) {
   const data = payload && payload.data;
@@ -104,47 +74,6 @@ function parseMultipart(req, buffer) {
   return { fields, file };
 }
 
-async function readRequestBuffer(req) {
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  return Buffer.concat(chunks);
-}
-
-async function hakkaLogin(baseUrl) {
-  const username = process.env.HAKKA_API_USERNAME;
-  const password = process.env.HAKKA_API_PASSWORD;
-  if (!username || !password) {
-    const error = new Error("Vercel 尚未設定 HAKKA_API_USERNAME / HAKKA_API_PASSWORD。");
-    error.statusCode = 503;
-    throw error;
-  }
-  const now = Date.now();
-  if (cachedToken && now < tokenExpiresAt) return cachedToken;
-  const response = await fetch(`${baseUrl}/api/v1/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password, rememberMe: 0 })
-  });
-  const text = await response.text();
-  let payload = {};
-  try { payload = text ? JSON.parse(text) : {}; } catch (error) {}
-  if (!response.ok) {
-    const error = new Error(`客委會 API 登入失敗：${response.status}`);
-    error.statusCode = response.status;
-    error.publicDetail = text.slice(0, 300);
-    throw error;
-  }
-  const token = payload.token || payloadData(payload).token;
-  if (!token || payload.error) {
-    const error = new Error(payload.error || payload.message || payload.msg || "客委會 API 登入成功但沒有取得 token。");
-    error.statusCode = 502;
-    throw error;
-  }
-  cachedToken = token;
-  tokenExpiresAt = now + Number(process.env.HAKKA_TOKEN_CACHE_SECONDS || 1500) * 1000;
-  return token;
-}
-
 function taskIsFinished(payload) {
   const task = unwrapTaskPayload(payload);
   const status = String(task.taskStatus || task.status || task.state || "").toLowerCase();
@@ -157,10 +86,8 @@ function taskFailed(payload) {
   return ["fail", "failed", "error", "cancel"].some((word) => status.includes(word));
 }
 
-async function downloadSubtitle(baseUrl, taskId, token) {
-  const pathResponse = await fetch(`${baseUrl}/api/v1/subtitle/tasks/${taskId}/file-path?target=resultSubtitleFilePath`, {
-    headers: { Authorization: `Bearer ${token}` }
-  });
+async function downloadSubtitle(baseUrl, taskId) {
+  const pathResponse = await hakkaFetch(baseUrl, `${baseUrl}/api/v1/subtitle/tasks/${taskId}/file-path?target=resultSubtitleFilePath`);
   if (!pathResponse.ok) return "";
   const pathPayload = await pathResponse.json();
   const data = payloadData(pathPayload);
@@ -168,28 +95,26 @@ async function downloadSubtitle(baseUrl, taskId, token) {
   const ticket = pathPayload.ticket || data.ticket;
   if (!url) return "";
   const separator = url.includes("?") ? "&" : "?";
-  const downloadUrl = `${url}${separator}${ticket ? `ticket=${encodeURIComponent(ticket)}` : `token=${encodeURIComponent(token)}`}`;
-  const fileResponse = await fetch(downloadUrl);
+  const auth = ticket ? `ticket=${encodeURIComponent(ticket)}` : `token=${encodeURIComponent(await hakkaLogin(baseUrl))}`;
+  const fileResponse = await fetchWithTimeout(`${url}${separator}${auth}`, {}, 15000);
   if (!fileResponse.ok) return "";
   return subtitleToText(await fileResponse.text());
 }
 
-export default async function handler(req, res) {
-  if (req.method === "OPTIONS") return json(req, res, isAllowedOrigin(req) ? 204 : 403, {});
-  if (req.method !== "POST") return json(req, res, 405, { error: "Method Not Allowed" });
-  if (!isAllowedOrigin(req)) return json(req, res, 403, { error: "這個來源不允許呼叫辨識服務。" });
+module.exports = async function handler(req, res) {
+  if (guardRequest(req, res, CORS)) return;
+  if (req.method !== "POST") return sendJson(req, res, 405, { error: "Method Not Allowed" }, CORS);
 
   try {
-    const buffer = await readRequestBuffer(req);
+    const buffer = await readRawBody(req, BODY_LIMITS.AUDIO);
     const { fields, file } = parseMultipart(req, buffer);
     const useHakka = fields.provider === "hakka_api" || fields.provider_id === "hakka_api_hak" || fields.language === "hak" || String(fields.recognizer || "").startsWith("hakka");
     if (!useHakka) {
-      return json(req, res, 503, { error: "華語 Taiwan-Tongues 仍需本機辨識後端。" });
+      return sendJson(req, res, 503, { error: "華語 Taiwan-Tongues 仍需本機辨識後端。" }, CORS);
     }
-    if (!file?.buffer?.length) return json(req, res, 400, { error: "沒有收到音檔。" });
+    if (!file?.buffer?.length) return sendJson(req, res, 400, { error: "沒有收到音檔。" }, CORS);
 
     const baseUrl = (process.env.HAKKA_FILE_ASR_BASE_URL || FILE_ASR_BASE_URL).replace(/\/+$/, "");
-    const token = await hakkaLogin(baseUrl);
     const form = new FormData();
     form.append("audio", new Blob([file.buffer], { type: file.type || "audio/wav" }), file.filename || "recording.wav");
     form.append("sourceType", "2");
@@ -197,19 +122,17 @@ export default async function handler(req, res) {
     form.append("description", `dialect=${fields.dialect || ""}; recognizer=${fields.recognizer || ""}`);
     form.append("audioChannel", "0");
 
-    const createResponse = await fetch(`${baseUrl}/api/v1/subtitle/tasks`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: form
-    });
+    const createResponse = await hakkaFetch(baseUrl, `${baseUrl}/api/v1/subtitle/tasks`, { method: "POST", body: form }, { timeoutMs: 30000 });
     const createText = await createResponse.text();
     let createPayload = {};
-    try { createPayload = createText ? JSON.parse(createText) : {}; } catch (error) {}
-    if (!createResponse.ok) return json(req, res, createResponse.status, { error: `客委會檔案辨識 API 回應失敗：${createResponse.status}`, detail: createText.slice(0, 300) });
+    try { createPayload = createText ? JSON.parse(createText) : {}; } catch (e) {}
+    if (!createResponse.ok) {
+      throw new HttpError(502, "語音辨識服務暫時無法使用，請稍後再試。", `create task HTTP ${createResponse.status}: ${createText.slice(0, 300)}`);
+    }
     const createData = payloadData(createPayload);
     const taskId = createPayload.id || createPayload.taskId || createData.id || createData.taskId;
     if (!taskId) {
-      return json(req, res, 200, { ok: true, provider: "hakka_file_asr", provider_id: "hakka_api_hak", text: findFirstText(createPayload), raw: { create: createPayload } });
+      return sendJson(req, res, 200, { ok: true, provider: "hakka_file_asr", provider_id: "hakka_api_hak", text: findFirstText(createPayload) }, CORS);
     }
 
     const timeoutMs = Number(process.env.HAKKA_FILE_ASR_TIMEOUT_SECONDS || 55) * 1000;
@@ -218,18 +141,22 @@ export default async function handler(req, res) {
     let lastPayload = createPayload;
     while (Date.now() < deadline) {
       await new Promise((resolve) => setTimeout(resolve, pollMs));
-      const pollResponse = await fetch(`${baseUrl}/api/v1/subtitle/tasks/${taskId}`, { headers: { Authorization: `Bearer ${token}` } });
+      const pollResponse = await hakkaFetch(baseUrl, `${baseUrl}/api/v1/subtitle/tasks/${taskId}`, {}, { timeoutMs: 10000 });
       const pollText = await pollResponse.text();
-      try { lastPayload = pollText ? JSON.parse(pollText) : {}; } catch (error) { lastPayload = {}; }
-      if (!pollResponse.ok) return json(req, res, pollResponse.status, { error: `客委會檔案辨識查詢失敗：${pollResponse.status}`, detail: pollText.slice(0, 300) });
-      if (taskFailed(lastPayload)) return json(req, res, 502, { error: "客委會檔案辨識回傳失敗狀態。", raw: lastPayload });
+      try { lastPayload = pollText ? JSON.parse(pollText) : {}; } catch (e) { lastPayload = {}; }
+      if (!pollResponse.ok) {
+        throw new HttpError(502, "語音辨識服務暫時無法使用，請稍後再試。", `poll task ${taskId} HTTP ${pollResponse.status}: ${pollText.slice(0, 300)}`);
+      }
+      if (taskFailed(lastPayload)) {
+        throw new HttpError(502, "語音辨識失敗，請再錄一次。", `task ${taskId} failed: ${pollText.slice(0, 300)}`);
+      }
       if (taskIsFinished(lastPayload)) break;
     }
 
     const taskPayload = unwrapTaskPayload(lastPayload);
     let text = findFirstText(taskPayload);
-    if (taskPayload.resultSubtitleFileExist) text = (await downloadSubtitle(baseUrl, taskId, token)) || text;
-    return json(req, res, 200, {
+    if (taskPayload.resultSubtitleFileExist) text = (await downloadSubtitle(baseUrl, taskId)) || text;
+    return sendJson(req, res, 200, {
       ok: Boolean(text),
       provider: "hakka_file_asr",
       provider_id: "hakka_api_hak",
@@ -238,9 +165,9 @@ export default async function handler(req, res) {
       scene_id: fields.scene_id || "",
       text,
       tokens: [],
-      raw: { task_id: taskId, result: lastPayload }
-    });
+      raw: { task_id: taskId }
+    }, CORS);
   } catch (error) {
-    return json(req, res, error.statusCode || 502, { error: error.message || "辨識服務發生錯誤。", detail: error.publicDetail || "" });
+    return sendError(req, res, error, "speech/recognize", "辨識服務發生錯誤。", CORS);
   }
-}
+};

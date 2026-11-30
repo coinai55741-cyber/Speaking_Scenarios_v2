@@ -22,38 +22,55 @@ const MIME = {
   ".ico": "image/x-icon"
 };
 
-let translateHandler = null;
-try { translateHandler = require("./api/translate.js"); } catch (e) {}
+// ---------------------------------------------------------------------------
+// 本機開發：啟動時載入 .env（只在這裡讀檔；Vercel 上直接用專案環境變數）
+// 已存在的環境變數不會被覆蓋。不會印出任何值。
+// ---------------------------------------------------------------------------
+function loadEnvFiles() {
+  const envPaths = [
+    path.join(ROOT, ".env"),
+    path.join(ROOT, "api", ".env"),
+    path.join(ROOT, "chain-quest-prototype", ".env")
+  ];
+  for (const p of envPaths) {
+    if (!fs.existsSync(p)) continue;
+    let count = 0;
+    try {
+      for (const line of fs.readFileSync(p, "utf8").split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
+        const idx = trimmed.indexOf("=");
+        const key = trimmed.slice(0, idx).trim();
+        const value = trimmed.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+        if (key && process.env[key] === undefined) {
+          process.env[key] = value;
+          count += 1;
+        }
+      }
+      console.log(`[dev-server] 已載入 ${path.relative(ROOT, p)}（${count} 個變數）`);
+    } catch (e) {
+      console.error(`[dev-server] 無法讀取 ${path.relative(ROOT, p)}：${e.message}`);
+    }
+  }
+}
+loadEnvFiles();
 
-let ticketHandler = null;
-try {
-  const mod = require("./api/realtime-ticket.js");
-  ticketHandler = mod.default || mod;
-} catch (e) {}
+function loadHandler(file) {
+  try {
+    const mod = require(file);
+    return mod.default || mod;
+  } catch (e) {
+    console.error(`[dev-server] 無法載入 ${file}：`, e);
+    return null;
+  }
+}
 
-let judgeHandler = null;
-try {
-  const mod = require("./api/judge.js");
-  judgeHandler = mod.default || mod;
-} catch (e) {}
-
-let recognizeHandler = null;
-try {
-  const mod = require("./api/speech/recognize.js");
-  recognizeHandler = mod.default || mod;
-} catch (e) {}
-
-let scoreHandler = null;
-try {
-  const mod = require("./api/score.js");
-  scoreHandler = mod.default || mod;
-} catch (e) {}
-
-let devUnlockHandler = null;
-try {
-  const mod = require("./api/dev-unlock.js");
-  devUnlockHandler = mod.default || mod;
-} catch (e) {}
+const translateHandler = loadHandler("./api/translate.js");
+const ticketHandler = loadHandler("./api/realtime-ticket.js");
+const judgeHandler = loadHandler("./api/judge.js");
+const recognizeHandler = loadHandler("./api/speech/recognize.js");
+const scoreHandler = loadHandler("./api/score.js");
+const devUnlockHandler = loadHandler("./api/dev-unlock.js");
 
 const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url, `http://localhost:${PORT}`);

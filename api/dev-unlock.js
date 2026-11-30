@@ -3,46 +3,14 @@
  * Vercel Serverless Function: /api/dev-unlock
  * ============================================================================
  * 開發者模式內部密碼驗證。
- * 密碼只存在後端環境變數 DEV_PASSWORD（Vercel 環境變數或本機 .env），
+ * 密碼只存在後端環境變數 DEV_PASSWORD（Vercel 環境變數；本機由 dev-server.js 從 .env 載入），
  * 前端程式碼中不會出現密碼。
  */
 
 const crypto = require("crypto");
-const fs = require("fs");
-const path = require("path");
+const { BODY_LIMITS, guardRequest, sendJson, sendError, readJsonBody } = require("./_lib/http");
 
-function json(res, statusCode, payload) {
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  res.statusCode = statusCode;
-  res.end(JSON.stringify(payload));
-}
-
-async function readBody(req) {
-  if (req.body && typeof req.body === "object") return req.body;
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const raw = Buffer.concat(chunks).toString("utf8").trim();
-  if (!raw) return {};
-  try {
-    return JSON.parse(raw);
-  } catch (error) {
-    return {};
-  }
-}
-
-// 本機開發時從 .env 讀取 DEV_PASSWORD（Vercel 上直接使用環境變數）
-function loadLocalPassword() {
-  if (process.env.DEV_PASSWORD) return;
-  const envPath = path.join(__dirname, "../.env");
-  try {
-    const lines = fs.readFileSync(envPath, "utf8").split("\n");
-    for (const line of lines) {
-      const match = line.trim().match(/^DEV_PASSWORD\s*=\s*(.*)$/);
-      if (match) process.env.DEV_PASSWORD = match[1].trim().replace(/^["']|["']$/g, "");
-    }
-  } catch (e) {}
-}
+const CORS = { methods: "POST,OPTIONS", headers: "Content-Type" };
 
 // 以雜湊後比對，避免因長度或逐字比對造成的時間差
 function isSamePassword(input, expected) {
@@ -52,23 +20,27 @@ function isSamePassword(input, expected) {
 }
 
 module.exports = async function handler(req, res) {
+  if (guardRequest(req, res, CORS)) return;
   if (req.method !== "POST") {
-    json(res, 405, { ok: false, error: "請使用 POST。" });
+    sendJson(req, res, 405, { ok: false, error: "請使用 POST。" }, CORS);
     return;
   }
 
-  loadLocalPassword();
   const expected = process.env.DEV_PASSWORD || "";
   if (!expected) {
-    json(res, 503, { ok: false, error: "尚未設定內部密碼（DEV_PASSWORD）。" });
+    sendJson(req, res, 503, { ok: false, error: "尚未設定內部密碼（DEV_PASSWORD）。" }, CORS);
     return;
   }
 
-  const body = await readBody(req);
-  const ok = isSamePassword(body.password || "", expected);
-  if (!ok) {
-    // 密碼錯誤時稍微延遲，降低連續猜密碼的速度
-    await new Promise((resolve) => setTimeout(resolve, 800));
+  try {
+    const body = await readJsonBody(req, BODY_LIMITS.TEXT);
+    const ok = isSamePassword(body.password || "", expected);
+    if (!ok) {
+      // 密碼錯誤時稍微延遲，降低連續猜密碼的速度
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    }
+    sendJson(req, res, ok ? 200 : 401, { ok }, CORS);
+  } catch (error) {
+    sendError(req, res, error, "dev-unlock", "驗證服務暫時無法使用。", CORS);
   }
-  json(res, ok ? 200 : 401, { ok });
 };
