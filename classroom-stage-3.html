@@ -466,9 +466,11 @@ function renderDeveloperPanel() {
   });
 }
 
+/* 頁尾 script 只呼叫一次；data-dev-init 防止重複初始化 */
 function initDebugToggle() {
   const toggle = document.getElementById("debugToggle");
-  if (toggle) {
+  if (toggle && !toggle.dataset.devInit) {
+    toggle.dataset.devInit = "1";
     toggle.checked = debugMode;
     toggle.onchange = (e) => {
       debugMode = e.target.checked;
@@ -477,7 +479,6 @@ function initDebugToggle() {
     };
   }
 }
-document.addEventListener("DOMContentLoaded", initDebugToggle);
 
 const DATA = [{"g": "5年上 第1課", "w": [{"w": "過身", "c": "逝世", "p": "go siinˊ", "u": "293_fee2036b5f46c83749bfdbf80d42af56.mp3"}, {"w": "發病仔", "c": "生病", "p": "bodˋ piang eˋ", "u": "335_43fbb5a402124b6eba3a654d69f85826.mp3"}, {"w": "腳跛跛", "c": "走路一拐一拐", "p": "giogˋ baiˊ baiˊ", "u": "375_eaf8b0a4dccafa779b5fcefb191e6243.mp3"}, {"w": "𢯭眾", "c": "合群", "p": "ten zung", "u": "411_9e643d8fd054e3c2ef1844192ccac431.mp3"}, {"w": "呆呆", "c": "失神似的", "p": "ngoiˇ ngoiˇ", "u": "447_e9f74d243ffd9d65b81265a44df17ce4.mp3"}, {"w": "臭交交仔", "c": "臉臭臭", "p": "cu gauˊ gauˊ eˋ", "u": "487_ebf5f87df6a69bb72df32df3eeacade5.mp3"}, {"w": "細孲仔", "c": "小孩子", "p": "se oˇ eˋ", "u": "942_a41ea74b40a4466c3c0f7d46df30ef54.mp3"}, {"w": "開容笑面", "c": "笑容滿面", "p": "koiˊ iungˇ seu mien", "u": "529_40fcdbff11e337a7a2a2a9f38673f6a7.mp3"}, {"w": "老人共餐", "c": "老人共餐", "p": "loˋ nginˇ kiung conˊ", "u": "979_af5597797eafecfb0e5e0b2b03f2d790.mp3"}, {"w": "奉工", "c": "志工", "p": "fung gungˊ", "u": "1019_eb3a4382b0c7236f43ab5ec0a8147281.mp3"}]}, {"g": "5年下 第1課", "w": [{"w": "安到", "c": "稱做", "p": "onˊ do", "u": "15152_bff4181e2db365b36ac1a74a959e5448.mp3"}, {"w": "滿山滿坪", "c": "滿山滿谷", "p": "manˊ sanˊ manˊ piangˇ", "u": "15193_a77ea0c5ac44b21f75dd0938e81d9e82.mp3"}, {"w": "蓬白", "c": "雪白", "p": "pung pag", "u": "15229_d3bca7528f9f4b2da4304f5172d92ee7.mp3"}, {"w": "羅帕", "c": "頭紗", "p": "loˇ pa", "u": "15261_9da2903298d9703a69f62fc8b78fefda.mp3"}, {"w": "款包袱", "c": "收拾行李", "p": "kuanˋ bauˊ fug", "u": "15292_c46aaf2cdad61e3652c7a64db7d20f82.mp3"}, {"w": "翕相", "c": "照相", "p": "hibˋ xiong", "u": "15330_641b3345bd4b929e6c4b013009d28c25.mp3"}, {"w": "湊伴", "c": "邀伴", "p": "ceu panˊ", "u": "15824_e524e5bf644a4bce19b39bd3c781d1a4.mp3"}, {"w": "遶山花", "c": "看風景、遊山玩水", "p": "lauˊ sanˊ faˊ", "u": "15377_cffcaf5313ff7cc82da549d42247d7a7.mp3"}, {"w": "怙杖仔", "c": "拐杖", "p": "ku congˋ eˋ", "u": "15854_d21ae8f1b2086f98b5554198348afe78.mp3"}, {"w": "打卡", "c": "打卡", "p": "daˋ kaˋ", "u": "15893_05b2bf56b59ed4f72943f7da7938b4ce.mp3"}]}, {"g": "6年上 第1課", "w": [{"w": "呻", "c": "身心痛苦時由嘴裡發出的聲音", "p": "cenˊ", "u": "311_6523aa6281e855ca8c6f7446e03217d8.mp3"}, {"w": "殗殗", "c": "病弱無神樣", "p": "ngiem ngiem", "u": "940_1b756d9d457717650d45c032d15aaf2e.mp3"}, {"w": "掌", "c": "看管、看守", "p": "zongˋ", "u": "355_7c103918bb284ac1c004ca69809aa689.mp3"}, {"w": "畀", "c": "讓他", "p": "biˋ", "u": "393_d86fe63a4f9896142a29d0cc20b5e867.mp3"}, {"w": "撳湛斗", "c": "按讚", "p": "kim zam deuˋ", "u": "429_7d6adc42323cb1b134ef3b651f4c1a00.mp3"}, {"w": "闊野野仔", "c": "寬闊的", "p": "fadˋ iaˊ iaˊ eˋ", "u": "465_39e7c2829f7e6a07fd6833700977573a.mp3"}, {"w": "一細搭", "c": "一小塊(指面積)", "p": "idˋ se dab", "u": "503_dd5a418997bd4cb210d69872f47078b6.mp3"}, {"w": "歪心", "c": "壞心、不懷好意", "p": "vaiˊ ximˊ", "u": "543_8d75d901df629372c0956e6b9ba316ea.mp3"}, {"w": "零零星星", "c": "零散、零星", "p": "langˇ langˇ sangˊ sangˊ", "u": "985_29f097a2e89e90b9bc2366fe1383cc89.mp3"}]}, {"g": "6年下 第1課", "w": [{"w": "焗腦", "c": "從樟樹提煉樟腦油", "p": "giugˋ noˋ", "u": "15030_cce7388652388d81fbb0956655e12f73.mp3"}, {"w": "合界", "c": "兩地相鄰的地方", "p": "gabˋ gie", "u": "15669_59c5db982cfe6d69e883e341f2af1cef.mp3"}, {"w": "隘寮", "c": "守隘口的人住的草寮", "p": "ai liauˇ", "u": "15066_938b77627a5c9888014a6e1acb3749ac.mp3"}, {"w": "停跎", "c": "稍做歇息、暫停", "p": "tinˇ toˇ", "u": "15106_f3caaaac2e0c12119a0092e5b0899f43.mp3"}, {"w": "彎斡", "c": "道路或河流彎曲", "p": "vanˊ vadˋ", "u": "15154_cbbbec7ed2ad95f496bc39f02b9f0110.mp3"}, {"w": "腳跡", "c": "腳印", "p": "giogˋ jiagˋ", "u": "15191_38520541962a1017543bdb50488f8037.mp3"}, {"w": "䌈等", "c": "綁著、繫著", "p": "tagˋ denˋ", "u": "15705_5381e1bf200e0f01c5630db84cab4f8d.mp3"}, {"w": "過家尞", "c": "到他人的家中閒聊，即串門子", "p": "go gaˊ liau", "u": "15222_4c22d9a2e356e87b911bfe63a14f071c.mp3"}, {"w": "景致", "c": "風景", "p": "ginˋ zii", "u": "15737_9749b70f256eb76a3ccd8ed474c7fbfb.mp3"}, {"w": "大出", "c": "盛產", "p": "tai cudˋ", "u": "15767_9f6a89c9150f39567efa2dfefdb87cd2.mp3"}, {"w": "萋萋", "c": "新鮮，常指尚未料理的食材，如魚、肉等", "p": "qiˊ qiˊ", "u": "15802_04ff94eba989dce6215a8e45cdeadaa8.mp3"}]}];
 
@@ -942,7 +943,7 @@ $("next").onclick = () => { if(scoreSess){ scoreSess.abort(); scoreSess = null; 
 $("skip").onclick = () => { if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
 
 $("foot").textContent = ASR_URL ? "" : "（還吂設定客語語音辨識 —— 這下用示範模式）";
-tabs(); start(); initDebugToggle(); renderDeveloperPanel(); renderDeveloperPanel();
+tabs(); start(); initDebugToggle(); renderDeveloperPanel();
 
 </script>
 </body>
