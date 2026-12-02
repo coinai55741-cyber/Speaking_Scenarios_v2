@@ -148,5 +148,11 @@
     return m ? { step: +m[1], semester: +m[2], no: +m[3] } : null;
   }
 
-  window.LaishangkeCTA = { show: show, inline: inline, hide: hide, parseId: parseId };
+  /* 課名寫法「5年上 第1課」時可直接用 */
+  function parseTab(tab) {
+    var m = /(\d{1,2})年(上|下)\s*第(\d{1,2})課/.exec(tab || "");
+    return m ? { step: +m[1], semester: m[2] === "上" ? 1 : 2, no: +m[3] } : null;
+  }
+
+  window.LaishangkeCTA = { show: show, inline: inline, hide: hide, parseId: parseId, parseTab: parseTab };
 })();
