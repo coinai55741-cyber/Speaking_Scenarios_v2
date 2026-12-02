@@ -52,19 +52,32 @@
   }
 
   var css =
-    ".lsk-cta{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 16px;" +
-    "border:1.5px solid var(--lsk-accent,#1F3A5F);border-radius:14px;background:#fff;" +
-    "color:var(--lsk-accent,#1F3A5F);text-decoration:none;text-align:left;" +
-    "font-family:'Noto Sans TC',sans-serif;transition:background .18s,transform .18s}" +
-    ".lsk-cta:hover{background:var(--lsk-hover,#F3EBD6);transform:translateY(-1px)}" +
+    /* 按鈕式外觀：粗框＋底下實心陰影，看起來可以「按下去」（2026-12 與 GPT 討論後定案） */
+    ".lsk-cta{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;" +
+    "margin:16px 0 8px;padding:15px 18px;min-height:78px;" +
+    "border:3px solid var(--lsk-accent,#1F3A5F);border-radius:16px;background:#fff;" +
+    "color:var(--lsk-accent,#1F3A5F);text-decoration:none;text-align:left;cursor:pointer;" +
+    "font-family:'Noto Sans TC',sans-serif;" +
+    "box-shadow:0 5px 0 var(--lsk-base,var(--lsk-accent,#1F3A5F)),0 10px 22px rgba(0,0,0,.16);" +
+    "transition:transform .18s,box-shadow .18s,background .18s}" +
+    ".lsk-cta:hover{background:var(--lsk-hover,#F3EBD6);transform:translateY(-2px);" +
+    "box-shadow:0 7px 0 var(--lsk-base,var(--lsk-accent,#1F3A5F)),0 13px 26px rgba(0,0,0,.18)}" +
+    ".lsk-cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lsk-base,var(--lsk-accent,#1F3A5F))}" +
+    ".lsk-cta:focus-visible{outline:3px solid var(--lsk-accent,#1F3A5F);outline-offset:5px}" +
     ".lsk-cta[hidden]{display:none}" +
-    ".lsk-cta .lsk-ico{flex:none;width:36px;height:36px;border-radius:50%;display:flex;" +
-    "align-items:center;justify-content:center;background:var(--lsk-accent,#1F3A5F);color:#fff;font-size:18px}" +
-    ".lsk-cta .lsk-txt{flex:1;min-width:0;line-height:1.45}" +
-    ".lsk-cta .lsk-kicker{display:block;font-size:12px;opacity:.7}" +
-    ".lsk-cta .lsk-title{display:block;font-size:15px;font-weight:700}" +
-    ".lsk-cta .lsk-sub{display:block;font-size:12px;opacity:.8}" +
-    ".lsk-cta .lsk-go{flex:none;font-size:18px;font-weight:700}" +
+    /* 放在深色底上時（自動偵測），底下的陰影改成金色，才看得出按鈕浮起來 */
+    ".lsk-cta.lsk-dark{--lsk-base:#E9C46A}" +
+    ".lsk-cta .lsk-ico{flex:none;width:44px;height:44px;border-radius:50%;display:flex;" +
+    "align-items:center;justify-content:center;background:var(--lsk-accent,#1F3A5F);color:#fff;font-size:21px}" +
+    ".lsk-cta .lsk-txt{flex:1;min-width:0;line-height:1.4}" +
+    ".lsk-cta .lsk-kicker{display:block;margin-bottom:2px;font-size:13px;font-weight:700;color:#59636e}" +
+    ".lsk-cta .lsk-title{display:block;font-size:18px;font-weight:900;line-height:1.35}" +
+    ".lsk-cta .lsk-sub{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:#4b5563}" +
+    ".lsk-cta .lsk-go{flex:none;font-size:25px;font-weight:900}" +
+    "@media(max-width:520px){.lsk-cta{gap:10px;padding:13px 14px;min-height:74px}" +
+    ".lsk-cta .lsk-ico{width:38px;height:38px;font-size:18px}.lsk-cta .lsk-title{font-size:17px}" +
+    ".lsk-cta .lsk-sub{font-size:12px}.lsk-cta .lsk-go{font-size:21px}}" +
+    "@media(prefers-reduced-motion:reduce){.lsk-cta{transition:none}}" +
     ".lsk-inline{display:inline-block;font-family:'Noto Sans TC',sans-serif;font-size:13px;" +
     "color:inherit;opacity:.78;text-decoration:none;border-bottom:1px dashed currentColor;" +
     "padding-bottom:1px;transition:opacity .18s}" +
@@ -76,6 +89,15 @@
     s.id = "lsk-cta-style";
     s.textContent = css;
     document.head.appendChild(s);
+  }
+
+  /* 往上找第一個有底色的元素，判斷按鈕後面是不是深色 */
+  function isDarkBehind(el) {
+    for (; el && el.nodeType === 1; el = el.parentElement) {
+      var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(el).backgroundColor);
+      if (m && (m[4] === undefined || +m[4] > 0.5)) return (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) < 110;
+    }
+    return false;
   }
 
   function show(container, o) {
@@ -104,6 +126,7 @@
     sub.textContent = base + " · " + DIALECT_NAMES[dialect];
     a.querySelector(".lsk-kicker").textContent = o.kicker || "想學更多客語？";
     a.hidden = false;
+    a.classList.toggle("lsk-dark", isDarkBehind(container));
     loadData().then(function (d) {
       if (!d || a.getAttribute("data-lesson") !== key) return;
       var row = (d.lessons || []).filter(function (r) { return r.id === key; })[0];
