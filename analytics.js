@@ -27,7 +27,7 @@
 (function () {
   var CONTAINER_ID = "GTM-PQFR43KZ";
 
-  var page = location.pathname.replace(/^\/+|\.html$/g, "").replace(/\/index$/, "") || "index";
+  var page = location.pathname.replace(/^\/+|\.html$/g, "").replace(/\/index$/, "").replace(/\/+$/, "") || "index";
 
   var host = location.hostname;
   var enabled = !(host === "localhost" || host === "127.0.0.1" || host === "[::1]")

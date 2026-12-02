@@ -507,6 +507,7 @@ function startLesson(lesson) {
   missedQuestions = new Set();
   failedAttempts = {};
   window.track && window.track("lesson_start", { lesson });
+  if (window.LaishangkeCTA) LaishangkeCTA.hide(document.getElementById("lskSlot"));
   renderQuestion();
   showScreen("play");
   renderDeveloperPanel();
@@ -1322,12 +1323,17 @@ function nextQuestion() {
     localStorage.setItem("breakfastCompletedLessons", JSON.stringify([...completedLessons]));
     updateLessonCards();
     renderCompleteResult();
+    if (window.LaishangkeCTA) LaishangkeCTA.show(document.getElementById("lskSlot"), Object.assign({}, LSK_LESSON));
     showScreen("complete");
     return;
   }
   currentIndex += 1;
   renderQuestion();
 }
+
+/* 來上客對應課：1年上 第1課〈𠊎好食个東西〉 */
+const LSK_LESSON = { step: 1, semester: 1, no: 1, dialect: "sixian" };
+if (window.LaishangkeCTA) LaishangkeCTA.inline(document.getElementById("lskTop"), Object.assign({}, LSK_LESSON));
 
 function restartGame() {
   currentIndex = 0;

@@ -7,6 +7,8 @@
  *   LaishangkeCTA.show(容器元素, { step: 4, semester: 1, no: 2, dialect: "sixian" });
  *   LaishangkeCTA.hide(容器元素);   // 換課或重玩時收起來
  *   LaishangkeCTA.inline(容器元素, { 同上 });  // 課名旁一直顯示的小字連結
+ *   選填：kicker（大按鈕上面那行小字）、prefix（小字連結開頭，預設「這課在來上客：」）
+ *   LaishangkeCTA.open(url, { placement, lesson });  // 頁面自己用 window.open 開來上客時改用這個
  *
  * step = 年級（1–9；高中 10–12），semester = 1 上 / 2 下，no = 課次
  * dialect = sixian / hailu / dabu / raoping / zhaoan / southSixian（預設 sixian）
@@ -18,7 +20,7 @@
   var DIALECT_NAMES = { sixian: "四縣腔", hailu: "海陸腔", dabu: "大埔腔", raoping: "饒平腔", zhaoan: "詔安腔", southSixian: "南四縣腔" };
   var HS = { "10-1": "部定學分1", "10-2": "部定學分2", "11-1": "選修學分1", "11-2": "選修學分2", "12-1": "選修學分3", "12-2": "選修學分4" };
   var CN = "一二三四五六七八九";
-  var page = location.pathname.replace(/^\/+|\.html$/g, "").replace(/\/index$/, "") || "index";
+  var page = location.pathname.replace(/^\/+|\.html$/g, "").replace(/\/index$/, "").replace(/\/+$/, "") || "index";
 
   var dataPromise = null;
   function loadData() {
@@ -100,6 +102,7 @@
     var base = gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
     var sub = a.querySelector(".lsk-sub");
     sub.textContent = base + " · " + DIALECT_NAMES[dialect];
+    a.querySelector(".lsk-kicker").textContent = o.kicker || "想學更多這課个客語？";
     a.hidden = false;
     loadData().then(function (d) {
       if (!d || a.getAttribute("data-lesson") !== key) return;
@@ -126,7 +129,7 @@
     var key = o.step + "-" + o.semester + "-" + o.no;
     a.setAttribute("data-lesson", key);
     a.href = buildUrl(o, DIALECTS[dialect]);
-    var base = "這課在來上客：" + gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
+    var base = (o.prefix || "這課在來上客：") + gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
     a.textContent = base + " ↗";
     a.hidden = false;
     loadData().then(function (d) {
@@ -154,5 +157,24 @@
     return m ? { step: +m[1], semester: m[2] === "上" ? 1 : 2, no: +m[3] } : null;
   }
 
-  window.LaishangkeCTA = { show: show, inline: inline, hide: hide, parseId: parseId, parseTab: parseTab };
+  /* 頁面自己用程式開來上客（不是 <a> 連結）時用：補上 UTM、記 go_to_platform，再開新分頁 */
+  function open(url, opts) {
+    opts = opts || {};
+    try {
+      var u = new URL(url);
+      if (!u.searchParams.has("utm_source")) {
+        u.searchParams.set("utm_source", "laishangke_lab");
+        u.searchParams.set("utm_medium", "minigame");
+        u.searchParams.set("utm_campaign", page);
+        if (opts.lesson) u.searchParams.set("utm_content", opts.lesson);
+      }
+      window.track && window.track("go_to_platform", {
+        destination: u.pathname, placement: opts.placement || "", lesson: opts.lesson || ""
+      });
+      url = u.toString();
+    } catch (e) {}
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  window.LaishangkeCTA = { show: show, inline: inline, hide: hide, open: open, parseId: parseId, parseTab: parseTab };
 })();

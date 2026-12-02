@@ -2,8 +2,9 @@
 <html lang="zh-Hant">
 
 <head>
-  <script src="/analytics.js?v=20261202-cta1"></script>
+  <script src="/analytics.js?v=20261202-cta4"></script>
   <script src="/dev-lock.js?v=20261117"></script>
+  <script src="/laishangke-cta.js?v=20261202-cta4"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>客字磚｜基礎第二階</title>
@@ -353,6 +354,12 @@
       justify-content: center;
       flex-wrap: wrap;
       margin: 14px 0 10px
+    }
+
+    .lsk-top {
+      text-align: center;
+      margin: 0 0 10px;
+      color: var(--paper)
     }
 
     .tab {
@@ -1140,6 +1147,7 @@
     </header>
 
     <div class="tabs" id="tabs"></div>
+    <p class="lsk-top" id="lskTop"></p>
     <div class="prog"><span id="pn">1 / 10</span><span class="pbar"><i id="pi"></i></span><span id="ps">著 0</span></div>
 
     <div class="q">
@@ -1252,6 +1260,7 @@
         <button id="oAgain">再來一擺</button>
         <button class="go" id="oNext">下一課 →</button>
       </div>
+      <div id="lskSlot"></div>
     </div>
   </div>
 
@@ -1363,6 +1372,9 @@
       list = shuffle(DATA[li].w); at = 0; right = 0;
       window.track && window.track("lesson_start", { lesson: lessonName() });
       $("over").classList.remove("on");
+      const lsk = window.LaishangkeCTA && LaishangkeCTA.parseTab(DATA[li].g);
+      if (lsk) { LaishangkeCTA.inline($("lskTop"), Object.assign({}, lsk, { dialect: "sixian" })); }
+      if (window.LaishangkeCTA) LaishangkeCTA.hide($("lskSlot"));
       tabs(); show();
       renderDeveloperPanel();
     }
@@ -1568,6 +1580,8 @@
       $("oNext").style.display = nx ? "" : "none";
       $("oNext").onclick = () => { li++; start(); };
       $("oAgain").onclick = start;
+      const lskEnd = window.LaishangkeCTA && LaishangkeCTA.parseTab(DATA[li].g);
+      if (lskEnd) LaishangkeCTA.show($("lskSlot"), Object.assign(lskEnd, { dialect: "sixian" }));
       $("over").classList.add("on");
       renderDeveloperPanel();
     }

@@ -346,6 +346,8 @@ function renderFinalResultBoard() {
       </div>
     ` : ''}
 
+    <div class="lsk-slot" id="lskSlot"></div>
+
     <div class="result-items-list">
       ${itemsHtml}
     </div>
@@ -357,7 +359,12 @@ function renderFinalResultBoard() {
   `;
 
   stage.appendChild(board);
+  // 到來上客繼續學：本單元係來上客 7年上 第1課〈網路世界〉
+  window.LaishangkeCTA && LaishangkeCTA.show(board.querySelector('#lskSlot'), LSK_LESSON);
 }
+
+const LSK_LESSON = { step: 7, semester: 1, no: 1, dialect: 'sixian' };
+if (window.LaishangkeCTA) LaishangkeCTA.inline(document.querySelector('#lskTop'), LSK_LESSON);
 
 let networldCompleteTracked = false;
 

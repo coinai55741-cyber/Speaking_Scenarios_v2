@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202-cta1"></script>
+  <script src="/analytics.js?v=20261202-cta4"></script>
   <script src="/dev-lock.js?v=20261117"></script>
+  <script src="/laishangke-cta.js?v=20261202-cta4"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>庄頭廣播電台</title>
@@ -35,6 +36,8 @@
     padding:13px 17px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
   .logo{font-family:"HAKKAsong","Noto Serif TC",serif;font-size:16px;font-weight:900;letter-spacing:.14em}
   .logo b{color:var(--gold)}
+  .lsk-top{margin:-4px 4px 10px;text-align:right;color:var(--ink)}
+  #lskSlot .lsk-cta{text-align:left}
   .sig{flex:1;min-width:170px;display:flex;align-items:center;gap:9px}
   .sig span{font-size:11px;color:var(--dim);letter-spacing:.16em;white-space:nowrap}
   .sbar{flex:1;height:9px;border-radius:99px;background:#0E141A;overflow:hidden;border:1px solid var(--line)}
@@ -362,6 +365,7 @@
       <span>開發者模式</span>
     </label>
   </div>
+  <p class="lsk-top" id="lskTop"></p>
 
   <div class="wave-wrap">
     <button class="wave-play" id="btnWavePlay" type="button" aria-label="播放或暫停廣播" title="播放 / 暫停">
@@ -416,6 +420,7 @@
     <button class="t go" id="oPlay">▶ 連紲播十段</button>
     <button class="t" id="oAgain">再修一擺</button>
   </div>
+  <div id="lskSlot"></div>
 </div></div>
 
 <script>
@@ -966,10 +971,13 @@ function showOver(){
     ? "十段全部一擺就著 —— 你个耳公當利！<br>今晡日个廣播，庄頭全部聽得著咧。"
     : `十段錄音全部修好，庄頭聽得著今晡日个廣播咧。<br>賰 ${Q.length-cleanN} 段愛聽兩擺以上，下擺再試看啊。`;
   $("over").classList.add("on");
+  /* 到來上客繼續學：本課係來上客 5年上 第1課 */
+  window.LaishangkeCTA && LaishangkeCTA.show($("lskSlot"), LSK_LESSON);
   confetti();
 }
 $("oAgain").onclick=()=>{
   $("over").classList.remove("on");
+  window.LaishangkeCTA && LaishangkeCTA.hide($("lskSlot"));
   i=0; sig=0; combo=0; fixed=0; best=0; cleanN=0;
   $("sig").style.width="0%"; $("combo").textContent="0"; $("fix").textContent="0";
   window.track && window.track("lesson_start", { lesson: LESSON_NAME });
@@ -1104,6 +1112,9 @@ if (devBtnSendManual) {
 
 // 初始化
 setDebugMode(debugMode);
+/* 這課在來上客：五年級(上) 第1課〈社區服務－同老人家共下食飯〉 */
+const LSK_LESSON = { step: 5, semester: 1, no: 1, dialect: "sixian" };
+window.LaishangkeCTA && LaishangkeCTA.inline($("lskTop"), LSK_LESSON);
 window.track && window.track("lesson_start", { lesson: LESSON_NAME });
 build();
 </script>

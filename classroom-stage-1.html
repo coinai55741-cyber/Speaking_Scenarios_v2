@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202-cta1"></script>
+  <script src="/analytics.js?v=20261202-cta4"></script>
   <script src="/dev-lock.js?v=20261117"></script>
+  <script src="/laishangke-cta.js?v=20261202-cta4"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>客語互動場景｜學習階段一</title>
@@ -23,6 +24,9 @@
     letter-spacing:.04em;opacity:.6;margin-left:10px}
 
   nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .lsk-top{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:-4px 0 0;color:var(--paper);min-height:1.2em;text-align:center}
+  .lsk-top .lsk-inline{opacity:.88}
+  .lsk-top span:empty{display:none}
   .tab{background:rgba(253,251,245,.08);border:1.5px solid rgba(253,251,245,.2);
     border-radius:14px;padding:9px 18px;cursor:pointer;text-align:left;
     color:var(--paper);font-family:"Noto Sans TC";transition:.22s;line-height:1.35}
@@ -200,6 +204,7 @@
   <header>
     <h1>客語互動場景<em>學習階段一 ｜ 繪本風視覺版 ｜ 新詞愛覆誦</em></h1>
     <nav id="tabs"></nav>
+    <p class="lsk-top" id="lskTop"><span id="lskTopA"></span><span id="lskTopB"></span></p>
   </header>
   <div class="mic">
     <button id="micBtn" type="button">開麥克風</button>
@@ -455,11 +460,25 @@ function hookSubGame() {
 }
 frame.addEventListener("load", hookSubGame);
 
+/* 來上客對應課小字連結；注射（2年上 第6課）另外連 1年上 第5課〈保護身體〉 */
+const LSK_EXTRA = {"2年上 第6課": {step: 1, semester: 1, no: 5}};
+function updateLskTop(lesson){
+  if (!window.LaishangkeCTA) return;
+  const a = document.getElementById("lskTopA"), b = document.getElementById("lskTopB");
+  const main = LaishangkeCTA.parseTab(lesson);
+  if (main) LaishangkeCTA.inline(a, Object.assign({}, main, {dialect: "sixian"}));
+  else a.textContent = "";
+  const extra = LSK_EXTRA[lesson];
+  if (extra) LaishangkeCTA.inline(b, Object.assign({}, extra, {dialect: "sixian", prefix: "相關："}));
+  else b.textContent = "";
+}
+
 function load(i){
   currentLessonIdx = i;
   [...tabs.children].forEach((t,j) => t.classList.toggle("on", i === j));
   frame.srcdoc = decode(GAMES[i].b64);
   window.track && window.track("lesson_start", {lesson: GAMES[i].lesson});
+  updateLskTop(GAMES[i].lesson);
   announce();
   renderDeveloperPanel();
 }

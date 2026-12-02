@@ -959,7 +959,11 @@
       const url =
         lessonUrl ||
         "https://12basic.hakka.gov.tw/lesson?id=9&step_no=3&semester_no=1&dialect_id=1&no=1&type_no=1&mod_no=1#mod-1";
-      window.open(url, "_blank", "noopener,noreferrer");
+      if (window.LaishangkeCTA) {
+        window.LaishangkeCTA.open(url, { placement: "lesson_button", lesson: "3-1-1" });
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
       return;
     }
 
