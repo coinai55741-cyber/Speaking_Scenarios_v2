@@ -700,6 +700,7 @@ els.steps.forEach((button, index) => {
 });
 
 els.storyStartBtn?.addEventListener("click", () => {
+  window.track && window.track("lesson_start", { lesson: "holiday" });
   els.storyIntro.classList.add("is-leaving");
   window.setTimeout(() => {
     els.storyIntro.hidden = true;
@@ -732,6 +733,8 @@ if (els.answerInput) {
 }
 
 els.scenePlayBtn.addEventListener("click", () => {
+  // GA4：只記「開始播放」，暫停不算
+  if (els.taskAudio.src && els.taskAudio.paused) window.track && window.track("replay_audio", { lesson: "holiday", question: String(currentStep + 1) });
   toggleTaskAudio();
 });
 
@@ -771,6 +774,8 @@ els.retryBtn.addEventListener("click", () => {
 });
 
 els.finishBtn.addEventListener("click", () => {
+  // GA4：correct = 已送出且不需再練習的題數；正在播完成動畫時不重複記
+  if (!els.missionLayout.classList.contains("is-completing")) window.track && window.track("lesson_complete", { lesson: "holiday", correct: answers.filter(a => a.completed && !a.needsPractice).length, total: tasks.length });
   showReview();
 });
 
@@ -843,6 +848,8 @@ els.checkBtn.addEventListener("click", () => {
     completed: isAnswerReady(answer || ""),
     needsPractice: needsMorePractice(answer || "")
   });
+  // GA4：題目以第幾題當代號，不送學生的回答文字
+  if (answer) window.track && window.track("answer_result", { lesson: "holiday", question: String(currentStep + 1), result: answers[currentStep].needsPractice ? "wrong" : "correct" });
   updateDeveloperMode();
   updateStepLocks();
   updateFinishPanel();

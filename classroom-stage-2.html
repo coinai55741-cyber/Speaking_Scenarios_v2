@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
   <script src="/dev-lock.js?v=20261117"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -997,7 +997,7 @@ const QUIZ=(()=>{
     bGo=box.querySelector(".wt-go"); bSkip=box.querySelector(".wt-skip");
     res=box.querySelector(".wt-res"); prog=box.querySelector(".wt-prog");
     if(AI_URL==="demo") box.querySelector(".wt-demo").style.display="block";
-    bGo.onclick=submit; bSkip.onclick=next;
+    bGo.onclick=submit; bSkip.onclick=()=>{ window.track && window.track("skip_question", {lesson: L && L.tab, question: list[at] && list[at].w}); next(); };
     inp.onkeydown=e=>{ if(e.key==="Enter") submit(); };
     bMic.onclick=speak;
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1059,6 +1059,7 @@ const QUIZ=(()=>{
       }
       const v=j.verdict===2?2:j.verdict===1?1:0;
       if(v===2) right++;
+      window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: v===2 ? "correct" : "wrong"});
       res.textContent=(v===2?"✓ ":v===1?"～ ":"✗ ")+(j.hint||"");
       res.className="wt-res v"+v;
       bGo.disabled=false; bGo.textContent="下一題"; bGo.onclick=next;
@@ -1245,8 +1246,9 @@ const SAY=(()=>{
     bNext=box.querySelector(".sq-next"); bSkip=box.querySelector(".sq-skip");
     res=box.querySelector(".sq-res"); prog=box.querySelector(".sq-prog");
     demo=box.querySelector(".sq-demo");
-    bMic.onclick=speak; bNext.onclick=next; bSkip.onclick=next;
+    bMic.onclick=speak; bNext.onclick=next; bSkip.onclick=()=>{ window.track && window.track("skip_question", {lesson: L && L.tab, question: list[at] && list[at].w}); next(); };
     bHear.onclick=()=>{ const q=list[at]; if(!q) return;
+      window.track && window.track("replay_audio", {lesson: L && L.tab, question: q.w});
       if(audio) audio.pause(); audio=new Audio(BASE+q.u+".mp3"); audio.play().catch(()=>{}); };
     box.addEventListener("pointerdown",e=>e.stopPropagation());
   }
@@ -1297,6 +1299,7 @@ const SAY=(()=>{
     const r=await sess.finish();
     busy=false;
     if(list[at]!==q) return;
+    if(r.ok) window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: r.pass ? "correct" : "wrong"});
     elW.textContent=q.w; elW.className="sq-ans on";
     bHear.disabled=false; bNext.disabled=false;
     if(r.ok && r.pass){ right++; res.textContent="✓ 著咧！就係「"+q.w+"」。"; res.className="sq-res v2"; }
@@ -1361,6 +1364,7 @@ const SAY=(()=>{
       if(list[at]!==q) return;              /* 已經換題 */
       if(p.method==="pinyin") r={v: p.pass?2:(p.ratio>=0.6?1:0), got:r.got};
     }
+    if(r.v>=0) window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: r.v===2 ? "correct" : "wrong"});
     elW.textContent=q.w; elW.className="sq-ans on";
     bHear.disabled=false; bNext.disabled=false;
     if(r.v===2){ right++;
@@ -1440,6 +1444,7 @@ LESSONS.forEach((les,i)=>{
 function load(i){
   [...$("tabs").children].forEach((t,j)=>t.classList.toggle("on",i===j));
   L=LESSONS[i];
+  window.track && window.track("lesson_start", {lesson: L.tab || L.id});
   $("bg").innerHTML = BG_OVERRIDE[L.id]
     || (L.room==="yard" ? YARD : L.room==="bare" ? YARD_BARE : BRICK);
   $("furn").innerHTML = (L.id in FURN_OVERRIDE) ? FURN_OVERRIDE[L.id] : L.furn;
@@ -1529,6 +1534,7 @@ function score(){
 
 function check(){
   const got=placed.map(p=>p.ch).join("");
+  window.track && window.track("answer_result", {lesson: L.tab || L.id, question: cur.w, result: got===cur.w ? "correct" : "wrong"});
   if(got===cur.w){
     [...slotsEl.children].forEach(s=>{s.classList.remove("filled");s.classList.add("good");});
     play(cur.u); reveal(cur.w); solved.add(idx); score();
@@ -1558,7 +1564,7 @@ function reveal(w){
   if(g){ g.classList.add("on","pop"); setTimeout(()=>g.classList.remove("pop"),720); }
 }
 
-$("btnPlay").onclick=()=>{ if(cur) play(cur.u); };
+$("btnPlay").onclick=()=>{ if(cur){ play(cur.u); window.track && window.track("replay_audio", {lesson: L.tab || L.id, question: cur.w}); } };
 $("btnAns").onclick=()=>{
   if(!cur) return;
   $("btnAns").disabled=true; $("btnDemo").disabled=true;
@@ -1577,6 +1583,7 @@ $("btnAns").onclick=()=>{
 $("btnSkip").onclick=()=>{
   const left=L.words.map((o,i)=>i).filter(i=>!solved.has(i));
   if(left.length<2) return line("賰這個爾咧",1800);
+  window.track && window.track("skip_question", {lesson: L.tab || L.id, question: cur && cur.w});
   unplace(0);
   idx=left[(left.indexOf(idx)+1)%left.length];
   nextWord();
@@ -1603,6 +1610,7 @@ function finish(){
   $("btnPlay").disabled=$("btnDemo").disabled=$("btnSkip").disabled=$("btnAns").disabled=true;
   line("全部到齊咧！",3600);
   const self=L.words.length-given.size;
+  window.track && window.track("lesson_complete", {lesson: L.tab || L.id, correct: self, total: L.words.length});
   const base = given.size
     ? `十個詞全部到齊。其中 ${self} 個係你自家拼出來个，${given.size} 個看過解答。`
     : "十個詞全部係你自家拼出來个，一擺解答都無看。";

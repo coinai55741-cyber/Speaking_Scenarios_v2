@@ -506,6 +506,7 @@ function startLesson(lesson) {
   earnedQuestions = new Set();
   missedQuestions = new Set();
   failedAttempts = {};
+  window.track && window.track("lesson_start", { lesson });
   renderQuestion();
   showScreen("play");
   renderDeveloperPanel();
@@ -1165,6 +1166,8 @@ async function recognizeBreakfastSpeech(blob, attempt = speechAttempt) {
 
 async function handleSpeechAnswer(text, question, options = {}) {
   const pass = typeof options.forcePass === "boolean" ? options.forcePass : await speechMatchesQuestionByPinyin(text, question);
+  // GA4：題目以標準答案（食物）當代號，不送學生念的內容
+  window.track && window.track("answer_result", { lesson: "1", question: [].concat(question.answer).join("+"), result: pass ? "correct" : "wrong" });
   els.feedback.hidden = false;
   if (!pass) {
     markCurrentQuestionMissed();
@@ -1304,6 +1307,7 @@ function retryQuestion() {
 }
 
 function skipQuestion() {
+  window.track && window.track("skip_question", { lesson: "1", question: [].concat(activeQuestions[currentIndex]?.answer || "").join("+") });
   markCurrentQuestionMissed();
   playButtonSound();
   nextQuestion();
@@ -1313,6 +1317,7 @@ function nextQuestion() {
   if (currentIndex >= activeQuestions.length - 1) {
 
     playSound("complete");
+    window.track && window.track("lesson_complete", { lesson: "1", correct: earnedQuestions.size, total: activeQuestions.length });
     completedLessons.add("1");
     localStorage.setItem("breakfastCompletedLessons", JSON.stringify([...completedLessons]));
     updateLessonCards();

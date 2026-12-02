@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
   <script src="/dev-lock.js?v=20261117"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -673,6 +673,7 @@ const ASR=(()=>{
 const lineEl=$("line"), tray=$("tray"), gt=$("gt"), waveEl=$("wave");
 let i=0, audio=null, drag=null, done={}, myUrl=null, rec=null, chunks=[];
 let sig=0, combo=0, fixed=0, clean=true, best=0, cleanN=0;
+const LESSON_NAME="庄頭廣播電台";   /* GA4 學習事件用 */
 
 /* 波形 */
 function wave(n, gaps){
@@ -759,6 +760,7 @@ function togglePlay(){
     audio.pause();
     stopKara();
   }else{
+    window.track && window.track("replay_audio", { lesson: LESSON_NAME, question: Q[i].w });
     play(S[Q[i].si].u);
   }
 }
@@ -784,8 +786,12 @@ window.addEventListener("pointerup",e=>{
   if(sen.sy[k]===syl){
     g.textContent=syl; g.classList.add("done"); done[k]=1;
     btn.classList.add("used"); waveFix(k);
-    if(Object.keys(done).length===q.span.length) finish();
+    if(Object.keys(done).length===q.span.length){
+      window.track && window.track("answer_result", { lesson: LESSON_NAME, question: q.w, result: "correct" });
+      finish();
+    }
   }else{
+    window.track && window.track("answer_result", { lesson: LESSON_NAME, question: q.w, result: "wrong" });
     clean=false; combo=0; $("combo").textContent=0;
     g.classList.add("bad"); setTimeout(()=>g.classList.remove("bad"),720);
     quake();
@@ -823,6 +829,7 @@ $("btnWavePlay").onclick=togglePlay;
 $("spk").onclick=togglePlay;
 $("bAns").onclick=()=>{
   const q=Q[i], s=S[q.si];
+  window.track && window.track("skip_question", { lesson: LESSON_NAME, question: q.w });
   clean=false;
   q.span.forEach(k=>{
     const g=document.querySelector(`#line .slot[data-k="${k}"]`);
@@ -951,6 +958,7 @@ function confetti(){
   setTimeout(()=>box.classList.remove("on"),7000);
 }
 function showOver(){
+  window.track && window.track("lesson_complete", { lesson: LESSON_NAME, correct: cleanN, total: Q.length, score: sig });
   $("oSig").textContent=sig+"%";
   $("oClean").textContent=cleanN+" / "+Q.length;
   $("oBest").textContent=best;
@@ -964,6 +972,7 @@ $("oAgain").onclick=()=>{
   $("over").classList.remove("on");
   i=0; sig=0; combo=0; fixed=0; best=0; cleanN=0;
   $("sig").style.width="0%"; $("combo").textContent="0"; $("fix").textContent="0";
+  window.track && window.track("lesson_start", { lesson: LESSON_NAME });
   build();
 };
 $("oPlay").onclick=async()=>{
@@ -1095,6 +1104,7 @@ if (devBtnSendManual) {
 
 // 初始化
 setDebugMode(debugMode);
+window.track && window.track("lesson_start", { lesson: LESSON_NAME });
 build();
 </script>
 </body>

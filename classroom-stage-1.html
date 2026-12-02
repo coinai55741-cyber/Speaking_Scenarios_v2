@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
   <script src="/dev-lock.js?v=20261117"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -267,6 +267,7 @@ window.addEventListener("message", e => {
       if (token !== evalToken) return;          /* 已有較新的判定 */
     }
     lastJudgeResult = result;
+    if (cleanedGot && result) trackStage1Answer(targetWord, !!result.pass);
 
     let stars = 1;
     let message = "";
@@ -458,6 +459,7 @@ function load(i){
   currentLessonIdx = i;
   [...tabs.children].forEach((t,j) => t.classList.toggle("on", i === j));
   frame.srcdoc = decode(GAMES[i].b64);
+  window.track && window.track("lesson_start", {lesson: GAMES[i].lesson});
   announce();
   renderDeveloperPanel();
 }
@@ -512,6 +514,13 @@ function countFailedAttempt() {            /* 同一擺錄音辨識結果會回�
   if (failedCountedRec !== stage1RecId) { failedCountedRec = stage1RecId; failedCount++; }
   return failedCount >= MAX_FAILED_ATTEMPTS;
 }
+/* GA4 學習事件：同一擺錄音評分結果會回來幾下，只記一擺（question 係題目詞，毋送辨識文字） */
+let trackedAnswerRec = -1;
+function trackStage1Answer(word, ok) {
+  if (trackedAnswerRec === stage1RecId) return;
+  trackedAnswerRec = stage1RecId;
+  window.track && window.track("answer_result", {lesson: GAMES[currentLessonIdx]?.lesson, question: word, result: ok ? "correct" : "wrong"});
+}
 function showStage1Notice(message) {
   /* 子畫面自家个比對評分會晏兜仔蓋過提示，過一下再補一擺（還係同一擺錄音、同一隻詞正補） */
   const recId = stage1RecId;
@@ -538,6 +547,7 @@ function awardFromScore(r) {
   else { stars = 0; message = r.silent ? "無聽著聲音，請靠近麥克風再唸一擺。" : "評分無成功，請再唸一擺。"; }
   if (!r.ok && !r.silent) notice = SERVICE_DOWN_MSG;                       /* 服務暫停：毋算唸毋著 */
   else if (r.ok && !r.pass && countFailedAttempt()) notice = TOO_MANY_FAILS_MSG;
+  if (r.ok) trackStage1Answer(frame.contentDocument?.querySelector(".echo-w")?.textContent?.trim() || lastTargetWord || "", !!r.pass);
   const doc = frame.contentDocument;
   if (doc) {
     const starsEl = doc.querySelector(".echo-stars");

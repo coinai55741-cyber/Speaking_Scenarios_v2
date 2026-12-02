@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hak-Hant-TW">
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
   <script src="/dev-lock.js?v=20261117"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -517,6 +517,7 @@ const $ = id => document.getElementById(id);
 let li = 0, list = [], at = 0, typed = "", stage = "spell";
 let audio = null, hidden = true;      /* 題目拼音先囥矇矇个，撳「看一下」正顯出來 */
 let micStream = null;
+let doneTracked = false;              /* GA4：lesson_complete 一課只記一擺 */
 
 const norm = s => String(s).replace(/\s+/g," ").trim();
 
@@ -531,6 +532,7 @@ function start(){
   list = DATA[li].w.slice();
   for(let i=list.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [list[i],list[j]]=[list[j],list[i]]; }
   at = 0;
+  doneTracked = false; window.track && window.track("lesson_start", {lesson: DATA[li].g});
   tabs(); show();
 }
 
@@ -571,6 +573,7 @@ function show(){
 function done(){
   $("hak").textContent = "煞咧";
   $("gloss").textContent = DATA[li].g + " 一課全過";
+  if(!doneTracked){ doneTracked = true; window.track && window.track("lesson_complete", {lesson: DATA[li].g, total: list.length}); }   /* 煞咧再撳「跳過」毋重記 */
   typed = "";
   $("targ").textContent = ""; $("slot").textContent = "揀別課抑係再來一擺";
   $("slot").className = "slot empty";
@@ -588,7 +591,7 @@ function play(){
   audio.play().catch(()=>{});
   const b = $("listen"); b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
 }
-$("listen").onclick = play;
+$("listen").onclick = () => { if(list[at]) window.track && window.track("replay_audio", {lesson: DATA[li].g, question: list[at].w}); play(); };
 
 $("peek").onclick = () => {
   hidden = !hidden;
@@ -842,6 +845,7 @@ async function judge(got){
     if(list[at] !== q || stage !== "say") return;          /* 已經換題 */
     if(p.method === "pinyin") a = { hit: p.hit, ok: p.ok, n: p.n };
   }
+  if(heard) window.track && window.track("answer_result", {lesson: DATA[li].g, question: q.w, result: (a.ok === a.n && a.n > 0) ? "correct" : "wrong"});
   if(a.ok === a.n && a.n > 0){
     $("heard").innerHTML = "念著咧：<b>" + q.w + "</b>";
     passed();
@@ -879,6 +883,7 @@ async function finishScore(){
   const r = await sess.finish();
   releaseMic();
   if(list[at] !== q || stage !== "say") return;
+  if(r.ok) window.track && window.track("answer_result", {lesson: DATA[li].g, question: q.w, result: r.pass ? "correct" : "wrong"});
   if(r.ok && r.pass){ $("heard").innerHTML = "念著咧：<b>" + q.w + "</b>"; passed(); return; }
   if(r.ok){ countWrong(); $("heard").innerHTML = "還差兜仔，撳「聽一擺」再跈等念看啊。" + (wrongTries >= MAX_WRONG ? "<br>" + GIVE_UP_MSG : ""); return; }
   if(r.silent){ $("heard").innerHTML = "無聽著聲。靠近麥克風再念一擺。"; return; }
@@ -941,7 +946,7 @@ function showPic(q){
 }
 
 $("next").onclick = () => { if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
-$("skip").onclick = () => { if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
+$("skip").onclick = () => { if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: list[at].w}); if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
 
 $("foot").textContent = ASR_URL ? "" : "（還吂設定客語語音辨識 —— 這下用示範模式）";
 tabs(); start(); initDebugToggle(); renderDeveloperPanel();

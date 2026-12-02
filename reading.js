@@ -497,6 +497,8 @@
 
   function showSummary() {
     if (!answers.every(answer => answer.completed)) return;
+    // GA4：score = 各段文字吻合率平均（0–100），不送辨識文字
+    window.track && window.track('lesson_complete', { lesson: lesson.id, total: answers.length, score: Math.round(100 * answers.reduce((sum, answer, index) => { const r = alignText(lesson.passages[index].lines, answer.transcript); return sum + (r.totalSpoken > 0 ? r.matchCount / r.totalSpoken : 0); }, 0) / answers.length) });
     $('audioPreview').pause();
     $('readingMission').hidden = true;
     $('readingSummary').hidden = false;
@@ -665,6 +667,7 @@
   }
 
   function startReadingMission() {
+    window.track && window.track('lesson_start', { lesson: lesson.id });
     if ($('readingIntro')) $('readingIntro').hidden = true;
     if ($('readingMission')) {
       $('readingMission').hidden = false;

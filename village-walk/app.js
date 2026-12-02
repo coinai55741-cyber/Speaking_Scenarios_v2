@@ -117,6 +117,7 @@
 
  // 儲存走讀每題 AI 評估資料
  const walkRecords = {};
+ let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
  let page=1, recording=false, busy=false, recorder=null, stream=null, chunks=[], hintOpen=false;
  let recordDuration=0, recordTimerHandle=null;
 
@@ -251,6 +252,8 @@
 
    const totalScore = doneList.reduce((acc, cur) => acc + (cur.score || 0), 0);
    const avgScore = doneList.length > 0 ? Math.round(totalScore / doneList.length) : (attemptedList.length > 0 ? 85 : 0);
+   // GA4：每輪只記一次結算；仍有題目在背景評分時不送暫定分數
+   if (!walkCompleteTracked) { walkCompleteTracked = true; window.track && window.track("lesson_complete", { lesson: "village-walk", total: questionKeys.length, score: (isAllDone && doneList.length) ? avgScore : undefined }); }
 
    let itemsHtml = '';
    questionKeys.forEach((k, idx) => {
@@ -639,7 +642,7 @@
    if (oldBoard) oldBoard.remove();
 
    const c=controls[page]||{};
-   if(page===1){hit(c.start,()=>{play(A.click);transition(2)},'開始挑戰');updateDeveloperPanel();return}
+   if(page===1){hit(c.start,()=>{play(A.click);walkCompleteTracked=false;window.track&&window.track("lesson_start",{lesson:"village-walk"});transition(2)},'開始挑戰');updateDeveloperPanel();return}
    if(page>=2&&page<=20&&page%2===0){hit(c.hint,toggleHint,'觀察提示');hit(c.record,recordToggle,'開始錄音／停止錄音並送出辨識');updateDeveloperPanel();return}
    if(page>=3&&page<=21&&page%2===1){
      hit(c.retry,()=>{play(A.click);go(page-1)},'重新錄音');

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
   <script src="/dev-lock.js?v=20261117"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1356,8 +1356,12 @@
       return a;
     }
 
+    /* GA4 學習事件用：目前單元名稱 */
+    const lessonName = () => DATA[li] ? (DATA[li].g ? DATA[li].g + " " : "") + DATA[li].n : "";
+
     function start() {
       list = shuffle(DATA[li].w); at = 0; right = 0;
+      window.track && window.track("lesson_start", { lesson: lessonName() });
       $("over").classList.remove("on");
       tabs(); show();
       renderDeveloperPanel();
@@ -1372,7 +1376,7 @@
       audio.play().catch(() => { });
       const b = $("play"); b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
     }
-    $("play").onclick = play;
+    $("play").onclick = () => { window.track && window.track("replay_audio", { lesson: lessonName(), question: list[at] && list[at].w }); play(); };
 
     /* 提示：搉等正顯示客語字，放手隨時囥轉去 */
     (function () {
@@ -1440,6 +1444,7 @@
       // 判斷是否正確：只收客語正字（打華語釋義毋算）
       const isCorrect = (ans === clean(q.w));
 
+      window.track && window.track("answer_result", { lesson: lessonName(), question: q.w, result: isCorrect ? "correct" : "wrong" });
       if (!isCorrect) {
         tries++;
         const i = $("inp");
@@ -1537,6 +1542,7 @@
       if (done) return;
       done = true;
       const q = list[at];
+      window.track && window.track("skip_question", { lesson: lessonName(), question: q && q.w });
       $("inp").disabled = true; $("send").disabled = true; $("next").disabled = false;
       $("hint").innerHTML = "這題先過。答案係「" + (q ? q.w : "") + "」。";
       document.body.classList.add("has-reveal");
@@ -1553,6 +1559,7 @@
 
     function over() {
       $("pi").style.width = "100%";
+      window.track && window.track("lesson_complete", { lesson: lessonName(), correct: right, total: list.length, score: list.length ? Math.round(right / list.length * 100) : 0 });
       $("oT").textContent = (DATA[li].g ? DATA[li].g + "　" : "") + DATA[li].n + " 煞咧";
       $("oS").textContent = right + " / " + list.length;
       $("oP").textContent = right === list.length ? "逐隻都打著咧！"

@@ -381,6 +381,8 @@ function initParticipationWidget() {
     }
     saveLocalResponse("wish", payload);
     maybeSendToGoogleForm({ formType: "wish", ...payload });
+    // GA4：只送下拉選單的主題分類，不送願望內容或身分
+    window.track && window.track("wish_submit", { topic: payload.topic });
     wishPanel.reset();
     if (wishCount) wishCount.textContent = "0";
     setStatus("收到你的願望了！我們會整理大家的想法，作為之後新增任務的參考。");
@@ -398,6 +400,8 @@ function initParticipationWidget() {
     saveLocalResponse("vote", payload);
     const { summary, rows } = describeVotes(votes);
     maybeSendToGoogleForm({ formType: "vote", votes: summary, voteItems: JSON.stringify(rows) });
+    // GA4：只送勾選數量，不送項目內容
+    window.track && window.track("vote_submit", { item_count: votes.length });
     votePanel.reset();
     setStatus(`謝謝你投票！已收到 ${votes.length} 個想法，結果會整理成下一波任務建議。`);
   });

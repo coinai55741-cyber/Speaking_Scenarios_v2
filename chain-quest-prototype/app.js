@@ -2267,6 +2267,8 @@ class GraphStateManager {
     this.nodeInteractions = {};
     this.chatHistory = []; // 💬 LINE 連續對話歷史記錄
     this.randomWeatherKey = "rain";
+    // GA4：新開始一個情境任務（首次進入、切到新情境、重新挑戰都算）
+    window.track && window.track("lesson_start", { lesson: scenario.id });
 
     if (scenarioId === "weather_outfit") {
       this.initRandomWeather();
@@ -3436,6 +3438,8 @@ class UIController {
     });
     this.updatePipelineStep(3, evalResult.isMatch ? "success" : "fail", evalResult);
     this.setLlmFallbackNotice(evalResult);
+    // GA4：question 用題目節點 id，不送學生說的內容
+    window.track && window.track("answer_result", { lesson: scenario.id, question: nodeConfig.id, result: evalResult.isMatch ? "correct" : "wrong" });
 
     // 呈現學生氣泡
     if (this.els.studentSpeechBubble) this.els.studentSpeechBubble.hidden = false;
@@ -5010,6 +5014,9 @@ class UIController {
     }
     if (this.els.statusDot) this.els.statusDot.className = "status-dot is-success";
     if (this.els.statusTip) this.els.statusTip.textContent = "恭喜完成本情境所有連鎖任務！";
+    // GA4：以本輪對話紀錄統計作答次數與答對次數
+    const userTurns = (this.state.chatHistory || []).filter((m) => m.sender === "user");
+    window.track && window.track("lesson_complete", { lesson: scenario.id, correct: userTurns.filter((m) => m.isMatch).length, total: userTurns.length });
   }
 }
 

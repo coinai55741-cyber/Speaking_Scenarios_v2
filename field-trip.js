@@ -183,6 +183,16 @@
       setAsrState("success", "全部通關", `🎉 恭喜完成 5 題挑戰！總得分：${state.score} 分`);
     }
 
+    // GA4：進入第 1 題算開始、進入通關畫面算完成（各只記一次，重新開始會換新的 state）
+    if (state.screen === 1 && !state.startTracked) {
+      state.startTracked = true;
+      window.track && window.track("lesson_start", { lesson: "field-trip" });
+    }
+    if (state.screen >= 11 && !state.completeTracked) {
+      state.completeTracked = true;
+      window.track && window.track("lesson_complete", { lesson: "field-trip", correct: state.completed.filter(Boolean).length, total: questions.length, score: state.score });
+    }
+
     updateDeveloperPanel();
     renderHotspots();
   }
@@ -846,6 +856,8 @@
   async function handleRecognitionResult(q, transcript, scored) {
     if (answerInput && !scored) answerInput.value = transcript || "";
     const isPassed = scored ? scored.pass : await judgeAnswer(q, transcript);
+    // GA4：沒聽到聲音不算作答；題目以標準答案當代號，不送辨識文字
+    if (isPassed || transcript || scored) window.track && window.track("answer_result", { lesson: "field-trip", question: q.answer, result: isPassed ? "correct" : "wrong" });
     const isMandarin = isMandarinMode();
     const targetTxt = isMandarin ? (q.mandarinAnswer || q.answer) : q.answer;
 
@@ -902,6 +914,7 @@
     if (state.screen === q.before) {
       // 在題目頁跳過：不給分，也不經過「答對了」結算圖，直接到下一題
       showToast(`已跳過第 ${q.id} 題`);
+      window.track && window.track("skip_question", { lesson: "field-trip", question: q.answer });
       playSkipSfx();
       state.screen = Math.min(11, q.after + 1);
       render();
@@ -925,6 +938,7 @@
     }
 
     if (action === "listen") {
+      if (q) window.track && window.track("replay_audio", { lesson: "field-trip", question: q.answer });
       playLesson(q?.audio);
       return;
     }

@@ -232,6 +232,8 @@ function renderFinalResultBoard() {
 
   const totalScore = doneList.reduce((acc, cur) => acc + (cur.score || 0), 0);
   const avgScore = doneList.length > 0 ? Math.round(totalScore / doneList.length) : (attemptedList.length > 0 ? 82 : 0);
+  // GA4：每輪只記一次結算；仍有題目在背景評分時不送暫定分數
+  if (!networldCompleteTracked) { networldCompleteTracked = true; window.track && window.track("lesson_complete", { lesson: "networld", total: questionKeys.length, score: (isAllDone && doneList.length) ? avgScore : undefined }); }
 
   let itemsHtml = '';
   questionKeys.forEach((k, idx) => {
@@ -357,8 +359,13 @@ function renderFinalResultBoard() {
   stage.appendChild(board);
 }
 
+let networldCompleteTracked = false;
+
 function show(n) {
+  const prevPage = page;
   page = Math.max(1, Math.min(18, n));
+  // GA4：從封面進入第 1 題即視為開始測驗
+  if (prevPage === 1 && page === 2) { networldCompleteTracked = false; window.track && window.track("lesson_start", { lesson: "networld" }); }
   img.src = `assets/images/screen-${String(page).padStart(2, '0')}.jpg`;
   document.querySelector('#status').textContent = `${page} / 18`;
   hs.innerHTML = '';

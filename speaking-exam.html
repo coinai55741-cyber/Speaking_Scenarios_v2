@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>模擬客語能力口說測驗</title>
@@ -611,9 +611,10 @@ function playMyRecording(){
   }
 }
 
-// 播放題目語音
-function playQuestionAudio(dataUri){
+// 播放題目語音（fromButton = 考生自己按「播放／重新播放示範語音」，自動播放不算）
+function playQuestionAudio(dataUri, fromButton){
   if (!dataUri) return;
+  if (fromButton) window.track && window.track('replay_audio', { lesson: 'speaking-exam', question: `q${state.pos + 1}` });
   stopQuestionAudio();
   stopPreviewAudio();
   try{
@@ -888,6 +889,8 @@ function startExam(){
   state.screen = 'question';
   state.pos = 0;
   state.log = [];
+  state.completeTracked = false;
+  window.track && window.track('lesson_start', { lesson: 'speaking-exam' });
   enterQuestion(0);
 }
 
@@ -1074,6 +1077,7 @@ async function submitAnswer(){
     releaseMicStream();
     state.screen = 'result';
     render();
+    trackExamComplete();
   } else {
     enterQuestion(state.pos);
   }
@@ -1144,7 +1148,16 @@ async function evaluateQuestionInBackground(pos, q, rawBlob, recordDuration){
   // 若使用者已進入成績結算頁，即時局部刷新畫面
   if (state.screen === 'result'){
     render();
+    trackExamComplete();
   }
+}
+
+// GA4：進入結算頁且所有題目都評分完才記 lesson_complete（只記一次）；score 與畫面上的平均總分算法相同
+function trackExamComplete(){
+  if (state.completeTracked || state.screen !== 'result' || state.log.some(x => x && x.pending)) return;
+  state.completeTracked = true;
+  const done = state.log.filter(x => x && !x.pending);
+  window.track && window.track('lesson_complete', { lesson: 'speaking-exam', total: examQuestions.length, score: done.length ? Math.round(done.reduce((sum, x) => sum + x.score, 0) / done.length) : undefined });
 }
 
 function restartExam(){
@@ -1199,6 +1212,7 @@ function skipCurrentQuestion(){
   resetRecording();
 
   const q = examQuestions[state.pos];
+  window.track && window.track('skip_question', { lesson: 'speaking-exam', question: `q${state.pos + 1}` });
   state.log[state.pos] = {
     level: q.level,
     type: q.type,
@@ -1219,6 +1233,7 @@ function skipCurrentQuestion(){
     releaseMicStream();
     state.screen = 'result';
     render();
+    trackExamComplete();
   } else {
     enterQuestion(state.pos);
   }
@@ -1290,7 +1305,7 @@ function renderQuestion(){
             ${isAudioPlaying ? '題目語音播放中，請仔細聆聽…' : '聽取題目示範音'}
           </span>
         </div>
-        <button type="button" onclick="playQuestionAudio('${q.audio}')" class="text-[12px] font-semibold text-[#33517A] bg-white px-3 py-1 rounded-full border border-indigo-200 hover:bg-indigo-50 cursor-pointer">
+        <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="text-[12px] font-semibold text-[#33517A] bg-white px-3 py-1 rounded-full border border-indigo-200 hover:bg-indigo-50 cursor-pointer">
           ${isAudioPlaying ? '重聽一次 ↺' : '▶ 播放題目音'}
         </button>
       </div>`;
@@ -1387,7 +1402,7 @@ function renderQuestion(){
           ${esc(q.type)}
         </span>
         ${q.audio ? `
-          <button type="button" onclick="playQuestionAudio('${q.audio}')" class="play-btn rounded-full px-3.5 py-1 text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="play-btn rounded-full px-3.5 py-1 text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer">
             <span>🔊</span> ${isAudioPlaying ? '播放中…' : '播題目音'}
           </button>
         ` : ''}
@@ -1417,7 +1432,7 @@ function renderQuestion(){
             （正式認證考場不顯示文本與拼音；示範音播畢響鈴「叮！」一聲後請開口複誦）
           </div>
           <div class="flex items-center justify-center gap-3">
-            <button type="button" onclick="playQuestionAudio('${q.audio}')" class="play-btn rounded-full px-6 py-2.5 text-[13.5px] font-bold flex items-center gap-2 shadow-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+            <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="play-btn rounded-full px-6 py-2.5 text-[13.5px] font-bold flex items-center gap-2 shadow-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer">
               <span>${isAudioPlaying ? '🔄 重新播放示範語音' : '▶ 播放題目示範語音'}</span>
             </button>
           </div>

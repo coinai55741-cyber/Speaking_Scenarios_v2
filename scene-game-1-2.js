@@ -263,6 +263,8 @@ function renderTabs() {
   )).join("");
   els.tabs.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", () => {
+      // GA4：從其他分頁切進「任務遊戲」算開始任務
+      if (STAGES[Number(button.dataset.stage)]?.id === "mission1" && STAGES[state.stageIndex]?.id !== "mission1") window.track && window.track("lesson_start", { lesson: "mission1" });
       state.stageIndex = Number(button.dataset.stage);
       stopCallAudio();
       saveProgress();
@@ -580,9 +582,13 @@ function renderTeaching() {
     state.chineseVisible = !state.chineseVisible;
     renderTeaching();
   });
-  document.querySelector("#playVoice").addEventListener("click", () => playAudio(audioUrl(audioFile)));
+  document.querySelector("#playVoice").addEventListener("click", () => {
+    window.track && window.track("replay_audio", { lesson: "teaching", question: audioFile });
+    playAudio(audioUrl(audioFile));
+  });
   document.querySelector("#nextLine").addEventListener("click", () => {
     if (state.teachingIndex >= LESSON.teaching.length - 1) {
+      window.track && window.track("lesson_start", { lesson: "mission1" });
       state.stageIndex = 2;
       resetStageState();
     } else {
@@ -745,6 +751,8 @@ function bindMissionEvents(stage, mission) {
     const answer = normalizeSentence(rawAnswer);
     const target = normalizeSentence(mission.sentence);
     const matchedByCards = normalizeSentence(state.answerTokens.join("")) === target;
+    // GA4：題目以目標問句當代號，不送辨識文字
+    window.track && window.track("answer_result", { lesson: stage, question: mission.sentence, result: (answer === target || matchedByCards) ? "correct" : "wrong" });
     if (answer === target || matchedByCards) {
       playSe(8);
       state.askedPerson = state.selectedPerson;
@@ -780,8 +788,12 @@ function bindMissionEvents(stage, mission) {
   bindOptional("#playAskVoice", "click", () => playAudio(audioUrl(mission.askAudio)));
   bindOptional("#playOwnVoice", "click", playRecordedAudio);
   bindOptional("#pauseVoice", "click", pauseAudio);
-  bindOptional("#playResponseVoice", "click", () => playAudio(audioUrl(mission.responseAudio[state.askedPerson])));
+  bindOptional("#playResponseVoice", "click", () => {
+    window.track && window.track("replay_audio", { lesson: stage, question: mission.responseAudio[state.askedPerson] });
+    playAudio(audioUrl(mission.responseAudio[state.askedPerson]));
+  });
   bindOptional("#replayMission1", "click", () => {
+    window.track && window.track("lesson_start", { lesson: stage });
     resetStageState();
     render();
   });
@@ -794,12 +806,15 @@ function bindMissionEvents(stage, mission) {
       const transport = button.dataset.transport;
       const targetPerson = state.travelPerson || state.askedPerson;
       const expected = mission.transportByPerson[targetPerson];
+      // GA4：題目 = 要幫哪位（故事角色）選交通方式
+      window.track && window.track("answer_result", { lesson: stage, question: `transport-${targetPerson}`, result: transport === expected ? "correct" : "wrong" });
       if (transport === expected) {
         playSe(9);
         stopCallAudio();
         state.completedMission1.push(targetPerson);
         if (state.completedMission1.length >= 4 && !state.mission1OkPlayed) {
           state.mission1OkPlayed = true;
+          window.track && window.track("lesson_complete", { lesson: stage, correct: state.completedMission1.length, total: Object.keys(mission.transportByPerson).length });
           playMissionOkAudio();
         }
         state.transportResult = `${targetPerson}：${transport}`;

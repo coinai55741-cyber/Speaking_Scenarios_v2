@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hak-Hant-TW">
 <head>
-  <script src="/analytics.js?v=20261202"></script>
+  <script src="/analytics.js?v=20261202-track"></script>
   <script src="/dev-lock.js?v=20261117"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -907,7 +907,7 @@ function tabs(){
     '<button class="tab'+(i===li?" on":"")+'" data-i="'+i+'">'+L.g+'</button>').join("");
   [...$("tabs").children].forEach(b => b.onclick = () => { li = +b.dataset.i; start(); });
 }
-function start(){ list = DATA[li].w.slice(); at = 0; passed = new Set(); tabs(); show(); }
+function start(){ list = DATA[li].w.slice(); at = 0; passed = new Set(); window.track && window.track("lesson_start", {lesson: DATA[li].g}); tabs(); show(); }
 function lanterns(){
   const n = list.length || 1;
   const W = 26, w = n * W;
@@ -954,6 +954,7 @@ function show(){
   setTimeout(play, 350);
 }
 function done(){
+  if(stage !== "done") window.track && window.track("lesson_complete", {lesson: DATA[li].g, correct: passed.size, total: list.length});   /* 已經煞咧再撳「這句免」毋重記 */
   stage = "done";
   document.querySelector(".card").classList.add("end");   /* 藏掉標籤同播音鈕 */
   $("next").disabled = true;
@@ -971,7 +972,7 @@ function play(){
   audio.play().catch(()=>{});
   const b = $("listen"); b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
 }
-$("listen").onclick = play;
+$("listen").onclick = () => { if(list[at]) window.track && window.track("replay_audio", {lesson: DATA[li].g, question: (list[at].s || "").replace(/\[|\]/g, "")}); play(); };
 
 /* ══ 即時辨識模組 ═════════════════════════════════
    照「第三階段_加入AI版」該支原封搬過來，協定無改：
@@ -1156,6 +1157,7 @@ async function finishScore(){
   const r = await sess.finish();
   releaseMic();
   if(list[at] !== q) return;
+  if(r.ok) window.track && window.track("answer_result", {lesson: DATA[li].g, question: (q.s || "").replace(/\[|\]/g, ""), result: r.pass ? "correct" : "wrong"});
   $("marks").innerHTML = ""; $("raw").textContent = "";
   if(!r.ok){
     $("jtit").textContent = r.silent ? "無聽著聲" : "評分無成功，請再念一擺";
@@ -1216,6 +1218,7 @@ async function judge(got){
   }
   const rate = a.n ? a.ok / a.n : 0;
   const ok = rate >= PASS;
+  if(heard) window.track && window.track("answer_result", {lesson: DATA[li].g, question: q.s.replace(/\[|\]/g, ""), result: ok ? "correct" : "wrong"});
 
   $("heard").innerHTML = "";
   $("marks").innerHTML = exp.map((c,i) =>
@@ -1237,7 +1240,7 @@ $("demo").onclick = () => { if(list[at]){ passed.add(at); lanterns();
 
 function go(n){ if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at = n; show(); }
 $("next").onclick = () => go(at + 1);
-$("skip").onclick = () => go(at + 1);
+$("skip").onclick = () => { if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: (list[at].s || "").replace(/\[|\]/g, "")}); go(at + 1); };
 
 $("foot").textContent = ASR_URL ? "" : "（還吂設定客語語音辨識 —— 這下用示範模式）";
 
