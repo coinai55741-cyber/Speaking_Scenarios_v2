@@ -1,0 +1,119 @@
+/**
+ * 「到來上客繼續學」按鈕（全站共用）
+ * 遊戲完成時，在完成畫面放一個連到來上客（12basic）對應課的按鈕。
+ *
+ * 用法：
+ *   <script src="/laishangke-cta.js?v=..."></script>
+ *   LaishangkeCTA.show(容器元素, { step: 4, semester: 1, no: 2, dialect: "sixian" });
+ *   LaishangkeCTA.hide(容器元素);   // 換課或重玩時收起來
+ *
+ * step = 年級（1–9；高中 10–12），semester = 1 上 / 2 下，no = 課次
+ * dialect = sixian / hailu / dabu / raoping / zhaoan / southSixian（預設 sixian）
+ * 課名從 /data/12basic-lessons.json 讀，讀不到就只顯示年級和課次。
+ * 點擊由 analytics.js 自動記成 go_to_platform（placement = "end_screen"）。
+ */
+(function () {
+  var DIALECTS = { sixian: 1, hailu: 2, dabu: 3, raoping: 4, zhaoan: 5, southSixian: 6 };
+  var DIALECT_NAMES = { sixian: "四縣腔", hailu: "海陸腔", dabu: "大埔腔", raoping: "饒平腔", zhaoan: "詔安腔", southSixian: "南四縣腔" };
+  var HS = { "10-1": "部定學分1", "10-2": "部定學分2", "11-1": "選修學分1", "11-2": "選修學分2", "12-1": "選修學分3", "12-2": "選修學分4" };
+  var CN = "一二三四五六七八九";
+  var page = location.pathname.replace(/^\/+|\.html$/g, "").replace(/\/index$/, "") || "index";
+
+  var dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      dataPromise = fetch("/data/12basic-lessons.json?v=20261202")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return dataPromise;
+  }
+
+  function gradeLabel(step, semester) {
+    if (step > 9) return HS[step + "-" + semester] || "";
+    return CN[step - 1] + "年級(" + (semester === 1 ? "上" : "下") + ")";
+  }
+
+  function buildUrl(o, dialectId) {
+    var u = new URL("https://12basic.hakka.gov.tw/lesson");
+    u.searchParams.set("step_no", o.step);
+    u.searchParams.set("semester_no", o.semester);
+    u.searchParams.set("dialect_id", dialectId);
+    u.searchParams.set("type_no", 1);
+    u.searchParams.set("no", o.no);
+    u.searchParams.set("utm_source", "laishangke_lab");
+    u.searchParams.set("utm_medium", "minigame");
+    u.searchParams.set("utm_campaign", page);
+    u.searchParams.set("utm_content", o.step + "-" + o.semester + "-" + o.no);
+    return u.toString();
+  }
+
+  var css =
+    ".lsk-cta{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 16px;" +
+    "border:1.5px solid var(--lsk-accent,#1F3A5F);border-radius:14px;background:#fff;" +
+    "color:var(--lsk-accent,#1F3A5F);text-decoration:none;text-align:left;" +
+    "font-family:'Noto Sans TC',sans-serif;transition:background .18s,transform .18s}" +
+    ".lsk-cta:hover{background:var(--lsk-hover,#F3EBD6);transform:translateY(-1px)}" +
+    ".lsk-cta[hidden]{display:none}" +
+    ".lsk-cta .lsk-ico{flex:none;width:36px;height:36px;border-radius:50%;display:flex;" +
+    "align-items:center;justify-content:center;background:var(--lsk-accent,#1F3A5F);color:#fff;font-size:18px}" +
+    ".lsk-cta .lsk-txt{flex:1;min-width:0;line-height:1.45}" +
+    ".lsk-cta .lsk-kicker{display:block;font-size:12px;opacity:.7}" +
+    ".lsk-cta .lsk-title{display:block;font-size:15px;font-weight:700}" +
+    ".lsk-cta .lsk-sub{display:block;font-size:12px;opacity:.8}" +
+    ".lsk-cta .lsk-go{flex:none;font-size:18px;font-weight:700}";
+
+  function ensureStyle() {
+    if (document.getElementById("lsk-cta-style")) return;
+    var s = document.createElement("style");
+    s.id = "lsk-cta-style";
+    s.textContent = css;
+    document.head.appendChild(s);
+  }
+
+  function show(container, o) {
+    if (!container || !o) return;
+    ensureStyle();
+    var dialect = DIALECTS[o.dialect] ? o.dialect : "sixian";
+    var a = container.querySelector(".lsk-cta");
+    if (!a) {
+      a = document.createElement("a");
+      a.className = "lsk-cta";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("data-placement", "end_screen");
+      a.innerHTML =
+        '<span class="lsk-ico" aria-hidden="true">📖</span>' +
+        '<span class="lsk-txt"><span class="lsk-kicker">想學更多這課个客語？</span>' +
+        '<span class="lsk-title">到來上客繼續學</span><span class="lsk-sub"></span></span>' +
+        '<span class="lsk-go" aria-hidden="true">→</span>';
+      container.appendChild(a);
+    }
+    var key = o.step + "-" + o.semester + "-" + o.no;
+    a.setAttribute("data-lesson", key);
+    a.href = buildUrl(o, DIALECTS[dialect]);
+    var base = gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
+    var sub = a.querySelector(".lsk-sub");
+    sub.textContent = base + " · " + DIALECT_NAMES[dialect];
+    a.hidden = false;
+    loadData().then(function (d) {
+      if (!d || a.getAttribute("data-lesson") !== key) return;
+      var row = (d.lessons || []).filter(function (r) { return r.id === key; })[0];
+      var title = row && row.titles && (row.titles[dialect] || row.titles.sixian);
+      if (title) sub.textContent = base + "〈" + title + "〉· " + DIALECT_NAMES[dialect];
+    });
+  }
+
+  function hide(container) {
+    var a = container && container.querySelector(".lsk-cta");
+    if (a) a.hidden = true;
+  }
+
+  /* 課 id 寫法 "4-1-2"（年級-學期-課次）時可直接用 */
+  function parseId(id) {
+    var m = /^(\d{1,2})-([12])-(\d{1,2})$/.exec(id || "");
+    return m ? { step: +m[1], semester: +m[2], no: +m[3] } : null;
+  }
+
+  window.LaishangkeCTA = { show: show, hide: hide, parseId: parseId };
+})();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <script src="/analytics.js?v=20261202-track"></script>
+  <script src="/analytics.js?v=20261202-cta1"></script>
   <script src="/dev-lock.js?v=20261117"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -315,6 +315,7 @@
 </style>
 <script src="./hakka-pinyin-match.js?v=20261116-pinyin1"></script>
 <script src="./hakka-score.js?v=20261116-score1"></script>
+<script src="/laishangke-cta.js?v=20261202-cta1"></script>
 </head>
 <body>
 <a class="menu-back" href="./classroom.html" aria-label="返回單元快問快答">返回</a>
@@ -368,6 +369,7 @@
     <p class="count" id="count">0 / 10</p>
     <button class="restart" id="btnReset">重新開始</button>
   </div>
+  <div id="lskSlot"></div>
 </div>
 
 <aside id="developerPanel" class="developer-panel" hidden data-dev-panel></aside>
@@ -1457,6 +1459,7 @@ function load(i){
 
 function reset(){
   if(audio) audio.pause();
+  window.LaishangkeCTA && LaishangkeCTA.hide($("lskSlot"));
   solved.clear(); given.clear(); placed=[]; idx=0; cur=null; curTint=null;
   L.words.forEach(o=>{ const g=$("o_"+o.w); if(g) g.classList.remove("on","pop"); });
   $("tint").setAttribute("opacity","0");
@@ -1615,6 +1618,9 @@ function finish(){
     ? `十個詞全部到齊。其中 ${self} 個係你自家拼出來个，${given.size} 個看過解答。`
     : "十個詞全部係你自家拼出來个，一擺解答都無看。";
   $("hint").textContent = base;
+  /* 到來上客繼續學：課 id「4-1-2」就是來上客「四年級(上) 第2課」 */
+  const lsk = window.LaishangkeCTA && LaishangkeCTA.parseId(L.id);
+  if(lsk) LaishangkeCTA.show($("lskSlot"), Object.assign(lsk, {dialect:"sixian"}));
   setTimeout(()=>{
     /* 有辨識服務就考口說（出華語、講客語）；無就退轉去詞義考驗（出客語、打華語） */
     const ws = L.words.map(o=>({w:o.w,c:o.c,u:o.u}));

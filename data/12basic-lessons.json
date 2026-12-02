@@ -1,0 +1,2320 @@
+{
+ "source": "https://12basic.hakka.gov.tw/api/lesson/menu",
+ "fetched": "2026-12-02",
+ "url_template": "https://12basic.hakka.gov.tw/lesson?step_no={step_no}&semester_no={semester_no}&dialect_id={dialect_id}&type_no=1&no={no}",
+ "dialect_ids": {
+  "sixian": 1,
+  "hailu": 2,
+  "dabu": 3,
+  "raoping": 4,
+  "zhaoan": 5,
+  "southSixian": 6
+ },
+ "note": "type_no=1 基礎教材；type_no=2 進階教材（同課次）。標題以四縣腔為準，其他腔調標題見 titles。課程頁不用登入。",
+ "lessons": [
+  {
+   "id": "1-1-1",
+   "step_no": 1,
+   "semester_no": 1,
+   "no": 1,
+   "level": 1,
+   "grade": "一年級(上)",
+   "titles": {
+    "sixian": "𠊎好食个東西",
+    "hailu": "𠊎好食个東西",
+    "dabu": "𠊎好食个東西",
+    "raoping": "𠊎好食个東西",
+    "zhaoan": "𠊎佮意食个物件",
+    "southSixian": "𠊎好食个東西"
+   }
+  },
+  {
+   "id": "1-1-2",
+   "step_no": 1,
+   "semester_no": 1,
+   "no": 2,
+   "level": 1,
+   "grade": "一年級(上)",
+   "titles": {
+    "sixian": "𠊎會𢯭手晾衫",
+    "hailu": "𠊎會𢯭手晾衫",
+    "dabu": "𠊎會𢯭手晾衫",
+    "raoping": "𠊎會𢯭手晾衫",
+    "zhaoan": "𠊎會曉鬥晾衫",
+    "southSixian": "𠊎會𢯭手晾衫"
+   }
+  },
+  {
+   "id": "1-1-3",
+   "step_no": 1,
+   "semester_no": 1,
+   "no": 3,
+   "level": 1,
+   "grade": "一年級(上)",
+   "titles": {
+    "sixian": "𠊎歇个屋下",
+    "hailu": "𠊎歇个屋下",
+    "dabu": "𠊎戴个屋家",
+    "raoping": "𠊎戴个屋下",
+    "zhaoan": "𠊎蹛个屋下",
+    "southSixian": "𠊎歇个屋下"
+   }
+  },
+  {
+   "id": "1-1-4",
+   "step_no": 1,
+   "semester_no": 1,
+   "no": 4,
+   "level": 1,
+   "grade": "一年級(上)",
+   "titles": {
+    "sixian": "行路去學校",
+    "hailu": "行路去學校",
+    "dabu": "行路去學校",
+    "raoping": "行路去學校",
+    "zhaoan": "行路去學校",
+    "southSixian": "行路去學校"
+   }
+  },
+  {
+   "id": "1-1-5",
+   "step_no": 1,
+   "semester_no": 1,
+   "no": 5,
+   "level": 1,
+   "grade": "一年級(上)",
+   "titles": {
+    "sixian": "保護身體",
+    "hailu": "保護身體",
+    "dabu": "保護身體",
+    "raoping": "保護身體",
+    "zhaoan": "保護身體",
+    "southSixian": "保護身體"
+   }
+  },
+  {
+   "id": "1-1-6",
+   "step_no": 1,
+   "semester_no": 1,
+   "no": 6,
+   "level": 1,
+   "grade": "一年級(上)",
+   "titles": {
+    "sixian": "囥人尋",
+    "hailu": "囥人尋",
+    "dabu": "囥人尋",
+    "raoping": "囥人尋",
+    "zhaoan": "賞藏膨嬰",
+    "southSixian": "庰人尋"
+   }
+  },
+  {
+   "id": "1-2-1",
+   "step_no": 1,
+   "semester_no": 2,
+   "no": 1,
+   "level": 1,
+   "grade": "一年級(下)",
+   "titles": {
+    "sixian": "好味緒个水果",
+    "hailu": "好食个果子",
+    "dabu": "好味瑞个水果",
+    "raoping": "好味瑞个水果",
+    "zhaoan": "好食个果子",
+    "southSixian": "好味緒个水果"
+   }
+  },
+  {
+   "id": "1-2-2",
+   "step_no": 1,
+   "semester_no": 2,
+   "no": 2,
+   "level": 1,
+   "grade": "一年級(下)",
+   "titles": {
+    "sixian": "麼个色个衫",
+    "hailu": "麼个色个衫",
+    "dabu": "麼个色个衫",
+    "raoping": "麼个色个衫",
+    "zhaoan": "麼个色个衫",
+    "southSixian": "麼个色个衫"
+   }
+  },
+  {
+   "id": "1-2-3",
+   "step_no": 1,
+   "semester_no": 2,
+   "no": 3,
+   "level": 1,
+   "grade": "一年級(下)",
+   "titles": {
+    "sixian": "廳下打嘴鼓",
+    "hailu": "廳下打嘴鼓",
+    "dabu": "廳下打嘴鼓",
+    "raoping": "廳下打嘴鼓",
+    "zhaoan": "廳下答嘴鼓",
+    "southSixian": "廳下打嘴鼓"
+   }
+  },
+  {
+   "id": "1-2-4",
+   "step_no": 1,
+   "semester_no": 2,
+   "no": 4,
+   "level": 1,
+   "grade": "一年級(下)",
+   "titles": {
+    "sixian": "騎自行車",
+    "hailu": "騎自行車",
+    "dabu": "騎鐵馬",
+    "raoping": "騎自行車",
+    "zhaoan": "騎鐵馬",
+    "southSixian": "騎自行車"
+   }
+  },
+  {
+   "id": "1-2-5",
+   "step_no": 1,
+   "semester_no": 2,
+   "no": 5,
+   "level": 1,
+   "grade": "一年級(下)",
+   "titles": {
+    "sixian": "缺牙耙",
+    "hailu": "缺牙耙",
+    "dabu": "缺牙耙",
+    "raoping": "缺牙耙",
+    "zhaoan": "無牙獅",
+    "southSixian": "缺牙耙"
+   }
+  },
+  {
+   "id": "1-2-6",
+   "step_no": 1,
+   "semester_no": 2,
+   "no": 6,
+   "level": 1,
+   "grade": "一年級(下)",
+   "titles": {
+    "sixian": "跳索仔",
+    "hailu": "跳索仔",
+    "dabu": "跳索",
+    "raoping": "跳索仔",
+    "zhaoan": "學跳索",
+    "southSixian": "跳索仔"
+   }
+  },
+  {
+   "id": "2-1-1",
+   "step_no": 2,
+   "semester_no": 1,
+   "no": 1,
+   "level": 1,
+   "grade": "二年級(上)",
+   "titles": {
+    "sixian": "手路菜",
+    "hailu": "手路菜",
+    "dabu": "手路菜",
+    "raoping": "手路菜",
+    "zhaoan": "手路菜",
+    "southSixian": "手路菜"
+   }
+  },
+  {
+   "id": "2-1-2",
+   "step_no": 2,
+   "semester_no": 1,
+   "no": 2,
+   "level": 1,
+   "grade": "二年級(上)",
+   "titles": {
+    "sixian": "舊衫新花樣",
+    "hailu": "舊衫新花樣",
+    "dabu": "舊衫新花樣",
+    "raoping": "舊衫新花樣",
+    "zhaoan": "舊衫新花樣",
+    "southSixian": "舊衫新花樣"
+   }
+  },
+  {
+   "id": "2-1-3",
+   "step_no": 2,
+   "semester_no": 1,
+   "no": 3,
+   "level": 1,
+   "grade": "二年級(上)",
+   "titles": {
+    "sixian": "祕密基地",
+    "hailu": "祕密基地",
+    "dabu": "祕密基地",
+    "raoping": "祕密基地",
+    "zhaoan": "祕密基地",
+    "southSixian": "祕密基地"
+   }
+  },
+  {
+   "id": "2-1-4",
+   "step_no": 2,
+   "semester_no": 1,
+   "no": 4,
+   "level": 1,
+   "grade": "二年級(上)",
+   "titles": {
+    "sixian": "坐車仔去尞",
+    "hailu": "坐車仔出去尞",
+    "dabu": "坐車去尞",
+    "raoping": "坐車仔去尞",
+    "zhaoan": "坐車去尞",
+    "southSixian": "坐車仔去尞"
+   }
+  },
+  {
+   "id": "2-1-5",
+   "step_no": 2,
+   "semester_no": 1,
+   "no": 5,
+   "level": 1,
+   "grade": "二年級(上)",
+   "titles": {
+    "sixian": "去姐婆屋下尞",
+    "hailu": "去姐婆屋下尞",
+    "dabu": "去外阿婆屋家尞",
+    "raoping": "去姐嬤屋下尞",
+    "zhaoan": "去外媽屋下尞",
+    "southSixian": "去外阿婆屋下尞"
+   }
+  },
+  {
+   "id": "2-1-6",
+   "step_no": 2,
+   "semester_no": 1,
+   "no": 6,
+   "level": 1,
+   "grade": "二年級(上)",
+   "titles": {
+    "sixian": "份家啦",
+    "hailu": "份家啦",
+    "dabu": "份家啦",
+    "raoping": "份家啦",
+    "zhaoan": "辦家貨",
+    "southSixian": "家啦飯仔"
+   }
+  },
+  {
+   "id": "2-2-1",
+   "step_no": 2,
+   "semester_no": 2,
+   "no": 1,
+   "level": 1,
+   "grade": "二年級(下)",
+   "titles": {
+    "sixian": "營養午餐盡營養",
+    "hailu": "營養午餐盡營養",
+    "dabu": "營養午餐盡營養",
+    "raoping": "營養午餐盡營養",
+    "zhaoan": "營養午餐真營養",
+    "southSixian": "營養午餐盡營養"
+   }
+  },
+  {
+   "id": "2-2-2",
+   "step_no": 2,
+   "semester_no": 2,
+   "no": 2,
+   "level": 1,
+   "grade": "二年級(下)",
+   "titles": {
+    "sixian": "運動个時節愛著麼个",
+    "hailu": "運動个時節愛著麼个",
+    "dabu": "運動个時節愛著麼个",
+    "raoping": "運動个時節愛著麼个",
+    "zhaoan": "運動个時務愛著麼个",
+    "southSixian": "運動个時節愛著麼个"
+   }
+  },
+  {
+   "id": "2-2-3",
+   "step_no": 2,
+   "semester_no": 2,
+   "no": 3,
+   "level": 1,
+   "grade": "二年級(下)",
+   "titles": {
+    "sixian": "大拚掃",
+    "hailu": "大拚掃",
+    "dabu": "大拚掃",
+    "raoping": "大拚掃",
+    "zhaoan": "大拚掃",
+    "southSixian": "大拚掃"
+   }
+  },
+  {
+   "id": "2-2-4",
+   "step_no": 2,
+   "semester_no": 2,
+   "no": 4,
+   "level": 1,
+   "grade": "二年級(下)",
+   "titles": {
+    "sixian": "坐火車",
+    "hailu": "坐火車",
+    "dabu": "坐火車",
+    "raoping": "坐火車",
+    "zhaoan": "坐火車",
+    "southSixian": "坐火車"
+   }
+  },
+  {
+   "id": "2-2-5",
+   "step_no": 2,
+   "semester_no": 2,
+   "no": 5,
+   "level": 1,
+   "grade": "二年級(下)",
+   "titles": {
+    "sixian": "𠊎會自家洗身",
+    "hailu": "𠊎會自家洗身",
+    "dabu": "𠊎會自家洗身",
+    "raoping": "𠊎會自家洗浴",
+    "zhaoan": "𠊎會自家洗膴身",
+    "southSixian": "𠊎會自家洗身"
+   }
+  },
+  {
+   "id": "2-2-6",
+   "step_no": 2,
+   "semester_no": 2,
+   "no": 6,
+   "level": 1,
+   "grade": "二年級(下)",
+   "titles": {
+    "sixian": "學泅水(洗身仔)",
+    "hailu": "學泅水(洗身仔)",
+    "dabu": "學泅身(學泅水)",
+    "raoping": "學泅水",
+    "zhaoan": "學泅水",
+    "southSixian": "學泅水"
+   }
+  },
+  {
+   "id": "3-1-1",
+   "step_no": 3,
+   "semester_no": 1,
+   "no": 1,
+   "level": 2,
+   "grade": "三年級(上)",
+   "titles": {
+    "sixian": "公廳",
+    "hailu": "公廳",
+    "dabu": "公廳",
+    "raoping": "公廳",
+    "zhaoan": "公廳",
+    "southSixian": "廳下"
+   }
+  },
+  {
+   "id": "3-1-2",
+   "step_no": 3,
+   "semester_no": 1,
+   "no": 2,
+   "level": 2,
+   "grade": "三年級(上)",
+   "titles": {
+    "sixian": "麼儕設計个班服最靚",
+    "hailu": "麼人設計个班服最靚",
+    "dabu": "麼人設計个班服盡靚",
+    "raoping": "麼人設計个班服最靚",
+    "zhaoan": "麼儕設計个班服頭靚",
+    "southSixian": "麼人設計个班服最靚"
+   }
+  },
+  {
+   "id": "3-1-3",
+   "step_no": 3,
+   "semester_no": 1,
+   "no": 3,
+   "level": 2,
+   "grade": "三年級(上)",
+   "titles": {
+    "sixian": "走相逐輸忒了",
+    "hailu": "走追仔輸忒了",
+    "dabu": "走相逐輸撇了",
+    "raoping": "走相逐輸忒了",
+    "zhaoan": "走相捎輸啊",
+    "southSixian": "走相逐輸核了"
+   }
+  },
+  {
+   "id": "3-2-1",
+   "step_no": 3,
+   "semester_no": 2,
+   "no": 1,
+   "level": 2,
+   "grade": "三年級(下)",
+   "titles": {
+    "sixian": "食飯莫鬥緊",
+    "hailu": "食飯莫鬥緊",
+    "dabu": "食飯莫鬥緊",
+    "raoping": "食飯莫鬥緊",
+    "zhaoan": "食飯莫攔緊",
+    "southSixian": "食飯莫鬥緊"
+   }
+  },
+  {
+   "id": "3-2-2",
+   "step_no": 3,
+   "semester_no": 2,
+   "no": 2,
+   "level": 2,
+   "grade": "三年級(下)",
+   "titles": {
+    "sixian": "去同學屋下尞",
+    "hailu": "去同學屋下尞",
+    "dabu": "去同學屋家尞",
+    "raoping": "去同學屋下尞",
+    "zhaoan": "去同學屋下尞",
+    "southSixian": "去同學屋下尞"
+   }
+  },
+  {
+   "id": "3-2-3",
+   "step_no": 3,
+   "semester_no": 2,
+   "no": 3,
+   "level": 2,
+   "grade": "三年級(下)",
+   "titles": {
+    "sixian": "參詳愛去擺攤仔",
+    "hailu": "參詳愛去擺攤仔",
+    "dabu": "參詳愛去擺攤",
+    "raoping": "參詳愛去擺攤仔",
+    "zhaoan": "參詳討去擺攤",
+    "southSixian": "參詳愛去擺攤仔"
+   }
+  },
+  {
+   "id": "4-1-1",
+   "step_no": 4,
+   "semester_no": 1,
+   "no": 1,
+   "level": 2,
+   "grade": "四年級(上)",
+   "titles": {
+    "sixian": "月光華華",
+    "hailu": "月光華華",
+    "dabu": "月光華華",
+    "raoping": "月光華華",
+    "zhaoan": "月光華華",
+    "southSixian": "月光華華"
+   }
+  },
+  {
+   "id": "4-1-2",
+   "step_no": 4,
+   "semester_no": 1,
+   "no": 2,
+   "level": 2,
+   "grade": "四年級(上)",
+   "titles": {
+    "sixian": "看天時著衫褲",
+    "hailu": "看天時著衫褲",
+    "dabu": "看天時著衫褲",
+    "raoping": "䀴天時著衫褲",
+    "zhaoan": "䀴天氣著衫褲",
+    "southSixian": "看天時著衫褲"
+   }
+  },
+  {
+   "id": "4-1-3",
+   "step_no": 4,
+   "semester_no": 1,
+   "no": 3,
+   "level": 2,
+   "grade": "四年級(上)",
+   "titles": {
+    "sixian": "阿公婆",
+    "hailu": "阿公婆",
+    "dabu": "祖公",
+    "raoping": "阿公媽",
+    "zhaoan": "公媽",
+    "southSixian": "祖公"
+   }
+  },
+  {
+   "id": "4-2-1",
+   "step_no": 4,
+   "semester_no": 2,
+   "no": 1,
+   "level": 2,
+   "grade": "四年級(下)",
+   "titles": {
+    "sixian": "社區遶尞",
+    "hailu": "社區遶尞",
+    "dabu": "社區遶尞",
+    "raoping": "社區遶尞",
+    "zhaoan": "社區遶尞",
+    "southSixian": "社區遶尞"
+   }
+  },
+  {
+   "id": "4-2-2",
+   "step_no": 4,
+   "semester_no": 2,
+   "no": 2,
+   "level": 2,
+   "grade": "四年級(下)",
+   "titles": {
+    "sixian": "伯公下",
+    "hailu": "伯公下",
+    "dabu": "伯公下",
+    "raoping": "伯公下",
+    "zhaoan": "伯公下",
+    "southSixian": "伯公下"
+   }
+  },
+  {
+   "id": "4-2-3",
+   "step_no": 4,
+   "semester_no": 2,
+   "no": 3,
+   "level": 2,
+   "grade": "四年級(下)",
+   "titles": {
+    "sixian": "開同樂會",
+    "hailu": "開同樂會",
+    "dabu": "開同樂會",
+    "raoping": "開同樂會",
+    "zhaoan": "開同樂會",
+    "southSixian": "開同樂會"
+   }
+  },
+  {
+   "id": "5-1-1",
+   "step_no": 5,
+   "semester_no": 1,
+   "no": 1,
+   "level": 3,
+   "grade": "五年級(上)",
+   "titles": {
+    "sixian": "社區服務－同老人家共下食飯",
+    "hailu": "社區服務－同老人家共下食飯",
+    "dabu": "社區服務－同老人家共下食飯",
+    "raoping": "社區服務－摎老人家共下食飯",
+    "zhaoan": "社區服務－陪老人家共下食飯",
+    "southSixian": "社區服務－同老人家共下食飯"
+   }
+  },
+  {
+   "id": "5-1-2",
+   "step_no": 5,
+   "semester_no": 1,
+   "no": 2,
+   "level": 3,
+   "grade": "五年級(上)",
+   "titles": {
+    "sixian": "著出客家新風貌",
+    "hailu": "著出客家新風貌",
+    "dabu": "著出客家新風貌",
+    "raoping": "著出客家新風貌",
+    "zhaoan": "著出客家新風貌",
+    "southSixian": "著出客家新風貌"
+   }
+  },
+  {
+   "id": "5-1-3",
+   "step_no": 5,
+   "semester_no": 1,
+   "no": 3,
+   "level": 3,
+   "grade": "五年級(上)",
+   "titles": {
+    "sixian": "新丁粄",
+    "hailu": "新丁粄",
+    "dabu": "新丁粄",
+    "raoping": "新丁粄",
+    "zhaoan": "新丁粄",
+    "southSixian": "新丁粄"
+   }
+  },
+  {
+   "id": "5-2-1",
+   "step_no": 5,
+   "semester_no": 2,
+   "no": 1,
+   "level": 3,
+   "grade": "五年級(下)",
+   "titles": {
+    "sixian": "共下來去桐花祭",
+    "hailu": "共下來去桐花祭",
+    "dabu": "共下來去桐花祭",
+    "raoping": "共下來去桐花祭",
+    "zhaoan": "作垺來去桐花祭",
+    "southSixian": "共下來去桐花祭"
+   }
+  },
+  {
+   "id": "5-2-2",
+   "step_no": 5,
+   "semester_no": 2,
+   "no": 2,
+   "level": 3,
+   "grade": "五年級(下)",
+   "titles": {
+    "sixian": "花布當時行",
+    "hailu": "花布當時行",
+    "dabu": "花布當時行",
+    "raoping": "花布當時行",
+    "zhaoan": "花布當時行",
+    "southSixian": "花布當時行"
+   }
+  },
+  {
+   "id": "5-2-3",
+   "step_no": 5,
+   "semester_no": 2,
+   "no": 3,
+   "level": 3,
+   "grade": "五年級(下)",
+   "titles": {
+    "sixian": "義民爺",
+    "hailu": "義民爺",
+    "dabu": "義民爺",
+    "raoping": "義民爺",
+    "zhaoan": "義民爺",
+    "southSixian": "義民爺"
+   }
+  },
+  {
+   "id": "6-1-1",
+   "step_no": 6,
+   "semester_no": 1,
+   "no": 1,
+   "level": 3,
+   "grade": "六年級(上)",
+   "titles": {
+    "sixian": "衰過个山貓仔",
+    "hailu": "衰過个山貓仔",
+    "dabu": "衰過个石虎",
+    "raoping": "衰過个山貓仔",
+    "zhaoan": "苦憐个山貓",
+    "southSixian": "衰過个山貓仔"
+   }
+  },
+  {
+   "id": "6-1-2",
+   "step_no": 6,
+   "semester_no": 1,
+   "no": 2,
+   "level": 3,
+   "grade": "六年級(上)",
+   "titles": {
+    "sixian": "綠金野蓮",
+    "hailu": "綠金野蓮",
+    "dabu": "綠金野蓮",
+    "raoping": "綠金野蓮",
+    "zhaoan": "綠金野蓮",
+    "southSixian": "綠金野蓮"
+   }
+  },
+  {
+   "id": "6-1-3",
+   "step_no": 6,
+   "semester_no": 1,
+   "no": 3,
+   "level": 3,
+   "grade": "六年級(上)",
+   "titles": {
+    "sixian": "來去聽演唱會",
+    "hailu": "來去聽演唱會",
+    "dabu": "來去聽演唱會",
+    "raoping": "來去聽演唱會",
+    "zhaoan": "來去聽演唱會",
+    "southSixian": "來去聽演唱會"
+   }
+  },
+  {
+   "id": "6-2-1",
+   "step_no": 6,
+   "semester_no": 2,
+   "no": 1,
+   "level": 3,
+   "grade": "六年級(下)",
+   "titles": {
+    "sixian": "跈臺三線去過家尞",
+    "hailu": "跈等臺三線去過家尞",
+    "dabu": "跈臺三線去過家尞",
+    "raoping": "跈臺三線去過家尞",
+    "zhaoan": "跈臺三線去過家尞",
+    "southSixian": "跈臺三線去過家尞"
+   }
+  },
+  {
+   "id": "6-2-2",
+   "step_no": 6,
+   "semester_no": 2,
+   "no": 2,
+   "level": 3,
+   "grade": "六年級(下)",
+   "titles": {
+    "sixian": "分世界感動个客家人",
+    "hailu": "分世界感動个客人",
+    "dabu": "分世界感動个客人",
+    "raoping": "分世界感動个客家人",
+    "zhaoan": "得世界感動个客人",
+    "southSixian": "分世界感動个客家人"
+   }
+  },
+  {
+   "id": "6-2-3",
+   "step_no": 6,
+   "semester_no": 2,
+   "no": 3,
+   "level": 3,
+   "grade": "六年級(下)",
+   "titles": {
+    "sixian": "老菸樓",
+    "hailu": "老菸樓",
+    "dabu": "老菸樓",
+    "raoping": "老菸樓",
+    "zhaoan": "老薰樓",
+    "southSixian": "老菸樓"
+   }
+  },
+  {
+   "id": "7-1-1",
+   "step_no": 7,
+   "semester_no": 1,
+   "no": 1,
+   "level": 4,
+   "grade": "七年級(上)",
+   "titles": {
+    "sixian": "網路世界",
+    "hailu": "網路世界",
+    "dabu": "網路世界",
+    "raoping": "網路世界",
+    "zhaoan": "網路世界",
+    "southSixian": "網路世界"
+   }
+  },
+  {
+   "id": "7-1-2",
+   "step_no": 7,
+   "semester_no": 1,
+   "no": 2,
+   "level": 4,
+   "grade": "七年級(上)",
+   "titles": {
+    "sixian": "泡麵",
+    "hailu": "泡麵",
+    "dabu": "泡麵",
+    "raoping": "泡麵",
+    "zhaoan": "泡麵",
+    "southSixian": "泡麵"
+   }
+  },
+  {
+   "id": "7-1-3",
+   "step_no": 7,
+   "semester_no": 1,
+   "no": 3,
+   "level": 4,
+   "grade": "七年級(上)",
+   "titles": {
+    "sixian": "藍衫運動服",
+    "hailu": "藍衫運動服",
+    "dabu": "藍衫運動服",
+    "raoping": "藍衫運動服",
+    "zhaoan": "藍衫運動服",
+    "southSixian": "藍衫運動服"
+   }
+  },
+  {
+   "id": "7-1-4",
+   "step_no": 7,
+   "semester_no": 1,
+   "no": 4,
+   "level": 4,
+   "grade": "七年級(上)",
+   "titles": {
+    "sixian": "草猴捉蟬，異鵲在後",
+    "hailu": "草猴捉蟬， 阿鵲在後",
+    "dabu": "草馬捉蟬， 怪鵲在後",
+    "raoping": "草馬捉蟬， 異鵲在後",
+    "zhaoan": "草猴捉蟬，怪鵲在後",
+    "southSixian": "草猴仔捉蟬，異鵲在後"
+   }
+  },
+  {
+   "id": "7-1-5",
+   "step_no": 7,
+   "semester_no": 1,
+   "no": 5,
+   "level": 4,
+   "grade": "七年級(上)",
+   "titles": {
+    "sixian": "看",
+    "hailu": "看",
+    "dabu": "看",
+    "raoping": "䀴",
+    "zhaoan": "䀴",
+    "southSixian": "看"
+   }
+  },
+  {
+   "id": "7-1-6",
+   "step_no": 7,
+   "semester_no": 1,
+   "no": 6,
+   "level": 4,
+   "grade": "七年級(上)",
+   "titles": {
+    "sixian": "茶壽─禾稈做个燒罐",
+    "hailu": "茶壽─禾稈做个燒罐",
+    "dabu": "茶壽─禾稈做个燒罐",
+    "raoping": "茶壽─禾稈做个燒罐",
+    "zhaoan": "茶壽─禾稈做个燒水罐",
+    "southSixian": "茶壽─禾稈做个燒罐"
+   }
+  },
+  {
+   "id": "7-2-1",
+   "step_no": 7,
+   "semester_no": 2,
+   "no": 1,
+   "level": 4,
+   "grade": "七年級(下)",
+   "titles": {
+    "sixian": "四海大平安",
+    "hailu": "四海大平安",
+    "dabu": "四海大平安",
+    "raoping": "四海大平安",
+    "zhaoan": "四海大平安",
+    "southSixian": "四海大平安"
+   }
+  },
+  {
+   "id": "7-2-2",
+   "step_no": 7,
+   "semester_no": 2,
+   "no": 2,
+   "level": 4,
+   "grade": "七年級(下)",
+   "titles": {
+    "sixian": "天年各變",
+    "hailu": "天年各變",
+    "dabu": "天年各變",
+    "raoping": "天年各變",
+    "zhaoan": "天年各變",
+    "southSixian": "天年各變"
+   }
+  },
+  {
+   "id": "7-2-3",
+   "step_no": 7,
+   "semester_no": 2,
+   "no": 3,
+   "level": 4,
+   "grade": "七年級(下)",
+   "titles": {
+    "sixian": "巧克力戰爭",
+    "hailu": "巧克力戰爭",
+    "dabu": "巧克力戰爭",
+    "raoping": "巧克力戰爭",
+    "zhaoan": "巧克力戰爭",
+    "southSixian": "巧克力戰爭"
+   }
+  },
+  {
+   "id": "7-2-4",
+   "step_no": 7,
+   "semester_no": 2,
+   "no": 4,
+   "level": 4,
+   "grade": "七年級(下)",
+   "titles": {
+    "sixian": "時間擋恬个所在",
+    "hailu": "時間停跎个所在",
+    "dabu": "時間擋恬个所在",
+    "raoping": "時間停跎个所在",
+    "zhaoan": "時間擋恬个所在",
+    "southSixian": "時間頓恬个所在"
+   }
+  },
+  {
+   "id": "7-2-5",
+   "step_no": 7,
+   "semester_no": 2,
+   "no": 5,
+   "level": 4,
+   "grade": "七年級(下)",
+   "titles": {
+    "sixian": "隔壁个新人獎",
+    "hailu": "隔壁个新人獎",
+    "dabu": "隔壁个新人獎",
+    "raoping": "隔壁个新人獎",
+    "zhaoan": "隔壁个新人獎",
+    "southSixian": "隔壁个新人獎"
+   }
+  },
+  {
+   "id": "7-2-6",
+   "step_no": 7,
+   "semester_no": 2,
+   "no": 6,
+   "level": 4,
+   "grade": "七年級(下)",
+   "titles": {
+    "sixian": "書珊愛行嫁",
+    "hailu": "書珊愛行嫁",
+    "dabu": "書珊愛行嫁",
+    "raoping": "書珊愛行嫁",
+    "zhaoan": "書珊討行嫁",
+    "southSixian": "書珊愛行嫁"
+   }
+  },
+  {
+   "id": "8-1-1",
+   "step_no": 8,
+   "semester_no": 1,
+   "no": 1,
+   "level": 4,
+   "grade": "八年級(上)",
+   "titles": {
+    "sixian": "羅隱同才女",
+    "hailu": "羅隱摎才女",
+    "dabu": "羅隱同才女",
+    "raoping": "羅隱和才女",
+    "zhaoan": "羅隱和才女",
+    "southSixian": "羅隱同才女"
+   }
+  },
+  {
+   "id": "8-1-2",
+   "step_no": 8,
+   "semester_no": 1,
+   "no": 2,
+   "level": 4,
+   "grade": "八年級(上)",
+   "titles": {
+    "sixian": "苑裡草蓆人人愛",
+    "hailu": "灣麗草蓆人人愛",
+    "dabu": "苑裡草蓆人人愛",
+    "raoping": "苑裡草蓆人人愛",
+    "zhaoan": "苑裡草蓆人人愛",
+    "southSixian": "苑裡草蓆人人愛"
+   }
+  },
+  {
+   "id": "8-1-3",
+   "step_no": 8,
+   "semester_no": 1,
+   "no": 3,
+   "level": 4,
+   "grade": "八年級(上)",
+   "titles": {
+    "sixian": "大武山下細奧運",
+    "hailu": "大武山下細奧運",
+    "dabu": "大武山下細奧運",
+    "raoping": "大武山下細奧運",
+    "zhaoan": "大武山下細奧運",
+    "southSixian": "大武山下細奧運"
+   }
+  },
+  {
+   "id": "8-1-4",
+   "step_no": 8,
+   "semester_no": 1,
+   "no": 4,
+   "level": 4,
+   "grade": "八年級(上)",
+   "titles": {
+    "sixian": "男仔人最溫柔个名仔",
+    "hailu": "男仔人最溫柔个名仔",
+    "dabu": "男人盡溫柔个名",
+    "raoping": "男人最溫柔个名",
+    "zhaoan": "男子人頭溫柔个名",
+    "southSixian": "男仔人最溫柔个名"
+   }
+  },
+  {
+   "id": "8-1-5",
+   "step_no": 8,
+   "semester_no": 1,
+   "no": 5,
+   "level": 4,
+   "grade": "八年級(上)",
+   "titles": {
+    "sixian": "怪人客莫怪客人",
+    "hailu": "怪人客莫怪客人",
+    "dabu": "怪人客莫怪客人",
+    "raoping": "怪人客莫怪客人",
+    "zhaoan": "怪人客莫怪客人",
+    "southSixian": "怪人客莫怪客人"
+   }
+  },
+  {
+   "id": "8-1-6",
+   "step_no": 8,
+   "semester_no": 1,
+   "no": 6,
+   "level": 4,
+   "grade": "八年級(上)",
+   "titles": {
+    "sixian": "意堅似鐵，字句為民",
+    "hailu": "意堅似鐵，字句為民",
+    "dabu": "意堅似鐵，字句為民",
+    "raoping": "意堅似鐵，字句為民",
+    "zhaoan": "意堅似鐵，字句為民",
+    "southSixian": "意堅似鐵，字句為民"
+   }
+  },
+  {
+   "id": "8-2-1",
+   "step_no": 8,
+   "semester_no": 2,
+   "no": 1,
+   "level": 4,
+   "grade": "八年級(下)",
+   "titles": {
+    "sixian": "氣候少女",
+    "hailu": "氣候少女",
+    "dabu": "氣候少女",
+    "raoping": "氣候少女",
+    "zhaoan": "氣候少女",
+    "southSixian": "氣候少女"
+   }
+  },
+  {
+   "id": "8-2-2",
+   "step_no": 8,
+   "semester_no": 2,
+   "no": 2,
+   "level": 4,
+   "grade": "八年級(下)",
+   "titles": {
+    "sixian": "得人惜个老人家",
+    "hailu": "得人惜个老人家",
+    "dabu": "得人惜个老人家",
+    "raoping": "得人惜个老人家",
+    "zhaoan": "得人惜个老人家",
+    "southSixian": "得人惜个老人家"
+   }
+  },
+  {
+   "id": "8-2-3",
+   "step_no": 8,
+   "semester_no": 2,
+   "no": 3,
+   "level": 4,
+   "grade": "八年級(下)",
+   "titles": {
+    "sixian": "漫畫六堆歷史",
+    "hailu": "漫畫六堆歷史",
+    "dabu": "漫畫六堆歷史",
+    "raoping": "漫畫六堆歷史",
+    "zhaoan": "漫畫六堆歷史",
+    "southSixian": "漫畫六堆歷史"
+   }
+  },
+  {
+   "id": "8-2-4",
+   "step_no": 8,
+   "semester_no": 2,
+   "no": 4,
+   "level": 4,
+   "grade": "八年級(下)",
+   "titles": {
+    "sixian": "賣一種人生風景个後生人",
+    "hailu": "賣一種人生風景个後生人",
+    "dabu": "賣一種人生風景个後生人",
+    "raoping": "賣一種人生風景个後生人",
+    "zhaoan": "賣一種人生風景个少年人",
+    "southSixian": "賣一種人生風景个後生人"
+   }
+  },
+  {
+   "id": "8-2-5",
+   "step_no": 8,
+   "semester_no": 2,
+   "no": 5,
+   "level": 4,
+   "grade": "八年級(下)",
+   "titles": {
+    "sixian": "滿姑毋係滿姑",
+    "hailu": "滿姑毋係滿姑",
+    "dabu": "滿姑毋係滿姑",
+    "raoping": "滿姑毋係滿姑",
+    "zhaoan": "滿姑毋係滿姑",
+    "southSixian": "滿姑毋係滿姑"
+   }
+  },
+  {
+   "id": "8-2-6",
+   "step_no": 8,
+   "semester_no": 2,
+   "no": 6,
+   "level": 4,
+   "grade": "八年級(下)",
+   "titles": {
+    "sixian": "來花蓮扮鬼搞怪",
+    "hailu": "來花蓮扮鬼搞怪",
+    "dabu": "來花蓮扮鬼搞怪",
+    "raoping": "來花蓮扮鬼搞怪",
+    "zhaoan": "來花蓮假鬼變怪",
+    "southSixian": "來花蓮扮鬼搞怪"
+   }
+  },
+  {
+   "id": "9-1-1",
+   "step_no": 9,
+   "semester_no": 1,
+   "no": 1,
+   "level": 4,
+   "grade": "九年級(上)",
+   "titles": {
+    "sixian": "客語商店",
+    "hailu": "客語商店",
+    "dabu": "客語商店",
+    "raoping": "客語商店",
+    "zhaoan": "客語商店",
+    "southSixian": "客語商店"
+   }
+  },
+  {
+   "id": "9-1-2",
+   "step_no": 9,
+   "semester_no": 1,
+   "no": 2,
+   "level": 4,
+   "grade": "九年級(上)",
+   "titles": {
+    "sixian": "滿哪仔都係詩",
+    "hailu": "滿哪仔都係詩",
+    "dabu": "滿哪都係詩",
+    "raoping": "滿哪仔都係詩",
+    "zhaoan": "滿哪位攏係詩",
+    "southSixian": "一哪仔都係詩"
+   }
+  },
+  {
+   "id": "9-1-3",
+   "step_no": 9,
+   "semester_no": 1,
+   "no": 3,
+   "level": 4,
+   "grade": "九年級(上)",
+   "titles": {
+    "sixian": "可食地景",
+    "hailu": "可食地景",
+    "dabu": "可食地景",
+    "raoping": "可食地景",
+    "zhaoan": "可食地景",
+    "southSixian": "可食地景"
+   }
+  },
+  {
+   "id": "9-1-4",
+   "step_no": 9,
+   "semester_no": 1,
+   "no": 4,
+   "level": 4,
+   "grade": "九年級(上)",
+   "titles": {
+    "sixian": "𠊎裁剪个平行世界",
+    "hailu": "𠊎裁剪个平行世界",
+    "dabu": "𠊎裁剪个平行世界",
+    "raoping": "𠊎裁剪个平行世界",
+    "zhaoan": "𠊎裁剪个平行世界",
+    "southSixian": "𠊎裁剪个平行世界"
+   }
+  },
+  {
+   "id": "9-1-5",
+   "step_no": 9,
+   "semester_no": 1,
+   "no": 5,
+   "level": 4,
+   "grade": "九年級(上)",
+   "titles": {
+    "sixian": "大家來尋茶",
+    "hailu": "大家來尋茶",
+    "dabu": "大家來尋茶",
+    "raoping": "大家來尋茶",
+    "zhaoan": "大家來尋茶",
+    "southSixian": "大家來尋茶"
+   }
+  },
+  {
+   "id": "9-1-6",
+   "step_no": 9,
+   "semester_no": 1,
+   "no": 6,
+   "level": 4,
+   "grade": "九年級(上)",
+   "titles": {
+    "sixian": "細阿哥酷斯拉",
+    "hailu": "細阿哥酷斯拉",
+    "dabu": "細阿哥酷斯拉",
+    "raoping": "細阿哥酷斯拉",
+    "zhaoan": "囝子么酷斯拉",
+    "southSixian": "細阿哥酷斯拉"
+   }
+  },
+  {
+   "id": "9-2-1",
+   "step_no": 9,
+   "semester_no": 2,
+   "no": 1,
+   "level": 4,
+   "grade": "九年級(下)",
+   "titles": {
+    "sixian": "樹醫生",
+    "hailu": "樹醫生",
+    "dabu": "樹醫生",
+    "raoping": "樹醫生",
+    "zhaoan": "樹醫生",
+    "southSixian": "樹醫生"
+   }
+  },
+  {
+   "id": "9-2-2",
+   "step_no": 9,
+   "semester_no": 2,
+   "no": 2,
+   "level": 4,
+   "grade": "九年級(下)",
+   "titles": {
+    "sixian": "資源無打爽，臺灣無肚飢",
+    "hailu": "資源無打爽，臺灣無人枵",
+    "dabu": "資源無打爽，臺灣無肚飢",
+    "raoping": "資源無打爽，臺灣無肚枵",
+    "zhaoan": "資源無打爽，臺灣無餓人",
+    "southSixian": "資源無浪核，臺灣無肚飢"
+   }
+  },
+  {
+   "id": "9-2-3",
+   "step_no": 9,
+   "semester_no": 2,
+   "no": 3,
+   "level": 4,
+   "grade": "九年級(下)",
+   "titles": {
+    "sixian": "火燒个未來",
+    "hailu": "著火个未來",
+    "dabu": "著火个未來",
+    "raoping": "著火个未來",
+    "zhaoan": "著火个未來",
+    "southSixian": "著火个未來"
+   }
+  },
+  {
+   "id": "9-2-4",
+   "step_no": 9,
+   "semester_no": 2,
+   "no": 4,
+   "level": 4,
+   "grade": "九年級(下)",
+   "titles": {
+    "sixian": "生趣个客語課",
+    "hailu": "生趣个客語課",
+    "dabu": "生趣个客語課",
+    "raoping": "心色个客語課",
+    "zhaoan": "心色个客事課",
+    "southSixian": "趣妙个客語課"
+   }
+  },
+  {
+   "id": "9-2-5",
+   "step_no": 9,
+   "semester_no": 2,
+   "no": 5,
+   "level": 4,
+   "grade": "九年級(下)",
+   "titles": {
+    "sixian": "四月望雨",
+    "hailu": "四月望雨",
+    "dabu": "四月望雨",
+    "raoping": "四月望雨",
+    "zhaoan": "四月望雨",
+    "southSixian": "四月望雨"
+   }
+  },
+  {
+   "id": "9-2-6",
+   "step_no": 9,
+   "semester_no": 2,
+   "no": 6,
+   "level": 4,
+   "grade": "九年級(下)",
+   "titles": {
+    "sixian": "綠色海鮮",
+    "hailu": "綠色海鮮",
+    "dabu": "綠色海鮮",
+    "raoping": "綠色海鮮",
+    "zhaoan": "綠色海鮮",
+    "southSixian": "綠色海鮮"
+   }
+  },
+  {
+   "id": "10-1-1",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 1,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "樂暢心情會遰人",
+    "hailu": "樂暢心情會遰人",
+    "dabu": "樂暢心情會遰人",
+    "raoping": "樂暢心情會遰人",
+    "zhaoan": "樂暢心情會穢人",
+    "southSixian": "樂暢心情會遰人"
+   }
+  },
+  {
+   "id": "10-1-2",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 2,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "歸園都係玫瑰花",
+    "hailu": "歸園全係玫瑰花",
+    "dabu": "歸園全係玫瑰花",
+    "raoping": "歸園都係玫瑰花",
+    "zhaoan": "歸園攏係玫瑰花",
+    "southSixian": "歸園都係玫瑰花"
+   }
+  },
+  {
+   "id": "10-1-3",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 3,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "銅鑼杭菊",
+    "hailu": "銅鑼杭菊",
+    "dabu": "銅鑼杭菊",
+    "raoping": "銅鑼杭菊",
+    "zhaoan": "銅鑼杭菊",
+    "southSixian": "銅鑼杭菊"
+   }
+  },
+  {
+   "id": "10-1-4",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 4,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "尞，一路來",
+    "hailu": "尞，一路來",
+    "dabu": "尞，一路來",
+    "raoping": "尞，一路來",
+    "zhaoan": "尞，一路來",
+    "southSixian": "尞，一路來"
+   }
+  },
+  {
+   "id": "10-1-5",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 5,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "一盎覆菜",
+    "hailu": "一盎覆菜",
+    "dabu": "一盎覆菜",
+    "raoping": "一盎覆菜",
+    "zhaoan": "一盎覆菜",
+    "southSixian": "一盎覆菜"
+   }
+  },
+  {
+   "id": "10-1-6",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 6,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "少年世代个文化體驗",
+    "hailu": "少年世代个文化體驗",
+    "dabu": "少年世代个文化體驗",
+    "raoping": "少年世代个文化體驗",
+    "zhaoan": "少年世代个文化體驗",
+    "southSixian": "少年世代个文化體驗"
+   }
+  },
+  {
+   "id": "10-1-7",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 7,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "趙襄主學駛馬車",
+    "hailu": "趙襄主學駛馬車",
+    "dabu": "趙襄主學駛馬車",
+    "raoping": "趙襄主學駛馬車",
+    "zhaoan": "趙襄主學駛馬車",
+    "southSixian": "趙襄主學駛馬車"
+   }
+  },
+  {
+   "id": "10-1-8",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 8,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "水鬼升城隍",
+    "hailu": "水鬼升城隍",
+    "dabu": "水鬼升城隍",
+    "raoping": "水鬼升城隍",
+    "zhaoan": "水鬼升城隍",
+    "southSixian": "水鬼升城隍"
+   }
+  },
+  {
+   "id": "10-1-9",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 9,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "還我母語── 煞猛打拚",
+    "hailu": "還我母語──煞猛打拚",
+    "dabu": "還我母語──煞猛打拚",
+    "raoping": "還我母語──煞猛打拚",
+    "zhaoan": "還我母語──煞作打拚",
+    "southSixian": "還𠊎母語──煞猛打拚"
+   }
+  },
+  {
+   "id": "10-1-10",
+   "step_no": 10,
+   "semester_no": 1,
+   "no": 10,
+   "level": 5,
+   "grade": "部定學分1",
+   "titles": {
+    "sixian": "魚鱗斑",
+    "hailu": "魚鱗斑",
+    "dabu": "魚鱗斑",
+    "raoping": "魚鱗斑",
+    "zhaoan": "魚鱗斑",
+    "southSixian": "魚鱗斑"
+   }
+  },
+  {
+   "id": "10-2-1",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 1,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "伙房創客家",
+    "hailu": "伙房創客家",
+    "dabu": "伙房創客家",
+    "raoping": "伙房創客家",
+    "zhaoan": "伙房創客家",
+    "southSixian": "伙房創客家"
+   }
+  },
+  {
+   "id": "10-2-2",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 2,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "重型機車夢",
+    "hailu": "重型機車夢",
+    "dabu": "重型機車夢",
+    "raoping": "重型機車夢",
+    "zhaoan": "重型機車夢",
+    "southSixian": "重型機車夢"
+   }
+  },
+  {
+   "id": "10-2-3",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 3,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "你知𠊎知天乜知",
+    "hailu": "你知𠊎知天乜知",
+    "dabu": "你知𠊎知天乜知",
+    "raoping": "你知𠊎知天乜知",
+    "zhaoan": "你知𠊎知天嘛知",
+    "southSixian": "你知𠊎知天乜知"
+   }
+  },
+  {
+   "id": "10-2-4",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 4,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "功夫粥",
+    "hailu": "功夫糜",
+    "dabu": "功夫糜",
+    "raoping": "功夫糜",
+    "zhaoan": "功夫糜",
+    "southSixian": "功夫粥"
+   }
+  },
+  {
+   "id": "10-2-5",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 5,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "苦摎甘",
+    "hailu": "苦摎甘",
+    "dabu": "苦同甘",
+    "raoping": "苦摎甘",
+    "zhaoan": "苦和甘",
+    "southSixian": "苦同甘"
+   }
+  },
+  {
+   "id": "10-2-6",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 6,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "斧頭同墨線",
+    "hailu": "斧頭摎墨線",
+    "dabu": "斧頭同墨線",
+    "raoping": "斧頭摎墨線",
+    "zhaoan": "斧頭和墨線",
+    "southSixian": "斧頭同墨線"
+   }
+  },
+  {
+   "id": "10-2-7",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 7,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "髻鬃花",
+    "hailu": "髻鬃花",
+    "dabu": "髻鬃花",
+    "raoping": "髻鬃花",
+    "zhaoan": "髻鬃花",
+    "southSixian": "髻鬃花"
+   }
+  },
+  {
+   "id": "10-2-8",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 8,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "一等會算",
+    "hailu": "一等會算",
+    "dabu": "一等會算",
+    "raoping": "一等會算",
+    "zhaoan": "一等會算",
+    "southSixian": "一等會算"
+   }
+  },
+  {
+   "id": "10-2-9",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 9,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "仙境花草",
+    "hailu": "仙境花草",
+    "dabu": "仙境花草",
+    "raoping": "仙境花草",
+    "zhaoan": "仙境花草",
+    "southSixian": "仙境花草"
+   }
+  },
+  {
+   "id": "10-2-10",
+   "step_no": 10,
+   "semester_no": 2,
+   "no": 10,
+   "level": 5,
+   "grade": "部定學分2",
+   "titles": {
+    "sixian": "身在異鄉非異「客」",
+    "hailu": "身在異鄉非異「客」",
+    "dabu": "身在異鄉非異「客」",
+    "raoping": "身在異鄉非異「客」",
+    "zhaoan": "身在異鄉非異「客」",
+    "southSixian": "身在異鄉非異「客」"
+   }
+  },
+  {
+   "id": "11-1-1",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 1,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "三間屋日誌",
+    "hailu": "三間屋日記",
+    "dabu": "三間屋日誌",
+    "raoping": "三間屋日誌",
+    "zhaoan": "三間屋日誌",
+    "southSixian": "三間屋日誌"
+   }
+  },
+  {
+   "id": "11-1-2",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 2,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "平安人看平安戲",
+    "hailu": "平安人看平安戲",
+    "dabu": "平安人看平安戲",
+    "raoping": "平安人䀴平安戲",
+    "zhaoan": "平安人䀴平安戲",
+    "southSixian": "平安人看平安戲"
+   }
+  },
+  {
+   "id": "11-1-3",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 3,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "五溝水水流東",
+    "hailu": "五溝水水流東",
+    "dabu": "五溝水水流東",
+    "raoping": "五溝水水流東",
+    "zhaoan": "五溝水水流東",
+    "southSixian": "五溝水水流東"
+   }
+  },
+  {
+   "id": "11-1-4",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 4,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "有詩有夢七星潭",
+    "hailu": "有詩有夢七星潭",
+    "dabu": "有詩有夢七星潭",
+    "raoping": "有詩有夢七星潭",
+    "zhaoan": "有詩有夢七星潭",
+    "southSixian": "有詩有夢七星潭"
+   }
+  },
+  {
+   "id": "11-1-5",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 5,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "故鄉个老莊頭",
+    "hailu": "故鄉个老莊頭",
+    "dabu": "故鄉个老莊頭",
+    "raoping": "故鄉个老莊頭",
+    "zhaoan": "故鄉个老莊頭",
+    "southSixian": "故鄉个老莊頭"
+   }
+  },
+  {
+   "id": "11-1-6",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 6,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "客莊客巷學客語",
+    "hailu": "客莊客巷學客語",
+    "dabu": "客莊客巷學客語",
+    "raoping": "客莊客巷學客語",
+    "zhaoan": "客莊客巷學客語",
+    "southSixian": "客莊客巷學客語"
+   }
+  },
+  {
+   "id": "11-1-7",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 7,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "文藝後生人",
+    "hailu": "文藝後生人",
+    "dabu": "文藝後生人",
+    "raoping": "文藝後生人",
+    "zhaoan": "文藝少年人",
+    "southSixian": "文藝後生人"
+   }
+  },
+  {
+   "id": "11-1-8",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 8,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "糞土變綠金",
+    "hailu": "糞土變綠金",
+    "dabu": "糞土變綠金",
+    "raoping": "糞土變綠金",
+    "zhaoan": "糞土變綠金",
+    "southSixian": "糞土變綠金"
+   }
+  },
+  {
+   "id": "11-1-9",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 9,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "行入彼得兔个莊園",
+    "hailu": "行入彼得兔个莊園",
+    "dabu": "行入彼得兔个莊園",
+    "raoping": "行入彼得兔个莊園",
+    "zhaoan": "行入彼得兔个莊園",
+    "southSixian": "行入彼得兔个莊園"
+   }
+  },
+  {
+   "id": "11-1-10",
+   "step_no": 11,
+   "semester_no": 1,
+   "no": 10,
+   "level": 5,
+   "grade": "選修學分1",
+   "titles": {
+    "sixian": "平妹同𠊎",
+    "hailu": "平妹摎𠊎",
+    "dabu": "平妹同𠊎",
+    "raoping": "平妹摎𠊎",
+    "zhaoan": "平妹和𠊎",
+    "southSixian": "平妹同𠊎"
+   }
+  },
+  {
+   "id": "11-2-1",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 1,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "茶金歲月",
+    "hailu": "茶金歲月",
+    "dabu": "茶金歲月",
+    "raoping": "茶金歲月",
+    "zhaoan": "茶金歲月",
+    "southSixian": "茶金歲月"
+   }
+  },
+  {
+   "id": "11-2-2",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 2,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "藝如松",
+    "hailu": "藝如松",
+    "dabu": "藝如松",
+    "raoping": "藝如松",
+    "zhaoan": "藝如松",
+    "southSixian": "藝如松"
+   }
+  },
+  {
+   "id": "11-2-3",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 3,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "千湖之地",
+    "hailu": "千湖之地",
+    "dabu": "千湖之地",
+    "raoping": "千湖之地",
+    "zhaoan": "千湖之地",
+    "southSixian": "千湖之地"
+   }
+  },
+  {
+   "id": "11-2-4",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 4,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "神遊客家",
+    "hailu": "神遊客家",
+    "dabu": "神遊客家",
+    "raoping": "神遊客家",
+    "zhaoan": "神遊客家",
+    "southSixian": "神遊客家"
+   }
+  },
+  {
+   "id": "11-2-5",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 5,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "必雕英雄傳",
+    "hailu": "必雕英雄傳",
+    "dabu": "必雕英雄傳",
+    "raoping": "必雕英雄傳",
+    "zhaoan": "必雕英雄傳",
+    "southSixian": "必雕英雄傳"
+   }
+  },
+  {
+   "id": "11-2-6",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 6,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "惜花連盆，惜子連孫",
+    "hailu": "惜花連盆，惜子連孫",
+    "dabu": "惜花連盆，惜子連孫",
+    "raoping": "惜花連盆，惜子連孫",
+    "zhaoan": "惜花連盆，惜子連孫",
+    "southSixian": "惜花連盆，惜子連孫"
+   }
+  },
+  {
+   "id": "11-2-7",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 7,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "面帕粄",
+    "hailu": "客家粄條",
+    "dabu": "面帕粄",
+    "raoping": "客家粄條",
+    "zhaoan": "面帕粄",
+    "southSixian": "面帕粄"
+   }
+  },
+  {
+   "id": "11-2-8",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 8,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "戲說客家",
+    "hailu": "戲說客家",
+    "dabu": "戲說客家",
+    "raoping": "戲說客家",
+    "zhaoan": "戲說客家",
+    "southSixian": "戲說客家"
+   }
+  },
+  {
+   "id": "11-2-9",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 9,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "1895銅鑼灣",
+    "hailu": "1895銅鑼灣",
+    "dabu": "1895銅鑼灣",
+    "raoping": "1895銅鑼灣",
+    "zhaoan": "1895銅鑼灣",
+    "southSixian": "1895銅鑼灣"
+   }
+  },
+  {
+   "id": "11-2-10",
+   "step_no": 11,
+   "semester_no": 2,
+   "no": 10,
+   "level": 5,
+   "grade": "選修學分2",
+   "titles": {
+    "sixian": "北飛蝶影",
+    "hailu": "北飛蝶影",
+    "dabu": "北飛蝶影",
+    "raoping": "北飛蝶影",
+    "zhaoan": "北飛蝶影",
+    "southSixian": "北飛蝶影"
+   }
+  },
+  {
+   "id": "12-1-1",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 1,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "守客語護健康",
+    "hailu": "守客語護健康",
+    "dabu": "守客語護康健",
+    "raoping": "守客語護健康",
+    "zhaoan": "守客事護康健",
+    "southSixian": "守客語護健康"
+   }
+  },
+  {
+   "id": "12-1-2",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 2,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "客語對譯世界",
+    "hailu": "客語對譯世界",
+    "dabu": "客語對譯世界",
+    "raoping": "客語對譯世界",
+    "zhaoan": "客事對譯世界",
+    "southSixian": "客語對譯世界"
+   }
+  },
+  {
+   "id": "12-1-3",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 3,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "客家人向原住民致敬",
+    "hailu": "客人摎原住民致敬",
+    "dabu": "客人向原住民致敬",
+    "raoping": "客家人向原住民致敬",
+    "zhaoan": "客人向原住民致敬",
+    "southSixian": "客家人向原住民致敬"
+   }
+  },
+  {
+   "id": "12-1-4",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 4,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "過化存神敬字紙",
+    "hailu": "過化存神敬字紙",
+    "dabu": "過化存神敬字紙",
+    "raoping": "過化存神敬字紙",
+    "zhaoan": "過化存神敬字紙",
+    "southSixian": "過化存神敬字紙"
+   }
+  },
+  {
+   "id": "12-1-5",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 5,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "義民爺來食夜",
+    "hailu": "義民爺來食夜",
+    "dabu": "義民爺來食夜",
+    "raoping": "義民爺來食夜",
+    "zhaoan": "義民爺來食暗頓",
+    "southSixian": "義民爺來食夜"
+   }
+  },
+  {
+   "id": "12-1-6",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 6,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "伯公",
+    "hailu": "伯公",
+    "dabu": "伯公",
+    "raoping": "伯公",
+    "zhaoan": "伯公",
+    "southSixian": "伯公"
+   }
+  },
+  {
+   "id": "12-1-7",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 7,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "拿鐵阿爸",
+    "hailu": "拿鐵阿爸",
+    "dabu": "拿鐵阿爸",
+    "raoping": "拿鐵阿爸",
+    "zhaoan": "拿鐵阿怙",
+    "southSixian": "拿鐵阿爸"
+   }
+  },
+  {
+   "id": "12-1-8",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 8,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "蜂臺灣",
+    "hailu": "蜂臺灣",
+    "dabu": "蜂臺灣",
+    "raoping": "蜂臺灣",
+    "zhaoan": "蜂臺灣",
+    "southSixian": "蜂臺灣"
+   }
+  },
+  {
+   "id": "12-1-9",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 9,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "姑婆轉屋",
+    "hailu": "姑婆轉屋",
+    "dabu": "姑婆轉屋",
+    "raoping": "姑婆轉屋",
+    "zhaoan": "姑婆轉來",
+    "southSixian": "姑婆轉屋"
+   }
+  },
+  {
+   "id": "12-1-10",
+   "step_no": 12,
+   "semester_no": 1,
+   "no": 10,
+   "level": 5,
+   "grade": "選修學分3",
+   "titles": {
+    "sixian": "日本客家料理",
+    "hailu": "日本客家料理",
+    "dabu": "日本客家料理",
+    "raoping": "日本客家料理",
+    "zhaoan": "日本客家料理",
+    "southSixian": "日本客家料理"
+   }
+  },
+  {
+   "id": "12-2-1",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 1,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "客家認同",
+    "hailu": "客家認同",
+    "dabu": "客家認同",
+    "raoping": "客家認同",
+    "zhaoan": "客家認同",
+    "southSixian": "客家認同"
+   }
+  },
+  {
+   "id": "12-2-2",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 2,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "鳥屎个愐想",
+    "hailu": "鳥屎个愐想",
+    "dabu": "鳥屎个愐想",
+    "raoping": "鳥屎个愐想",
+    "zhaoan": "鳥屎个思考",
+    "southSixian": "鳥屎个愐想"
+   }
+  },
+  {
+   "id": "12-2-3",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 3,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "行讀客家文化",
+    "hailu": "行讀客家文化",
+    "dabu": "行讀客家文化",
+    "raoping": "行讀客家文化",
+    "zhaoan": "行讀客家文化",
+    "southSixian": "行讀客家文化"
+   }
+  },
+  {
+   "id": "12-2-4",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 4,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "學校便所同性別平等",
+    "hailu": "學校便所摎性別平等",
+    "dabu": "學校便所同性別平等",
+    "raoping": "學校便所和性別平等",
+    "zhaoan": "學校便所和性別平等",
+    "southSixian": "學校便所同性別平等"
+   }
+  },
+  {
+   "id": "12-2-5",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 5,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "親山遊記",
+    "hailu": "親山遊記",
+    "dabu": "親山遊記",
+    "raoping": "親山遊記",
+    "zhaoan": "親山遊記",
+    "southSixian": "親山遊記"
+   }
+  },
+  {
+   "id": "12-2-6",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 6,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "搭起文化个橋仔",
+    "hailu": "搭起文化个橋",
+    "dabu": "搭起文化个橋",
+    "raoping": "搭起文化个橋仔",
+    "zhaoan": "搭起文化个橋",
+    "southSixian": "搭起文化个橋仔"
+   }
+  },
+  {
+   "id": "12-2-7",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 7,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "社交軟體个雙面刀",
+    "hailu": "社交軟體个雙面刀",
+    "dabu": "社交軟體个雙面刀",
+    "raoping": "社交軟體个雙面刀",
+    "zhaoan": "社交軟體个雙面刀",
+    "southSixian": "社交軟體个雙面刀"
+   }
+  },
+  {
+   "id": "12-2-8",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 8,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "客家文化海外交流",
+    "hailu": "客家文化海外交流",
+    "dabu": "客家文化海外交流",
+    "raoping": "客家文化海外交流",
+    "zhaoan": "客家文化海外交流",
+    "southSixian": "客家文化海外交流"
+   }
+  },
+  {
+   "id": "12-2-9",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 9,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "國民法官異湛斗",
+    "hailu": "國民法官已湛斗",
+    "dabu": "國民法官已湛斗",
+    "raoping": "國民法官已湛斗",
+    "zhaoan": "國民法官真慶",
+    "southSixian": "國民法官蓋湛斗"
+   }
+  },
+  {
+   "id": "12-2-10",
+   "step_no": 12,
+   "semester_no": 2,
+   "no": 10,
+   "level": 5,
+   "grade": "選修學分4",
+   "titles": {
+    "sixian": "詩意河壩",
+    "hailu": "詩意河壩",
+    "dabu": "詩意河壩",
+    "raoping": "詩意河壩",
+    "zhaoan": "詩意河溪",
+    "southSixian": "詩意河壩"
+   }
+  }
+ ]
+}

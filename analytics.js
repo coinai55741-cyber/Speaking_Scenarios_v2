@@ -20,7 +20,8 @@
  *   wish_submit      {topic}
  *   vote_submit      {item_count}
  *   mic_denied       {reason}   ← 由本檔自動偵測，頁面不用寫
- *   go_to_platform   {destination, placement}  ← 點到來上客 12basic 連結時自動記錄（最重要的轉換指標）
+ *   go_to_platform   {destination, placement, lesson?}  ← 點到來上客 12basic 連結時自動記錄（最重要的轉換指標）
+ *                    lesson 取自連結的 data-lesson（例如 "4-1-2" = 四年級上學期第2課），見 laishangke-cta.js
  * 每個事件都會自動帶 page（例如 "classroom-stage-2"）。
  */
 (function () {
@@ -102,7 +103,11 @@
     try {
       var u = new URL(a.href);
       if (u.hostname === PLATFORM_HOST) {
-        window.track("go_to_platform", { destination: u.pathname, placement: a.getAttribute("data-placement") || "" });
+        window.track("go_to_platform", {
+          destination: u.pathname,
+          placement: a.getAttribute("data-placement") || "",
+          lesson: a.getAttribute("data-lesson") || ""
+        });
       }
     } catch (e2) {}
   }, true);
