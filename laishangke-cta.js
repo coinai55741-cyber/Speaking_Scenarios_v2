@@ -91,7 +91,7 @@
       a.setAttribute("data-placement", "end_screen");
       a.innerHTML =
         '<span class="lsk-ico" aria-hidden="true">📖</span>' +
-        '<span class="lsk-txt"><span class="lsk-kicker">想學更多這課个客語？</span>' +
+        '<span class="lsk-txt"><span class="lsk-kicker">想學更多客語？</span>' +
         '<span class="lsk-title">到來上客繼續學</span><span class="lsk-sub"></span></span>' +
         '<span class="lsk-go" aria-hidden="true">→</span>';
       container.appendChild(a);
@@ -102,7 +102,7 @@
     var base = gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
     var sub = a.querySelector(".lsk-sub");
     sub.textContent = base + " · " + DIALECT_NAMES[dialect];
-    a.querySelector(".lsk-kicker").textContent = o.kicker || "想學更多這課个客語？";
+    a.querySelector(".lsk-kicker").textContent = o.kicker || "想學更多客語？";
     a.hidden = false;
     loadData().then(function (d) {
       if (!d || a.getAttribute("data-lesson") !== key) return;

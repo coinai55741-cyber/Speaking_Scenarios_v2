@@ -120,7 +120,7 @@
  /* 來上客：本遊戲封面就係 選修學分1 第6課〈客莊客巷學客語〉；另外放相關主題 選修學分4 第3課〈行讀客家文化〉 */
 const LSK_TOPICS = [
   { step: 11, semester: 1, no: 6, dialect: 'sixian' },
-  { step: 12, semester: 2, no: 3, dialect: 'sixian', prefix: '相關主題：', kicker: '相關主題・想學更多客莊个客語？' }
+  { step: 12, semester: 2, no: 3, dialect: 'sixian', prefix: '相關主題：', kicker: '相關主題・想學更多客語？' }
 ];
 if (window.LaishangkeCTA) { LaishangkeCTA.inline(document.getElementById('lskTopA'), LSK_TOPICS[0]); LaishangkeCTA.inline(document.getElementById('lskTopB'), LSK_TOPICS[1]); }
 let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
