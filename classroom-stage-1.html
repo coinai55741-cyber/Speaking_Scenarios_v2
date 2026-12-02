@@ -27,6 +27,10 @@
   .lsk-top{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:-4px 0 0;color:var(--paper);min-height:1.2em;text-align:center}
   .lsk-top .lsk-inline{opacity:.88}
   .lsk-top span:empty{display:none}
+  .lsk-end{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;width:100%;max-width:900px}
+  .lsk-end > div{flex:1 1 300px;max-width:440px}
+  .lsk-end > div:empty{display:none}
+  .lsk-end .lsk-cta{margin:0;padding:8px 14px}
   .tab{background:rgba(253,251,245,.08);border:1.5px solid rgba(253,251,245,.2);
     border-radius:14px;padding:9px 18px;cursor:pointer;text-align:left;
     color:var(--paper);font-family:"Noto Sans TC";transition:.22s;line-height:1.35}
@@ -205,6 +209,7 @@
     <h1>客語互動場景<em>學習階段一 ｜ 繪本風視覺版 ｜ 新詞愛覆誦</em></h1>
     <nav id="tabs"></nav>
     <p class="lsk-top" id="lskTop"><span id="lskTopA"></span><span id="lskTopB"></span></p>
+    <div class="lsk-end" id="lskEnd"><div id="lskSlotA"></div><div id="lskSlotB"></div></div>
   </header>
   <div class="mic">
     <button id="micBtn" type="button">開麥克風</button>
@@ -472,6 +477,38 @@ function updateLskTop(lesson){
   if (extra) LaishangkeCTA.inline(b, Object.assign({}, extra, {dialect: "sixian", prefix: "相關："}));
   else b.textContent = "";
 }
+
+/* 小遊戲煞尾：父頁看子頁畫面判斷（同來源 iframe），煞咧就顯示「到來上客繼續學」 */
+let lskObserver = null, lskDone = false;
+function lskIsDone(doc){
+  const title = GAMES[currentLessonIdx] && GAMES[currentLessonIdx].title;
+  const go = doc.getElementById("go"), hint = doc.getElementById("hint");
+  if (title === "果子攤") return !!hint && /想再搞一擺就撳/.test(hint.textContent);
+  return !!go && !go.disabled && /再搞一擺|再來一擺/.test(go.textContent);
+}
+function lskSetEnd(done){
+  if (done === lskDone || !window.LaishangkeCTA) return;
+  lskDone = done;
+  const lesson = GAMES[currentLessonIdx].lesson;
+  const a = document.getElementById("lskSlotA"), b = document.getElementById("lskSlotB");
+  if (!done){ LaishangkeCTA.hide(a); LaishangkeCTA.hide(b); return; }
+  window.track && window.track("lesson_complete", {lesson: lesson});
+  const main = LaishangkeCTA.parseTab(lesson);
+  if (main) LaishangkeCTA.show(a, Object.assign({}, main, {dialect: "sixian"}));
+  const extra = LSK_EXTRA[lesson];
+  if (extra) LaishangkeCTA.show(b, Object.assign({}, extra, {dialect: "sixian", kicker: "相關主題"}));
+}
+function watchSubGameEnd(){
+  if (lskObserver) { lskObserver.disconnect(); lskObserver = null; }
+  lskDone = true; lskSetEnd(false);
+  try{
+    const doc = frame.contentDocument;
+    if (!doc || !doc.body) return;
+    lskObserver = new MutationObserver(() => lskSetEnd(lskIsDone(doc)));
+    lskObserver.observe(doc.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["disabled"]});
+  }catch(e){}
+}
+frame.addEventListener("load", watchSubGameEnd);
 
 function load(i){
   currentLessonIdx = i;
