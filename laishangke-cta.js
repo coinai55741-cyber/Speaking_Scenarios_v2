@@ -6,6 +6,7 @@
  *   <script src="/laishangke-cta.js?v=..."></script>
  *   LaishangkeCTA.show(容器元素, { step: 4, semester: 1, no: 2, dialect: "sixian" });
  *   LaishangkeCTA.hide(容器元素);   // 換課或重玩時收起來
+ *   LaishangkeCTA.inline(容器元素, { 同上 });  // 課名旁一直顯示的小字連結
  *
  * step = 年級（1–9；高中 10–12），semester = 1 上 / 2 下，no = 課次
  * dialect = sixian / hailu / dabu / raoping / zhaoan / southSixian（預設 sixian）
@@ -61,7 +62,11 @@
     ".lsk-cta .lsk-kicker{display:block;font-size:12px;opacity:.7}" +
     ".lsk-cta .lsk-title{display:block;font-size:15px;font-weight:700}" +
     ".lsk-cta .lsk-sub{display:block;font-size:12px;opacity:.8}" +
-    ".lsk-cta .lsk-go{flex:none;font-size:18px;font-weight:700}";
+    ".lsk-cta .lsk-go{flex:none;font-size:18px;font-weight:700}" +
+    ".lsk-inline{display:inline-block;font-family:'Noto Sans TC',sans-serif;font-size:13px;" +
+    "color:inherit;opacity:.78;text-decoration:none;border-bottom:1px dashed currentColor;" +
+    "padding-bottom:1px;transition:opacity .18s}" +
+    ".lsk-inline:hover{opacity:1;border-bottom-style:solid}";
 
   function ensureStyle() {
     if (document.getElementById("lsk-cta-style")) return;
@@ -104,6 +109,34 @@
     });
   }
 
+  /* 一直顯示的小字連結（放在課名旁邊），點擊記成 placement = "lesson_header" */
+  function inline(container, o) {
+    if (!container || !o) return;
+    ensureStyle();
+    var dialect = DIALECTS[o.dialect] ? o.dialect : "sixian";
+    var a = container.querySelector(".lsk-inline");
+    if (!a) {
+      a = document.createElement("a");
+      a.className = "lsk-inline";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("data-placement", "lesson_header");
+      container.appendChild(a);
+    }
+    var key = o.step + "-" + o.semester + "-" + o.no;
+    a.setAttribute("data-lesson", key);
+    a.href = buildUrl(o, DIALECTS[dialect]);
+    var base = "這課在來上客：" + gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
+    a.textContent = base + " ↗";
+    a.hidden = false;
+    loadData().then(function (d) {
+      if (!d || a.getAttribute("data-lesson") !== key) return;
+      var row = (d.lessons || []).filter(function (r) { return r.id === key; })[0];
+      var title = row && row.titles && (row.titles[dialect] || row.titles.sixian);
+      if (title) a.textContent = base + "〈" + title + "〉 ↗";
+    });
+  }
+
   function hide(container) {
     var a = container && container.querySelector(".lsk-cta");
     if (a) a.hidden = true;
@@ -115,5 +148,5 @@
     return m ? { step: +m[1], semester: +m[2], no: +m[3] } : null;
   }
 
-  window.LaishangkeCTA = { show: show, hide: hide, parseId: parseId };
+  window.LaishangkeCTA = { show: show, inline: inline, hide: hide, parseId: parseId };
 })();

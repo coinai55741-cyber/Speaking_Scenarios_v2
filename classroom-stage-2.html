@@ -171,6 +171,7 @@
 
   /* 旻宏 伙房屋專屬樣式 */
   nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .lsk-top{text-align:center;margin:-4px 0 12px;color:var(--paper)}
   .tab{background:rgba(253,251,245,.08);border:1.5px solid rgba(253,251,245,.2);border-radius:12px;
     padding:8px 15px;cursor:pointer;color:var(--paper);font-family:"Noto Sans TC";
     transition:.2s;line-height:1.3;text-align:center}
@@ -315,7 +316,7 @@
 </style>
 <script src="./hakka-pinyin-match.js?v=20261116-pinyin1"></script>
 <script src="./hakka-score.js?v=20261116-score1"></script>
-<script src="/laishangke-cta.js?v=20261202-cta1"></script>
+<script src="/laishangke-cta.js?v=20261202-cta2"></script>
 </head>
 <body>
 <a class="menu-back" href="./classroom.html" aria-label="返回單元快問快答">返回</a>
@@ -328,6 +329,7 @@
   </div>
 
   <nav id="tabs"></nav>
+  <p class="lsk-top" id="lskTop"></p>
 
   <div class="stage" id="stage">
     <svg class="scene" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
@@ -1447,6 +1449,8 @@ function load(i){
   [...$("tabs").children].forEach((t,j)=>t.classList.toggle("on",i===j));
   L=LESSONS[i];
   window.track && window.track("lesson_start", {lesson: L.tab || L.id});
+  const lskTop = window.LaishangkeCTA && LaishangkeCTA.parseId(L.id);
+  if(lskTop) LaishangkeCTA.inline($("lskTop"), Object.assign(lskTop, {dialect:"sixian"}));
   $("bg").innerHTML = BG_OVERRIDE[L.id]
     || (L.room==="yard" ? YARD : L.room==="bare" ? YARD_BARE : BRICK);
   $("furn").innerHTML = (L.id in FURN_OVERRIDE) ? FURN_OVERRIDE[L.id] : L.furn;
