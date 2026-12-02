@@ -117,7 +117,13 @@
 
  // 儲存走讀每題 AI 評估資料
  const walkRecords = {};
- let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
+ /* 來上客：本遊戲封面就係 選修學分1 第6課〈客莊客巷學客語〉；另外放相關主題 選修學分4 第3課〈行讀客家文化〉 */
+const LSK_TOPICS = [
+  { step: 11, semester: 1, no: 6, dialect: 'sixian' },
+  { step: 12, semester: 2, no: 3, dialect: 'sixian', prefix: '相關主題：', kicker: '相關主題・想學更多客莊个客語？' }
+];
+if (window.LaishangkeCTA) { LaishangkeCTA.inline(document.getElementById('lskTopA'), LSK_TOPICS[0]); LaishangkeCTA.inline(document.getElementById('lskTopB'), LSK_TOPICS[1]); }
+let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
  let page=1, recording=false, busy=false, recorder=null, stream=null, chunks=[], hintOpen=false;
  let recordDuration=0, recordTimerHandle=null;
 
@@ -363,6 +369,9 @@
        </div>
      ` : ''}
 
+     <div class="lsk-slot" id="lskSlotA"></div>
+     <div class="lsk-slot" id="lskSlotB"></div>
+
      <div class="result-items-list">
        ${itemsHtml}
      </div>
@@ -374,6 +383,8 @@
    `;
 
    game.appendChild(board);
+   // 到來上客：這課＋相關主題
+   if (window.LaishangkeCTA) LSK_TOPICS.forEach((o, i) => LaishangkeCTA.show(board.querySelector(i ? '#lskSlotB' : '#lskSlotA'), o));
  }
 
  const play=(a)=>{try{if(a){a.volume=sfxVolume;a.currentTime=0;a.play().catch(()=>{})}}catch(e){}};
@@ -634,6 +645,7 @@
   function recordToggle(){if(recording)stopAndRecognize();else startRecording()}
 
   function render(){
+    { const lt=document.getElementById('lskTop'); if(lt) lt.hidden = page!==1; }   // 來上客連結：只在封面顯示，題目頁毋遮畫面
    hs.innerHTML='';
    closeHint();
    const oldCard = document.querySelector('.ai-eval-card');
