@@ -8,6 +8,18 @@
     return;
   }
 
+  /* 圖檔已拆成獨立 webp：第一張先顯示，其餘等頁面載完後在背景預先下載，換畫面時就不用等 */
+  const preloadedScreens = [];
+  const preloadScreens = () => screens.forEach((src, i) => {
+    if (i === 0) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    preloadedScreens.push(img);
+  });
+  if (document.readyState === "complete") preloadScreens();
+  else window.addEventListener("load", preloadScreens, { once: true });
+
   /* 長問發音評分用的答案拼音（四縣），來源：來上客 3年上 第1課「公廳」生詞表。
    * 第 4、5 題來上客找不到，暫缺 → 自動模式改用客委會辨識（見 docs/缺拼音題目清單.csv） */
   const QUESTION_PINYIN = { 1: "gungˊ tangˊ", 2: "foˋ fongˇ vugˋ", 3: "zangˊ ngied ban" };
