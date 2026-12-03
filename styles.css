@@ -1907,3 +1907,8 @@ h1 {
   .vote-nested-list { margin-left: 10px; padding-left: 10px; }
   .vote-card { grid-template-columns: 24px 52px 1fr; }
 }
+
+/* 頁尾的隱私權說明連結 */
+.site-footer-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer-link:hover { color: var(--primary-deep); }
+.participation-page-footer { margin-top: 18px; text-align: center; color: var(--muted); font-size: 14px; }
