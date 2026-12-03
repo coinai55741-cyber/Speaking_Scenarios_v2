@@ -1,11 +1,11 @@
 const img = document.querySelector('#screen'), hs = document.querySelector('#hotspots'), bgm = document.querySelector('#bgm');
 const sounds = {
-  click: new Audio('assets/audio/click.wav'),
-  select: new Audio('assets/audio/select.wav'),
-  page: new Audio('assets/audio/page.wav'),
-  confirm: new Audio('assets/audio/confirm.wav'),
-  correct: new Audio('assets/audio/correct.wav'),
-  achievement: new Audio('assets/audio/achievement.wav')
+  click: new Audio('assets/audio/click.mp3'),
+  select: new Audio('assets/audio/select.mp3'),
+  page: new Audio('assets/audio/page.mp3'),
+  confirm: new Audio('assets/audio/confirm.mp3'),
+  correct: new Audio('assets/audio/correct.mp3'),
+  achievement: new Audio('assets/audio/achievement.mp3')
 };
 
 let page = 1, music = true, recorder = null, stream = null, chunks = [], recording = false;
