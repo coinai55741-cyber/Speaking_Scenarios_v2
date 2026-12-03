@@ -136,10 +136,10 @@ const LESSON = {
       },
       transportOptions: ["腳踏車", "公車", "走路", "火車"],
       transportIcons: {
-        "腳踏車": `${ASSET_ROOT}/transport-bike.png`,
-        "公車": `${ASSET_ROOT}/transport-bus.png`,
-        "走路": `${ASSET_ROOT}/transport-walk.png`,
-        "火車": `${ASSET_ROOT}/transport-train.png`
+        "腳踏車": `${ASSET_ROOT}/transport-bike.webp`,
+        "公車": `${ASSET_ROOT}/transport-bus.webp`,
+        "走路": `${ASSET_ROOT}/transport-walk.webp`,
+        "火車": `${ASSET_ROOT}/transport-train.webp`
       },
       transportByPerson: {
         "劉宗翰": "腳踏車",

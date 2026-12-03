@@ -40,7 +40,7 @@ const scenarios = [
     id: "chain-quest-prototype",
     title: "連鎖生活任務",
     artClass: "art-zoo",
-    image: "./assets/zoo_chain.jpg",
+    image: "./assets/zoo_chain-card.webp",
     description: "走入動物園等連鎖生活情境，體驗購票、問路、美食等連貫任務與多分支路線！",
     href: "https://speaking-scenarios-v2.vercel.app/chain-quest-prototype/",
     flow: [
@@ -146,7 +146,7 @@ const participationVoteGroups = [
         image: "./assets/area-basic-learning.webp",
         children: [
           { title: "客語互動場景", value: "口說詞彙卡｜客語互動場景", description: "觀察場景，點選物件進行詞語互動。", image: "./assets/vocabulary-card-primary-scene.webp" },
-          { title: "戶外教學趣", value: "口說詞彙卡｜戶外教學趣", description: "聽示範，跟著說出客庄詞語。", image: "./assets/lesson-card-2-outdoor-learning.webp" },
+          { title: "戶外教學趣", value: "口說詞彙卡｜戶外教學趣", description: "聽示範，跟著說出客庄詞語。", image: "./assets/lesson-card-2-outdoor-learning-card.webp" },
           { title: "拼音磚", value: "口說詞彙卡｜拼音磚", description: "生詞拼音與口說複誦，點亮燈籠解鎖圖卡。", image: "./assets/vocabulary-card-middle-tiles.webp" },
           { title: "課文朗誦", value: "口說詞彙卡｜課文朗誦", description: "課文短句朗讀評測，挑戰逐字對齊命中率。", image: "./assets/scenario-picture-book-reading.webp" }
         ]
@@ -186,7 +186,7 @@ const participationVoteGroups = [
         title: "連鎖生活任務",
         value: "情境遊戲｜連鎖生活任務",
         description: "多步驟生活情境，練習連續對話。",
-        image: "./assets/zoo_chain.jpg",
+        image: "./assets/zoo_chain-card.webp",
         children: [
           { title: "動物園連鎖", value: "連鎖生活任務｜動物園連鎖", description: "購票、驗票、問路與展區互動。", image: "./chain-quest-prototype/assets/zoo-ticket-booth.webp" },
           { title: "客家美食點餐", value: "連鎖生活任務｜客家美食點餐", description: "點餐、客製化需求與結帳評價。", image: "./chain-quest-prototype/assets/food-counter-order.webp" },

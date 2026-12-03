@@ -422,15 +422,15 @@ button.name-marker {
   background-repeat: no-repeat;
 }
 
-.avatar-zonghan { background-image: url("assets/scene-game-1-2/avatars/avatar-zonghan.png?v=20260902-13"); }
-.avatar-ruirong { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong.png?v=20260902-13"); }
-.avatar-ruirong2 { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong2.png?v=20260907-avatar1"); }
-.avatar-ruirong-home { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong-home.png?v=20260902-16"); }
-.avatar-xiaoping { background-image: url("assets/scene-game-1-2/avatars/avatar-xiaoping.png?v=20260902-13"); }
-.avatar-yuqin { background-image: url("assets/scene-game-1-2/avatars/avatar-yuqin.png?v=20260902-13"); }
-.avatar-xiuling { background-image: url("assets/scene-game-1-2/avatars/avatar-xiuling.png?v=20260902-13"); }
-.scene-teaching-b ~ .stage-view .avatar-ruirong { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong-home.png?v=20260902-13"); }
-.scene-teaching-b ~ .stage-view .avatar-xiuling { background-image: url("assets/scene-game-1-2/avatars/avatar-xiuling-home.png?v=20260902-13"); }
+.avatar-zonghan { background-image: url("assets/scene-game-1-2/avatars/avatar-zonghan.webp?v=20261203-ll"); }
+.avatar-ruirong { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong.webp?v=20261203-ll"); }
+.avatar-ruirong2 { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong2.webp?v=20261203-ll"); }
+.avatar-ruirong-home { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong-home.webp?v=20261203-ll"); }
+.avatar-xiaoping { background-image: url("assets/scene-game-1-2/avatars/avatar-xiaoping.webp?v=20261203-ll"); }
+.avatar-yuqin { background-image: url("assets/scene-game-1-2/avatars/avatar-yuqin.webp?v=20261203-ll"); }
+.avatar-xiuling { background-image: url("assets/scene-game-1-2/avatars/avatar-xiuling.webp?v=20261203-ll"); }
+.scene-teaching-b ~ .stage-view .avatar-ruirong { background-image: url("assets/scene-game-1-2/avatars/avatar-ruirong-home.webp?v=20261203-ll"); }
+.scene-teaching-b ~ .stage-view .avatar-xiuling { background-image: url("assets/scene-game-1-2/avatars/avatar-xiuling-home.webp?v=20261203-ll"); }
 
 .scene-avatar {
   background: var(--teal);
