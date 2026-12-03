@@ -9,6 +9,8 @@
  *   LaishangkeCTA.inline(容器元素, { 同上 });  // 課名旁一直顯示的小字連結
  *   選填：kicker（大按鈕上面那行小字）、prefix（小字連結開頭，預設「這課在來上客：」）
  *   LaishangkeCTA.showHome(容器元素, { sub: "副標小字" });  // 沒有對應課別的遊戲：連到來上客首頁
+ *   LaishangkeCTA.cornerHome();  // 畫面右下角固定一個小字「到來上客繼續學→」連到來上客首頁（placement = "corner"）
+ *     手機版（≤600px）預設改放在頁面最底；頁面本身不能捲動時傳 { fixed: true } 讓它一直固定在右下角
  *   LaishangkeCTA.open(url, { placement, lesson });  // 頁面自己用 window.open 開來上客時改用這個
  *
  * step = 年級（1–9；高中 10–12），semester = 1 上 / 2 下，no = 課次
@@ -77,7 +79,13 @@
     ".lsk-inline{display:inline-block;font-family:'Noto Sans TC',sans-serif;font-size:13px;" +
     "color:inherit;opacity:.78;text-decoration:none;border-bottom:1px dashed currentColor;" +
     "padding-bottom:1px;transition:opacity .18s}" +
-    ".lsk-inline:hover{opacity:1;border-bottom-style:solid}";
+    ".lsk-inline:hover{opacity:1;border-bottom-style:solid}" +
+    ".lsk-corner{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:40;" +
+    "padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:#1F3A5F;" +
+    "font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:700;text-decoration:none;opacity:.85;transition:opacity .18s}" +
+    ".lsk-corner:hover{opacity:1;text-decoration:underline}" +
+    "@media(max-width:600px){.lsk-corner:not(.lsk-corner-fixed){position:static;display:block;width:max-content;margin:10px 14px 18px auto}}" +
+    "@media print{.lsk-corner{display:none}}";
 
   function ensureStyle() {
     if (document.getElementById("lsk-cta-style")) return;
@@ -180,6 +188,27 @@
     a.hidden = false;
   }
 
+  /* 右下角固定小字，連到來上客首頁 */
+  function cornerHome(o) {
+    o = o || {};
+    ensureStyle();
+    if (document.querySelector(".lsk-corner")) return;
+    var a = document.createElement("a");
+    a.className = "lsk-corner" + (o.fixed ? " lsk-corner-fixed" : "");
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("data-placement", "corner");
+    a.setAttribute("data-lesson", "home");
+    var u = new URL("https://12basic.hakka.gov.tw/");
+    u.searchParams.set("utm_source", "laishangke_lab");
+    u.searchParams.set("utm_medium", "minigame");
+    u.searchParams.set("utm_campaign", page);
+    u.searchParams.set("utm_content", "corner");
+    a.href = u.toString();
+    a.textContent = o.text || "到來上客繼續學→";
+    (document.body || document.documentElement).appendChild(a);
+  }
+
   function hide(container) {
     var a = container && container.querySelector(".lsk-cta");
     if (a) a.hidden = true;
@@ -216,5 +245,5 @@
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  window.LaishangkeCTA = { show: show, showHome: showHome, inline: inline, hide: hide, open: open, parseId: parseId, parseTab: parseTab };
+  window.LaishangkeCTA = { show: show, showHome: showHome, cornerHome: cornerHome, inline: inline, hide: hide, open: open, parseId: parseId, parseTab: parseTab };
 })();
