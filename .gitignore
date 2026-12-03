@@ -11,3 +11,7 @@ hf_space_asr/__pycache__/
 dist/
 *.clip
 
+
+# 你家在哪：舊版大圖與已換成 WebP 的 PNG 原檔（2026-12-03 移到 ../dummy/2026.12.03_demo_v2清理/，不上傳）
+/assets/scene-game-1-2/*.png
+/assets/scene-game-1-2/avatars/*.png
