@@ -408,9 +408,12 @@ function showReview() {
         <p class="completion-kicker">休假日任務完成</p>
         <h2 id="completionTitle">通過測驗～</h2>
         <p class="completion-copy">恭喜你完成「休假日」任務！</p>
+        <div id="lskSlot" class="lsk-slot"></div>
         <button id="playAgainBtn" class="completion-button" type="button">再玩一次</button>
       </section>
     `;
+    /* 情境應用沒有對應課別，按鈕連到來上客首頁 */
+    if (window.LaishangkeCTA) LaishangkeCTA.showHome(document.getElementById("lskSlot"));
     document.querySelector("#playAgainBtn")?.addEventListener("click", () => {
       window.location.reload();
     });

@@ -8,6 +8,7 @@
  *   LaishangkeCTA.hide(容器元素);   // 換課或重玩時收起來
  *   LaishangkeCTA.inline(容器元素, { 同上 });  // 課名旁一直顯示的小字連結
  *   選填：kicker（大按鈕上面那行小字）、prefix（小字連結開頭，預設「這課在來上客：」）
+ *   LaishangkeCTA.showHome(容器元素, { sub: "副標小字" });  // 沒有對應課別的遊戲：連到來上客首頁
  *   LaishangkeCTA.open(url, { placement, lesson });  // 頁面自己用 window.open 開來上客時改用這個
  *
  * step = 年級（1–9；高中 10–12），semester = 1 上 / 2 下，no = 課次
@@ -148,6 +149,37 @@
     });
   }
 
+  /* 沒有對應課別（例如情境應用）時用：大按鈕連到來上客首頁，點擊一樣記成 go_to_platform */
+  function showHome(container, o) {
+    if (!container) return;
+    o = o || {};
+    ensureStyle();
+    var a = container.querySelector(".lsk-cta");
+    if (!a) {
+      a = document.createElement("a");
+      a.className = "lsk-cta";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.setAttribute("data-placement", "end_screen");
+      a.innerHTML =
+        '<span class="lsk-ico" aria-hidden="true">📖</span>' +
+        '<span class="lsk-txt"><span class="lsk-kicker"></span>' +
+        '<span class="lsk-title">到來上客繼續學</span><span class="lsk-sub"></span></span>' +
+        '<span class="lsk-go" aria-hidden="true">→</span>';
+      container.appendChild(a);
+    }
+    var u = new URL("https://12basic.hakka.gov.tw/");
+    u.searchParams.set("utm_source", "laishangke_lab");
+    u.searchParams.set("utm_medium", "minigame");
+    u.searchParams.set("utm_campaign", page);
+    u.searchParams.set("utm_content", "home");
+    a.href = u.toString();
+    a.setAttribute("data-lesson", "home");
+    a.querySelector(".lsk-kicker").textContent = o.kicker || "想學更多客語？";
+    a.querySelector(".lsk-sub").textContent = o.sub || "12 年國教客語文學習入口網站";
+    a.hidden = false;
+  }
+
   function hide(container) {
     var a = container && container.querySelector(".lsk-cta");
     if (a) a.hidden = true;
@@ -184,5 +216,5 @@
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  window.LaishangkeCTA = { show: show, inline: inline, hide: hide, open: open, parseId: parseId, parseTab: parseTab };
+  window.LaishangkeCTA = { show: show, showHome: showHome, inline: inline, hide: hide, open: open, parseId: parseId, parseTab: parseTab };
 })();

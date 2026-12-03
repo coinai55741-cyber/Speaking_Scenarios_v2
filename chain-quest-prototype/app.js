@@ -5017,6 +5017,8 @@ class UIController {
     // GA4：以本輪對話紀錄統計作答次數與答對次數
     const userTurns = (this.state.chatHistory || []).filter((m) => m.sender === "user");
     window.track && window.track("lesson_complete", { lesson: scenario.id, correct: userTurns.filter((m) => m.isMatch).length, total: userTurns.length });
+    /* 情境應用沒有對應課別，按鈕連到來上客首頁 */
+    if (window.LaishangkeCTA) LaishangkeCTA.showHome(document.getElementById("lskSlot"));
   }
 }
 

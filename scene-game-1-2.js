@@ -627,6 +627,8 @@ function renderMission(stage) {
       ${complete ? completePanel() : ""}
     </div>
   `;
+  /* 情境應用沒有對應課別，完成畫面的按鈕連到來上客首頁 */
+  if (complete && window.LaishangkeCTA) LaishangkeCTA.showHome(document.getElementById("lskSlot"));
   bindMissionEvents(stage, mission);
   renderDeveloperPanel(stage);
 }
@@ -1214,6 +1216,7 @@ function completePanel() {
       </div>
       <p class="completion-copy">太好了，到時候大家都可以吃到熱熱的餅乾了！</p>
       <p class="completion-kicker">#學會「你愛仰仔來吾屋下？」 #懂得口說客語</p>
+      <div id="lskSlot" class="lsk-slot"></div>
       <div class="completion-actions">
         <button class="completion-button" type="button" id="replayMission1">再玩一次</button>
         <button class="completion-button secondary" type="button" id="backMissionMenu">回任務選單</button>
