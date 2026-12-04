@@ -1791,6 +1791,33 @@
         selectedSuggestionIndex = -1;
       }
 
+      // 拼音比對用：統一聲調符號、去掉空格（"gungˊ tangˊ" → "gungˊtangˊ"）
+      const TONE_MARKS = /[ˋˇˆˊ⁺+^]/g;
+      function pinyinWithTone(s) {
+        return String(s || "").toLowerCase().replace(/\+/g, "⁺").replace(/\s+/g, "");
+      }
+      function pinyinPlain(s) {
+        return pinyinWithTone(s).replace(TONE_MARKS, "").replace(/[^a-z]/g, "");
+      }
+      /* 字典回來的順序是照字碼排的，而且混了其他腔（打 fan 會先出現 凡 famˇ），「飯」排到最後。
+       * 這裡重新排序（同一級保留原本順序）：
+       *   1. 四縣腔（pinyin_1）拼音＋聲調都和學生打的一樣（四縣去聲不標調，所以打 fan 時「飯 fan」排第一）
+       *   2. 四縣腔拼音一樣，聲調不同
+       *   3. 其他腔才對得上的字 */
+      function rankCandidates(list, query) {
+        const wantTone = pinyinWithTone(query);
+        const wantPlain = pinyinPlain(query);
+        return (list || [])
+          .map((item, idx) => {
+            const sixian = item?.pinyin_1 || "";
+            let rank = 3;
+            if (pinyinPlain(sixian) === wantPlain) rank = pinyinWithTone(sixian) === wantTone ? 1 : 2;
+            return { item, idx, rank };
+          })
+          .sort((a, b) => a.rank - b.rank || a.idx - b.idx)
+          .map(entry => entry.item);
+      }
+
       async function fetchPinyinCandidates(rawQuery) {
         const query = (rawQuery || "").trim();
         if (!query) {
@@ -1798,20 +1825,30 @@
           return;
         }
 
-        // 如果前面已有中文字（如「公tangˊ」），自動擷取後方拼音部分送給 API
-        const pinyinMatch = query.match(/[a-zA-Zˋˇˆˊ⁺\-]+$/);
-        const pinyinQuery = pinyinMatch ? pinyinMatch[0] : query;
+        // 如果前面已有中文字（如「公tangˊ」），自動擷取後方拼音部分（可含空格、多個音節）
+        const pinyinMatch = query.match(/[a-zA-Zˋˇˆˊ⁺+\-\s]+$/);
+        const pinyinQuery = (pinyinMatch ? pinyinMatch[0] : query).trim();
+        // 字典 API 不看聲調，而且音節之間有聲調或空格就查不到（gungˊ tangˊ → 0 筆，gungtang → 公廳），
+        // 所以送出前拿掉聲調和空格，拿回結果再依學生打的聲調和四縣腔排序
+        const apiQuery = pinyinPlain(pinyinQuery);
+        if (!apiQuery) {
+          hideSuggestions();
+          return;
+        }
 
         const reqId = ++searchReqId;
         const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
         try {
-          const url = `https://api.iformosa.com.tw/dictionary/3/pinyin-to-text?pinyin=${encodeURIComponent(pinyinQuery)}&dialect=hakka`;
+          const url = `https://api.iformosa.com.tw/dictionary/3/pinyin-to-text?pinyin=${encodeURIComponent(apiQuery)}&dialect=hakka`;
           const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
           if (!res.ok) throw new Error("API network error");
           const data = await res.json();
           if (reqId !== searchReqId) return;
-          const count = renderSuggestions(data?.results?.exact || [], data?.results?.fuzzy || []);
+          const count = renderSuggestions(
+            rankCandidates(data?.results?.exact || [], pinyinQuery),
+            rankCandidates(data?.results?.fuzzy || [], pinyinQuery)
+          );
           if (count > 0) hideNotice();
           else showNotice("empty", pinyinQuery);
         } catch (err) {
