@@ -793,6 +793,32 @@
       display: none !important;
     }
 
+    /* 查字失敗／查無字的說明 */
+    .kb-notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff8e6;
+      border: 1px solid #f0d9a0;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #4a3b1c;
+    }
+    .kb-notice[hidden] { display: none !important; }
+    .kb-notice-title { font-weight: 700; color: #8a4b12; }
+    .kb-notice p { margin: 4px 0; }
+    .kb-notice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .kb-notice-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px; border: 1px solid #c9a46a;
+      background: #fff; color: #5b3a1a; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .kb-notice-btn:hover { background: #fdf1d6; }
+    .kb-notice-video { width: 100%; margin-top: 8px; border-radius: 8px; background: #000; display: block; }
+    .kb-notice-small { font-size: 12px; color: #7a6a4a; }
+    .kb-notice-small a { color: #5b3a1a; }
+
     .kb-suggestion-item {
       padding: 10px 18px;
       font-size: 19px;
@@ -1198,6 +1224,8 @@
         </div>
         <ul id="kbSuggestions" class="kb-suggestions" hidden></ul>
       </div>
+      <!-- 查字失敗／查無字時的說明（含客委會輸入法下載與示範影片） -->
+      <div id="kbNotice" class="kb-notice" role="status" aria-live="polite" hidden></div>
     </div>
     <div class="kb-body" id="kbBody">
       <!-- 客語聲調符號 (來上客：ˋ ˇ ˆ ˊ ⁺) -->
@@ -1774,16 +1802,74 @@
         const pinyinMatch = query.match(/[a-zA-Zˋˇˆˊ⁺\-]+$/);
         const pinyinQuery = pinyinMatch ? pinyinMatch[0] : query;
 
+        const reqId = ++searchReqId;
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
         try {
           const url = `https://api.iformosa.com.tw/dictionary/3/pinyin-to-text?pinyin=${encodeURIComponent(pinyinQuery)}&dialect=hakka`;
-          const res = await fetch(url);
+          const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
           if (!res.ok) throw new Error("API network error");
           const data = await res.json();
-          renderSuggestions(data?.results?.exact || [], data?.results?.fuzzy || []);
+          if (reqId !== searchReqId) return;
+          const count = renderSuggestions(data?.results?.exact || [], data?.results?.fuzzy || []);
+          if (count > 0) hideNotice();
+          else showNotice("empty", pinyinQuery);
         } catch (err) {
+          if (reqId !== searchReqId) return;
           console.warn("[Hakka KB] 查字失敗:", err);
           hideSuggestions();
+          showNotice("error");
+        } finally {
+          if (timer) clearTimeout(timer);
         }
+      }
+
+      // ── 查字失敗／查無字的說明 ──
+      const noticeBox = $("kbNotice");
+      const IME_DOWNLOAD_URL = "https://www.hakka.gov.tw/chhakka/app/data/view?module=downloadSpace&id=235&serno=47362";
+      const IME_IOS_URL = "https://apps.apple.com/tw/app/hakka%E5%AE%A2%E8%AA%9E%E8%BC%B8%E5%85%A5%E6%B3%95/id6633414048";
+      const IME_VIDEO_URL = "/assets/video/hakka-ime-typing-demo-20261204.mp4";
+      let searchReqId = 0;
+      let noticeType = "";
+
+      function hideNotice() {
+        if (!noticeBox) return;
+        noticeBox.setAttribute("hidden", "");
+        noticeBox.innerHTML = "";
+        noticeType = "";
+      }
+
+      function showNotice(type, query) {
+        if (!noticeBox) return;
+        if (type === "empty") {
+          noticeType = "empty";
+          noticeBox.innerHTML = `<p>查無「${escapeHtml(query || "")}」的客語字，請檢查拼法或聲調。</p>`;
+          noticeBox.removeAttribute("hidden");
+          return;
+        }
+        if (noticeType === "error") return;   // 已經顯示，不重畫（避免影片播放中被清掉）
+        noticeType = "error";
+        noticeBox.innerHTML = `
+          <p class="kb-notice-title">查字服務暫時無法使用，請稍後再試。</p>
+          <p>也可以在電腦安裝「客委會客語輸入法」，直接打出客語字：</p>
+          <div class="kb-notice-actions">
+            <a class="kb-notice-btn" href="${IME_DOWNLOAD_URL}" target="_blank" rel="noopener" data-placement="kb_notice">⬇ 下載客委會客語輸入法（Windows）</a>
+            <button type="button" class="kb-notice-btn" id="kbNoticeVideoBtn">▶ 看打字示範（43 秒）</button>
+          </div>
+          <p class="kb-notice-small">裝好後語言列會多出客委會的三種客語輸入法，打拼音請選其中的「教育部客語拼音輸入法」（客委會輸入法內建的拼音模式）。iPhone／iPad 請下載 <a href="${IME_IOS_URL}" target="_blank" rel="noopener">App Store「Hakka客語輸入法」</a>。</p>`;
+        noticeBox.removeAttribute("hidden");
+        const vBtn = $("kbNoticeVideoBtn");
+        if (vBtn) vBtn.addEventListener("click", () => {
+          let v = noticeBox.querySelector("video");
+          if (v) { v.remove(); vBtn.textContent = "▶ 看打字示範（43 秒）"; return; }
+          v = document.createElement("video");
+          v.className = "kb-notice-video";
+          v.src = IME_VIDEO_URL;
+          v.controls = true; v.playsInline = true; v.preload = "metadata";
+          vBtn.closest(".kb-notice-actions").insertAdjacentElement("afterend", v);
+          vBtn.textContent = "✕ 收起影片";
+          v.play().catch(() => {});
+        });
       }
 
       function renderSuggestions(exactList, fuzzyList) {
