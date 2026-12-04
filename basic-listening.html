@@ -1830,7 +1830,6 @@
       const IME_IOS_URL = "https://apps.apple.com/tw/app/hakka%E5%AE%A2%E8%AA%9E%E8%BC%B8%E5%85%A5%E6%B3%95/id6633414048";
       const IME_VIDEOS = {
         install: "/assets/video/hakka-ime-install-20261204b.mp4",
-        typing: "/assets/video/hakka-ime-typing-demo-20261204.mp4",
       };
       let searchReqId = 0;
       let noticeType = "";
@@ -1858,11 +1857,10 @@
           <div class="kb-notice-actions">
             <a class="kb-notice-btn" href="${IME_DOWNLOAD_URL}" target="_blank" rel="noopener" data-placement="kb_notice">⬇ 下載客委會客語輸入法（Windows）</a>
             <button type="button" class="kb-notice-btn" data-video="install">▶ 安裝＋打字教學（82 秒）</button>
-            <button type="button" class="kb-notice-btn" data-video="typing">▶ 打字示範（43 秒）</button>
           </div>
           <p class="kb-notice-small">裝好後語言列會多出客委會的三種客語輸入法，打拼音請選其中的「教育部客語拼音輸入法」（客委會輸入法內建的拼音模式）。iPhone／iPad 請下載 <a href="${IME_IOS_URL}" target="_blank" rel="noopener">App Store「Hakka客語輸入法」</a>。</p>`;
         noticeBox.removeAttribute("hidden");
-        // 兩支影片共用一個播放區：按同一顆＝收起，按另一顆＝換片
+        // 影片播放區：再按一次＝收起
         const vBtns = noticeBox.querySelectorAll("[data-video]");
         vBtns.forEach(btn => {
           btn.dataset.label = btn.textContent;
