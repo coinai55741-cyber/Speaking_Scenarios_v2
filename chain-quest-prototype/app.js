@@ -1076,6 +1076,9 @@ const BUS_ARRIVE_ROUTES = {
 // ==========================================
 // 3. 第二階段：客語語音辨識適配器 (Hakka ASR Adapter)
 // ==========================================
+const SERVICE_DOWN_MSG = "⚠️ 客語辨識服務暫停中，請稍後再試。";
+const MIC_UNAVAILABLE_MSG = "⚠️ 無法使用麥克風，請允許麥克風權限後再試一次。";
+
 class HakkaASRAdapter {
   static config = {
     timeout: 5000
@@ -1156,10 +1159,12 @@ class HakkaASRAdapter {
     }
   }
 
+  /* 客委會連不上（取票失敗、WebSocket 沒連上）時不再偷偷改用瀏覽器華語辨識：
+   * 客語用華語去聽幾乎都是空白或亂字，學生會以為自己講錯。改成回報 serviceDown，畫面只顯示暫停提示，對方不回話。 */
   static startHakkaWebSocketASR({ onInterim, onFinal, onError }) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (onError) onError("無法取得麥克風，降級至 Web Speech。");
-      return this.startWebSpeech({ onInterim, onFinal, onError, lang: "zh-TW" });
+      if (onError) onError(MIC_UNAVAILABLE_MSG);
+      return { stop: () => {} };
     }
 
     let ws = null;
@@ -1203,11 +1208,32 @@ class HakkaASRAdapter {
       if (onFinal) onFinal(text || "");
     }
 
+    // 服務沒連上：關掉錄音與連線，只回報錯誤（不送 onFinal，不會進入判斷與對方回話）
+    function fail(message, info) {
+      if (closed) return;
+      closed = true;
+      stopAudio();
+      try { if (audioContext) audioContext.close(); } catch (e) {}
+      audioContext = null;
+      try { if (ws) ws.close(); } catch (e) {}
+      ws = null;
+      if (onError) onError(message, info);
+    }
+    const failServiceDown = () => fail(SERVICE_DOWN_MSG, { serviceDown: true });
+
     (async () => {
+      let stream = null;
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
+        stream = await navigator.mediaDevices.getUserMedia({
           audio: { channelCount: 1, sampleRate: { ideal: 16000 }, echoCancellation: true, noiseSuppression: true }
         });
+      } catch (err) {
+        console.warn("[HakkaASRAdapter] 無法取得麥克風：", err);
+        fail(MIC_UNAVAILABLE_MSG);
+        return;
+      }
+      if (closed) { try { stream.getTracks().forEach(t => t.stop()); } catch (e) {} return; }
+      try {
         ownedStream = stream;
 
         // 1. 向後端取票 (/api/realtime-ticket)
@@ -1220,6 +1246,7 @@ class HakkaASRAdapter {
         if (!ticketRes.ok) throw new Error(`取票失敗 HTTP ${ticketRes.status}`);
         const ticketData = await ticketRes.json();
         if (!ticketData?.url || !ticketData?.ticket) throw new Error(ticketData?.error || "無效辨識票券");
+        if (closed) return; // 取票期間已逾時結束
 
         // 2. 建立 WebSocket 連線至客委會即時 ASR
         const query = `?ticket=${encodeURIComponent(ticketData.ticket)}&type=raw&rate=16000&channel=1&charactersToNumbers=0&noSpeechTimeout=20`;
@@ -1243,6 +1270,7 @@ class HakkaASRAdapter {
             const text = currentText();
             if (onInterim) onInterim(text);
           }
+          if (code >= 400 && !ready) { failServiceDown(); return; }
           if (code === 204 || payload.end === 1) finish();
           if (code >= 400) finish();
         };
@@ -1251,7 +1279,8 @@ class HakkaASRAdapter {
           if (!closed) console.warn("[HakkaASRAdapter] 客委會 WebSocket 斷線");
         };
 
-        ws.onclose = () => { if (!closed) finish(); };
+        // 還沒準備好（沒收到 180）就斷線＝服務沒連上
+        ws.onclose = () => { if (!closed) { if (ready) finish(); else failServiceDown(); } };
 
         // 3. 擷取音訊並即時轉為 16kHz PCM
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -1270,24 +1299,28 @@ class HakkaASRAdapter {
         };
         sourceNode.connect(processorNode);
         processorNode.connect(audioContext.destination);
-
-        if (onInterim) onInterim("🎙️ 客委會即時客語辨識連線中，請開始說話...");
       } catch (err) {
-        console.warn("[HakkaASRAdapter] 客委會即時 ASR 雲端連線失敗，自動降級至瀏覽器辨識：", err);
-        stopAudio();
-        HakkaASRAdapter.startWebSpeech({ onInterim, onFinal, onError, lang: "zh-TW" });
+        console.warn("[HakkaASRAdapter] 客委會即時 ASR 連線失敗：", err);
+        failServiceDown();
       }
     })();
 
     return {
       stop: () => {
         stopAudio();
-        if (ws && ws.readyState === 1) {
-          try { ws.send("EOS"); } catch (e) {}
-          setTimeout(() => finish(), 1200);
-        } else {
-          finish();
-        }
+        // 還在取票／連線時按停止：等它連上把錄好的音送完，最多等 5 秒；連不上就當服務暫停
+        const deadline = Date.now() + 5000;
+        const tryEnd = () => {
+          if (closed) return;
+          if (ready && ws && ws.readyState === 1) {
+            try { ws.send("EOS"); } catch (e) {}
+            setTimeout(() => finish(), 1200);
+            return;
+          }
+          if (Date.now() > deadline) { failServiceDown(); return; }
+          setTimeout(tryEnd, 200);
+        };
+        tryEnd();
       }
     };
   }
@@ -3340,11 +3373,18 @@ class UIController {
         this.state.activeRecognitionInstance = null;
         await this.executePipeline(recordedText, nodeConfig);
       },
-      onError: async (errMsg) => {
+      onError: async (errMsg, info = {}) => {
         this.state.isRecognizing = false;
         this.state.activeRecognitionInstance = null;
         this.setControlsLoading(false);
         if (this.els.statusTip) this.els.statusTip.textContent = errMsg;
+        // 服務暫停或一般使用者：只顯示提示，不出現「你說」、對方不回話、不寫進對話紀錄
+        if (info.serviceDown || !this.state.isDevMode) {
+          if (this.els.studentSpeechBubble) this.els.studentSpeechBubble.hidden = true;
+          if (this.els.npcResponseSection) this.els.npcResponseSection.hidden = true;
+          return;
+        }
+        // 開發者模式（例如瀏覽器不支援 Web Speech）才自動帶入成功範例，方便測流程
         if (!recordedText) {
           await this.handleSpeechInteraction(true);
         }
