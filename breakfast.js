@@ -67,7 +67,7 @@ let speechAttempt = 0;
  * 長問評分只看「發音像不像指定的詞」，不會發現學生念成別的詞（例：念蘿蔔粄也能拿到卵包的分數），
  * 所以同一段錄音同時送客委會即時辨識，辨識文字要對得上該樣食物（漢字或拼音），而且發音 ≥ 及格分，才算念對。
  * 多樣食物的題目每樣分開判斷，全部念對才過關；只念對幾樣時回傳 partial。
- * 客委會辨識連不上時，退回只看發音分數。 */
+ * 客委會辨識連不上時顯示服務暫停、這題可跳過（不只看發音分數，避免念錯也過關）。 */
 function startBreakfastScoring(question, stream) {
   const parts = acceptedAnswers(question).map(answer => {
     const food = findFood(answer);
@@ -95,20 +95,26 @@ function startBreakfastScoring(question, stream) {
         return failed;
       }
 
-      const contentMatched = heard.available
-        ? await Promise.all(parts.map(part => foodHeardInText(part.name, heard.text)))
-        : parts.map(() => true);
+      // 客委會辨識連不上時不能只看發音分數（念成別的詞也可能及格，例：豆乳／牛乳都有 nen），改成服務暫停、這題可跳過
+      if (!heard.available) {
+        HAKKA_SCORE.setResult(
+          parts.map((part, i) => `${part.name} <b>${results[i].score} 分</b>`).join("、")
+          + "<br>客委會辨識：（無法連線，這題不判對錯）"
+        );
+        return { ok: false, serviceDown: true, error: heard.error || "客委會辨識無法連線" };
+      }
+      const contentMatched = await Promise.all(parts.map(part => foodHeardInText(part.name, heard.text)));
       const partPassed = parts.map((part, i) => results[i].pass && contentMatched[i]);
       const passedCount = partPassed.filter(Boolean).length;
       HAKKA_SCORE.setResult(
-        parts.map((part, i) => `${part.name} <b>${results[i].score} 分</b>${heard.available ? (contentMatched[i] ? " ✓辨識符合" : " ✗辨識不符") : ""}`).join("、")
-        + `<br>客委會辨識：${heard.available ? (heard.text || "（沒有辨識到文字）") : "（無法連線，只看發音分數）"}`
+        parts.map((part, i) => `${part.name} <b>${results[i].score} 分</b>${contentMatched[i] ? " ✓辨識符合" : " ✗辨識不符"}`).join("、")
+        + `<br>客委會辨識：${heard.text || "（沒有辨識到文字）"}`
       );
       return {
         ok: true,
         pass: passedCount === parts.length,
         partial: parts.length > 1 && passedCount > 0 && passedCount < parts.length,
-        unheard: heard.available && !heard.text,
+        unheard: !heard.text,
         score: Math.min(...results.map(r => r.score))
       };
     },
