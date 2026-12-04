@@ -1,4 +1,4 @@
-// 長問評分伺服器（hakka-score.bronci.com.tw）只送出網站憑證、沒附中繼憑證，
+// 長問部分伺服器（hakka-score、hktrans 等 *.bronci.com.tw）只送出網站憑證、沒附中繼憑證，
 // 瀏覽器和 Windows 會自己補，但 Node（Vercel）會擋下（UNABLE_TO_VERIFY_LEAF_SIGNATURE）。
 // 這裡附上缺少的中繼憑證，跟 Node 內建的根憑證一起用；對方補好憑證鏈後可以拿掉。
 // Certum DV TLS G2 R39 CA（簽發者 Certum Trusted Root CA，到期 2039-06-05，SHA1 7A63DCBBBB25987AE299416BAA24F04465D302FD）
@@ -37,4 +37,47 @@ m8sXq6cgP4UAtyvDswebFIRQiuhjqOT9G7+56+4zC0RaEZx/LwoFE+ObVXxX674szQvIc+7WPCoo
 VsUbwZIikzJqZb4gJQ1OQx23CgyyYlsPHIDN8FpPkganuCwy++7umTkM7+Q=
 -----END CERTIFICATE-----`;
 
-module.exports = { CA_WITH_CERTUM: [...tls.rootCertificates, CERTUM_DV_TLS_G2_R39] };
+const CA_WITH_CERTUM = [...tls.rootCertificates, CERTUM_DV_TLS_G2_R39];
+
+/* 需要補憑證的主機：長問（bronci.com.tw）的服務 */
+function needsExtraCa(url) {
+  try { return new URL(url).hostname.endsWith(".bronci.com.tw"); } catch (e) { return false; }
+}
+
+/**
+ * 跟 fetch 用法一樣（回傳標準 Response），但連線時帶上 CA_WITH_CERTUM。
+ * 內建 fetch 不能指定憑證，所以用 https.request；body（字串、FormData、URLSearchParams…）先交給 Request 轉成位元組。
+ */
+async function fetchWithExtraCa(url, opts = {}) {
+  const https = require("https");
+  const { signal, ...rest } = opts;
+  const request = new Request(url, rest);
+  const body = rest.body == null ? null : Buffer.from(await request.arrayBuffer());
+  const headers = Object.fromEntries(request.headers.entries());
+  if (body) headers["content-length"] = String(body.length);
+
+  return new Promise((resolve, reject) => {
+    const req = https.request(url, { method: request.method, headers, ca: CA_WITH_CERTUM }, (res) => {
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
+      res.on("end", () => {
+        const resHeaders = new Headers();
+        for (const [k, v] of Object.entries(res.headers)) {
+          if (v != null) resHeaders.set(k, Array.isArray(v) ? v.join(", ") : String(v));
+        }
+        const status = res.statusCode || 502;
+        const noBody = status === 204 || status === 304;
+        resolve(new Response(noBody ? null : Buffer.concat(chunks), { status, statusText: res.statusMessage || "", headers: resHeaders }));
+      });
+      res.on("error", reject);
+    });
+    req.on("error", reject);
+    if (signal) {
+      if (signal.aborted) req.destroy(Object.assign(new Error("aborted"), { name: "AbortError" }));
+      signal.addEventListener("abort", () => req.destroy(Object.assign(new Error("aborted"), { name: "AbortError" })), { once: true });
+    }
+    req.end(body || undefined);
+  });
+}
+
+module.exports = { CA_WITH_CERTUM, needsExtraCa, fetchWithExtraCa };

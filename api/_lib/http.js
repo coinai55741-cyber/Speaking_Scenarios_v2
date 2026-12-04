@@ -8,6 +8,8 @@
  * - 簡單的每 IP 次數限制（createRateLimiter）
  */
 
+const { needsExtraCa, fetchWithExtraCa } = require("./extra-ca");
+
 const BODY_LIMITS = {
   AUDIO: 2 * 1024 * 1024, // 錄音檔路由（score、speech/recognize）
   TEXT: 64 * 1024 // 一般文字路由（translate、realtime-ticket、dev-unlock）
@@ -162,7 +164,9 @@ async function fetchWithTimeout(url, opts = {}, ms = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
   try {
-    return await fetch(url, { ...opts, signal: controller.signal });
+    // 長問（*.bronci.com.tw）有些主機憑證鏈不完整，要帶補上的中繼憑證連（見 extra-ca.js）
+    const doFetch = needsExtraCa(url) ? fetchWithExtraCa : fetch;
+    return await doFetch(url, { ...opts, signal: controller.signal });
   } catch (error) {
     if (error && error.name === "AbortError") {
       throw new HttpError(504, "上游服務逾時未回應。", `timeout after ${ms} ms: ${url}`);

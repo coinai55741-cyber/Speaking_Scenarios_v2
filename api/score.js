@@ -7,47 +7,12 @@
 //   2. 轉發予長問科技評分系統（網址只留在伺服器端，不回給瀏覽器）。
 //   3. 統一處理 CORS、逾時保護（25 秒）、錯誤解析與回傳標準分數格式。
 
-const https = require("https");
-const crypto = require("crypto");
-const { BODY_LIMITS, HttpError, guardRequest, sendJson, sendError, readRawBody, parseQuery } = require("./_lib/http");
-const { CA_WITH_CERTUM } = require("./_lib/extra-ca");
+const { BODY_LIMITS, HttpError, guardRequest, sendJson, sendError, readRawBody, fetchWithTimeout, parseQuery } = require("./_lib/http");
 
 const SCORE_API_URL = "https://hakka-score.bronci.com.tw/api/v1/hakka_wav_score";
 const UPSTREAM_TIMEOUT_MS = 25000;
 const NO_SPEECH_PATTERN = /沒有任何語音/;
 const CORS = { headers: "Content-Type" };
-
-/* 用 https 自己送 multipart：長問的憑證鏈缺中繼憑證，要帶上 CA_WITH_CERTUM 才驗得過（見 _lib/extra-ca.js） */
-function postMultipart(url, fields, file, timeoutMs) {
-  const boundary = "----hakkaScore" + crypto.randomBytes(12).toString("hex");
-  const CRLF = "\r\n";
-  const parts = [];
-  for (const [name, value] of Object.entries(fields)) {
-    parts.push(Buffer.from(`--${boundary}${CRLF}Content-Disposition: form-data; name="${name}"${CRLF}${CRLF}${value}${CRLF}`, "utf8"));
-  }
-  parts.push(Buffer.from(`--${boundary}${CRLF}Content-Disposition: form-data; name="${file.name}"; filename="${file.filename}"${CRLF}Content-Type: ${file.type}${CRLF}${CRLF}`, "utf8"));
-  parts.push(file.data, Buffer.from(`${CRLF}--${boundary}--${CRLF}`, "utf8"));
-  const body = Buffer.concat(parts);
-
-  return new Promise((resolve, reject) => {
-    const req = https.request(url, {
-      method: "POST",
-      ca: CA_WITH_CERTUM,
-      headers: { "Content-Type": `multipart/form-data; boundary=${boundary}`, "Content-Length": body.length }
-    }, (res) => {
-      const chunks = [];
-      res.on("data", (c) => chunks.push(c));
-      res.on("end", () => {
-        const status = res.statusCode || 0;
-        resolve({ ok: status >= 200 && status < 300, status, text: Buffer.concat(chunks).toString("utf8") });
-      });
-      res.on("error", reject);
-    });
-    req.setTimeout(timeoutMs, () => req.destroy(new HttpError(504, "上游服務逾時未回應。", `timeout after ${timeoutMs} ms: ${url}`)));
-    req.on("error", reject);
-    req.end(body);
-  });
-}
 
 async function handler(req, res) {
   if (guardRequest(req, res, CORS)) return;
@@ -80,10 +45,15 @@ async function handler(req, res) {
       return sendJson(req, res, 400, { error: "缺少 pinyin 參數（正確答案的客語拼音數字調字串）" }, CORS);
     }
 
+    const form = new FormData();
     // file 欄位需為 wav：Mono, 16KHz, 16bit Linear PCM（由前端轉檔）
-    const upstream = await postMultipart(SCORE_API_URL, { text, pinyin, accent_id: accentId },
-      { name: "file", filename: "recording.wav", type: "audio/wav", data: audioBuffer }, UPSTREAM_TIMEOUT_MS);
-    const rawText = upstream.text;
+    form.append("file", new Blob([audioBuffer], { type: "audio/wav" }), "recording.wav");
+    form.append("text", text);
+    form.append("pinyin", pinyin);
+    form.append("accent_id", accentId);
+
+    const upstream = await fetchWithTimeout(SCORE_API_URL, { method: "POST", body: form }, UPSTREAM_TIMEOUT_MS);
+    const rawText = await upstream.text();
     let data = null;
     try { data = JSON.parse(rawText); } catch (e) {}
 
