@@ -3270,6 +3270,8 @@ class UIController {
     this.state.isDevMode = isOpen;
     if (this.els.layoutShell) this.els.layoutShell.classList.toggle("is-dev-open", isOpen);
     if (this.els.debugToggle) this.els.debugToggle.checked = isOpen;
+    // 口說模式切換只在開發者模式顯示；關掉時切回客語，避免一般畫面停在看不到的華語模式
+    if (!isOpen && this.state.speechMode === "mandarin") this.setSpeechMode("hakka");
     try {
       localStorage.setItem("chainQuest_devModeOpen", isOpen ? "true" : "false");
     } catch (e) {}

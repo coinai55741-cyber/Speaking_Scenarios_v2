@@ -1560,6 +1560,8 @@ html, body {
   margin-bottom: 10px;
   flex-wrap: wrap;
 }
+/* 只有開發者模式打開時才顯示；一般使用者固定用客語模式 */
+.layout-shell:not(.is-dev-open) .speech-mode-toggle-bar { display: none; }
 
 .mode-bar-label {
   font-size: 13px;
