@@ -550,6 +550,7 @@ function lanterns(){
 /* ── 出題 ──────────────────────────────────────── */
 function show(){
   const q = list[at];
+  $("skip").disabled = false;   /* 換題解除服務暫停鎖 */
   if(q && window.HAKKA_SCORE) HAKKA_SCORE.setCurrent({ pinyin: q.p, text: q.w });
   renderDeveloperPanel();
   if(!q){ done(); return; }
@@ -844,6 +845,7 @@ addEventListener("pagehide", () => {
 });
 /* 客語：標準答案與辨識結果都轉拼音再逐音節比（同音錯別字也算著）；畫面毋顯示辨識出來个字 */
 async function judge(got){
+  $("skip").disabled = false;   /* 有辨識結果＝服務恢復 */
   const q = list[at]; if(!q || stage !== "say") return;
   const exp = [...q.w].filter(c => ASR.CJK.test(c));
   let a = ASR.align(exp, got);
@@ -866,13 +868,14 @@ async function judge(got){
     + marks + "　再念一擺看啊。"
     + (heard && wrongTries >= MAX_WRONG ? "<br>" + GIVE_UP_MSG : "");
 }
-/* ── 服務暫停／念三擺毋著：放佢撳「下一隻」，毋算通過 ── */
+/* ── 服務暫停：鎖住這隻（毋開「下一隻」），請稍後再試；念三擺毋著：放佢撳「下一隻」，毋算通過 ── */
 const MAX_WRONG = 3, GIVE_UP_MSG = "這題先到這裡，可以按「下一隻」繼續，也可以再念一次。";
 let wrongTries = 0;
 function serviceDown(){
   if(stage !== "say") return;
-  $("heard").innerHTML = "客語辨識服務暫停中，這題可以先跳過，請按「下一隻」繼續。";
-  $("next").disabled = false;
+  $("heard").innerHTML = "客語辨識服務暫停中，請稍後再試。";
+  $("next").disabled = true;
+  $("skip").disabled = true;
 }
 function countWrong(){
   wrongTries++;
@@ -892,6 +895,7 @@ async function finishScore(){
   const r = await sess.finish();
   releaseMic();
   if(list[at] !== q || stage !== "say") return;
+  if(r.ok) $("skip").disabled = false;
   if(r.ok) window.track && window.track("answer_result", {lesson: DATA[li].g, question: q.w, result: r.pass ? "correct" : "wrong"});
   if(r.ok && r.pass){ $("heard").innerHTML = "念著咧：<b>" + q.w + "</b>"; passed(); return; }
   if(r.ok){ countWrong(); $("heard").innerHTML = "還差兜仔，撳「聽一擺」再跈等念看啊。" + (wrongTries >= MAX_WRONG ? "<br>" + GIVE_UP_MSG : ""); return; }
@@ -955,7 +959,7 @@ function showPic(q){
 }
 
 $("next").onclick = () => { if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
-$("skip").onclick = () => { if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: list[at].w}); if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
+$("skip").onclick = () => { if($("skip").disabled) return; if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: list[at].w}); if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at++; if(at<=list.length-1){ show(); } else { at=list.length; lanterns(); done(); } };
 
 $("foot").textContent = ASR_URL ? "" : "（還吂設定客語語音辨識 —— 這下用示範模式）";
 tabs(); start(); initDebugToggle(); renderDeveloperPanel();

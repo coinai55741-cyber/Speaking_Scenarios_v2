@@ -369,6 +369,9 @@ const state = {
   prepTotalSeconds: 0,
   recordLimitSecondsLeft: 0,
   recordLimitTotalSeconds: 0,
+  evaluating: false,     // 送出後當場評分中
+  lockedPos: -1,         // 服務暫停而鎖住的題號（不能跳過）
+  notice: null,          // { pos, text, down }：評分沒成功時顯示在題目上的提示
 };
 
 let prepTimerHandle = null;
@@ -536,6 +539,8 @@ function beginRecordingWithStream(stream){
 }
 
 function startRecording(){
+  if (state.evaluating) return;
+  if (state.notice && !state.notice.down) state.notice = null;   // 重錄時收起「沒聽清楚」提示（服務暫停提示保留）
   if (state.isTransitioning) return;
   // 提前按錄音時，立即中斷審題倒數與題目播放
   clearPrepTimer();
@@ -787,9 +792,9 @@ async function callSpeechRecognizeApi(wavBlob, accent){
       console.warn(`ASR 辨識 API 回應狀態（HTTP ${res.status}）`);
     }
   } catch(e) {
-    console.warn('ASR 語音辨識服務呼叫異常（將由 AI 考官接手）：', e.message || e);
+    console.warn('ASR 語音辨識服務呼叫異常：', e.message || e);
   }
-  return '';
+  return null;   // 服務連不上（和「有連上但沒辨識到字」的空字串分開）
 }
 
 async function callJudgeApi(q, transcriptText, recordDuration){
@@ -852,17 +857,8 @@ ${q.target ? `參考指標/標準示範：${q.target}` : ''}
     console.warn('AI 考官 API 呼叫異常：', e);
   }
 
-  // 備援考官評語（非隨機假分數）
-  return {
-    score: 80,
-    relevance: '針對題目要求進行客語口說表達。',
-    vocabulary: '運用客語基礎日常詞彙作答。',
-    grammar: '句型通順連貫。',
-    critique: '已完成口語作答，發音清晰度與詞彙道地度可持續加強。',
-    suggestedExpression: q.target || '',
-    modelUsed: 'Claude AI',
-    isFromAPI: true
-  };
+  // AI 考官連不上：不給固定分數，當成服務暫停
+  return null;
 }
 
 async function callScoringApi(wavBlob, pinyin, accentId, text){
@@ -874,7 +870,10 @@ async function callScoringApi(wavBlob, pinyin, accentId, text){
     clearTimeout(timeoutId);
     let body = null;
     try{ body = await resp.json(); }catch(e){}
-    if (!resp.ok){ console.warn(`評分 API 失敗（HTTP ${resp.status}）：`, body); return null; }
+    if (!resp.ok){
+      if (body && /沒有任何語音/.test(String(body.detail || ''))) return { silent: true };
+      console.warn(`評分 API 失敗（HTTP ${resp.status}）：`, body); return null;
+    }
     if (!body || typeof body.score !== 'number'){ console.warn('評分 API 回傳格式異常：', body); return null; }
     return body;
   }catch(e){
@@ -1028,8 +1027,14 @@ async function captureCurrentAudioBlob(){
   return { blob: null, duration: 0 };
 }
 
+const SERVICE_DOWN_MSG = '客語辨識服務暫停中，請稍後再試。';   // 長問評分／客委會辨識連不上
+const AI_DOWN_MSG = 'AI 評分服務暫停中，請稍後再試。';         // AI 考官（Gemini）連不上
+const NO_SPEECH_MSG = '沒有聽清楚作答內容，請再錄一次。';
+
+/* 送出：當場評分，評到分才進下一題。
+ * 服務暫停時鎖在這題（不能跳過），保留錄音，稍後可以再按送出；沒聽到聲音則請考生重錄。 */
 async function submitAnswer(){
-  if (state.isTransitioning) return;
+  if (state.isTransitioning || state.evaluating) return;
   state.isTransitioning = true;
 
   const currentPos = state.pos;
@@ -1042,14 +1047,13 @@ async function submitAnswer(){
   // 1. 安全擷取作答完整音訊
   const { blob: audioBlob, duration: currentDuration } = await captureCurrentAudioBlob();
 
-  // 2. 在 state.log 建立 pending 佔位項目
   const logItem = {
     level: q.level,
     type: q.type,
     question: q.question,
     target: q.target,
     score: 0,
-    pending: true,
+    pending: false,
     simulated: false,
     scoreType: q.pinyin ? 'acoustic' : 'llm_judge',
     aiFeedback: null,
@@ -1057,18 +1061,44 @@ async function submitAnswer(){
     modelUsed: null,
     seconds: currentDuration
   };
-  state.log[currentPos] = logItem;
 
-  // 3. 發動背景非同步評分
   if (audioBlob && audioBlob.size > 0){
-    evaluateQuestionInBackground(currentPos, q, audioBlob, currentDuration);
+    // 2. 當場評分
+    state.evaluating = true;
+    state.notice = null;
+    render();
+    let result;
+    try { result = await evaluateQuestion(q, audioBlob, currentDuration); }
+    catch(e){ console.warn(`第 ${currentPos+1} 題評分異常：`, e); result = { status: 'down' }; }
+    state.evaluating = false;
+    if (state.pos !== currentPos || state.screen !== 'question'){ state.isTransitioning = false; return; }
+
+    if (result.status !== 'ok'){
+      const down = result.status === 'down' || result.status === 'ai_down';
+      state.lockedPos = down ? currentPos : -1;
+      const text = result.status === 'ai_down' ? AI_DOWN_MSG : (down ? SERVICE_DOWN_MSG : NO_SPEECH_MSG);
+      const kind = result.status === 'ai_down' ? 'ai' : (down ? 'asr' : 'info');
+      state.notice = { pos: currentPos, text, down, kind };
+      if (!down) resetRecording();          // 沒聽到聲音：請考生重錄
+      state.stage = 'idle';
+      state.isTransitioning = false;
+      render();
+      return;
+    }
+    state.lockedPos = -1;
+    logItem.score = result.score;
+    logItem.scoreType = result.scoreType;
+    logItem.aiFeedback = result.aiFeedback;
+    logItem.transcript = cleanTranscriptText(result.transcript || '');
+    logItem.modelUsed = result.aiFeedback?.modelUsed || null;
   } else {
-    logItem.pending = false;
     logItem.scoreType = 'skipped';
     logItem.transcript = '（未偵測到作答錄音）';
   }
+  state.log[currentPos] = logItem;
+  state.notice = null;
 
-  // 4. 前端切換下一題
+  // 3. 切換下一題
   state.pos += 1;
   resetRecording();
   state.isTransitioning = false;
@@ -1083,73 +1113,45 @@ async function submitAnswer(){
   }
 }
 
-async function evaluateQuestionInBackground(pos, q, rawBlob, recordDuration){
+/* 評分一題，回傳：
+ *   { status:'ok', ... }   有評到分
+ *   { status:'down' }      辨識服務連不上（朗讀／複誦＝長問評分；開放題＝客委會辨識）
+ *   { status:'ai_down' }   開放題的 AI 考官（Gemini）連不上
+ *   { status:'silent' }    服務有連上，但沒聽到聲音或沒辨識到字
+ * 朗讀、複誦題只要長問能評分就算數，不再改走客委會；長問連不上就是服務暫停。 */
+async function evaluateQuestion(q, rawBlob, recordDuration){
   const accentId = (q.accent === '海陸') ? '2' : '1';
-  let score = 78;
-  let scoreType = q.pinyin ? 'acoustic' : 'llm_judge';
-  let aiFeedback = null;
-  let transcript = '';
+  let wavBlob = null;
+  try { wavBlob = await convertBlobTo16kMonoWav(rawBlob); } catch(e){ console.warn('轉檔失敗：', e); }
+  const audio = wavBlob || rawBlob;
 
-  try {
-    // 先在背景非同步轉成 16k mono wav
-    const wavBlob = await convertBlobTo16kMonoWav(rawBlob);
-
-    if (q.pinyin){
-      // 固定文本題型（複誦、朗讀）：使用長問科技聲學發音評分 API
-      scoreType = 'acoustic';
-      const result = await callScoringApi(wavBlob || rawBlob, q.pinyin, accentId, q.question);
-      if (result && typeof result.score === 'number' && result.score > 0){
-        score = Math.round(result.score);
-        aiFeedback = {
-          score: score,
-          relevance: score >= 80 ? '發音清晰正確，完整掌握目標語句音節。' : '完成句子朗讀複誦，部分字詞聲調清晰度可再加強。',
-          vocabulary: score >= 80 ? '聲調起伏精確，符合四縣腔調值標準。' : '掌握四縣腔基本音節，注意陰平與去聲調值。',
-          grammar: '語句結構完整符合題意。',
-          critique: result.detail || `聲學 GOP 發音評測得分：${score} 分。音節與聲調辨識度優良。`,
-          suggestedExpression: q.target || q.question,
-          modelUsed: '聲學發音評量系統 (GOP)',
-          isFromAPI: true
-        };
-      } else {
-        // 聲學評分未達標或異常時，切換為 ASR + AI 考官進行真實口說評審
-        transcript = await callSpeechRecognizeApi(wavBlob || rawBlob, q.accent);
-        const judgeResult = await callJudgeApi(q, transcript, recordDuration);
-        score = judgeResult.score;
-        aiFeedback = judgeResult;
-        scoreType = 'llm_judge';
+  if (q.pinyin){
+    const result = await callScoringApi(audio, q.pinyin, accentId, q.question);
+    if (result && result.silent) return { status: 'silent' };
+    if (!result) return { status: 'down' };
+    const score = Math.round(result.score);
+    return {
+      status: 'ok', score, scoreType: 'acoustic', transcript: '',
+      aiFeedback: {
+        score: score,
+        relevance: score >= 80 ? '發音清晰正確，完整掌握目標語句音節。' : '完成句子朗讀複誦，部分字詞聲調清晰度可再加強。',
+        vocabulary: score >= 80 ? '聲調起伏精確，符合四縣腔調值標準。' : '掌握四縣腔基本音節，注意陰平與去聲調值。',
+        grammar: '語句結構完整符合題意。',
+        critique: result.detail || `聲學 GOP 發音評測得分：${score} 分。`,
+        suggestedExpression: q.target || q.question,
+        modelUsed: '聲學發音評量系統 (GOP)',
+        isFromAPI: true
       }
-    } else {
-      // 開放式題型（看圖表達、口語表達、華轉客、散文）：ASR 辨識 + AI 考官評閱
-      scoreType = 'llm_judge';
-      transcript = await callSpeechRecognizeApi(wavBlob || rawBlob, q.accent);
-      const judgeResult = await callJudgeApi(q, transcript, recordDuration);
-      score = judgeResult.score;
-      aiFeedback = judgeResult;
-    }
-  } catch(e){
-    console.warn(`第 ${pos+1} 題背景評審異常：`, e);
-    const judgeResult = await callJudgeApi(q, '', recordDuration);
-    score = judgeResult.score;
-    aiFeedback = judgeResult;
+    };
   }
 
-  // 評估完成，更新該題狀態（絕不使用模擬分數）
-  if (state.log[pos]){
-    state.log[pos].score = score;
-    state.log[pos].pending = false;
-    state.log[pos].simulated = false;
-    state.log[pos].scoreType = scoreType;
-    state.log[pos].aiFeedback = aiFeedback;
-    state.log[pos].transcript = cleanTranscriptText(transcript);
-    state.log[pos].modelUsed = aiFeedback?.modelUsed || 'Claude AI';
-    state.log[pos].seconds = recordDuration;
-  }
-
-  // 若使用者已進入成績結算頁，即時局部刷新畫面
-  if (state.screen === 'result'){
-    render();
-    trackExamComplete();
-  }
+  // 開放式題型（看圖表達、口語表達、華轉客、散文）：客委會辨識 + AI 考官
+  const transcript = await callSpeechRecognizeApi(audio, q.accent);
+  if (transcript === null) return { status: 'down' };
+  if (!transcript) return { status: 'silent' };
+  const judgeResult = await callJudgeApi(q, transcript, recordDuration);
+  if (!judgeResult) return { status: 'ai_down' };
+  return { status: 'ok', score: judgeResult.score, scoreType: 'llm_judge', transcript, aiFeedback: judgeResult };
 }
 
 // GA4：進入結算頁且所有題目都評分完才記 lesson_complete（只記一次）；score 與畫面上的平均總分算法相同
@@ -1166,6 +1168,9 @@ function restartExam(){
   state.screen = 'intro';
   state.pos = 0;
   state.log = [];
+  state.lockedPos = -1;
+  state.notice = null;
+  state.evaluating = false;
   render();
 }
 
@@ -1201,7 +1206,8 @@ function scoreColor(score){
 
 // ==================== 跳過此題邏輯 ====================
 function skipCurrentQuestion(){
-  if (state.isTransitioning) return;
+  if (state.isTransitioning || state.evaluating) return;
+  if (state.lockedPos === state.pos) return;   // 服務暫停鎖住中
   state.isTransitioning = true;
 
   clearPrepTimer();
@@ -1254,7 +1260,7 @@ function renderIntro(){
           <li><strong>看圖表達／口語表達／華轉客</strong>：準備時間 <strong>10 秒</strong>，作答時間 <strong>20 秒</strong>。</li>
           <li><strong>複誦測驗</strong>：聽取客語示範語音，提醒「叮！」一聲後立即開口作答。</li>
           <li><strong>朗讀測驗</strong>：韻文準備 <strong>60 秒</strong>，朗讀 <strong>60 秒</strong>，結束時響鈴提醒。</li>
-          <li><strong>⚡ 背景非同步評分</strong>：每題答完<strong>0 秒立即進入下一題</strong>，後台並行進行語音辨識與 AI 考官評閱，測驗最後自動匯總完整成績單！</li>
+          <li><strong>⚡ 即時評分</strong>：每題送出後當場評分，評完自動進入下一題；客語辨識服務暫停時會停在該題，請稍後再試。</li>
         </ul>
       </div>
 
@@ -1269,7 +1275,9 @@ function renderQuestion(){
   const q = examQuestions[state.pos];
   const total = examQuestions.length;
   const seq = state.pos + 1;
-  const canSubmit = recordingStatus === 'recorded' || recordingStatus === 'recording';
+  const canSubmit = !state.evaluating && (recordingStatus === 'recorded' || recordingStatus === 'recording');
+  const locked = state.lockedPos === state.pos;
+  const notice = state.notice && state.notice.pos === state.pos ? state.notice : null;
   const isRepetition = q.type && q.type.includes('複誦');
 
   // 1. 準備時間 UI 區塊
@@ -1443,9 +1451,14 @@ function renderQuestion(){
       `}
     </div>
 
+    ${notice ? `
+    <div class="rounded-2xl p-4 mb-4 border shadow-sm fade-in ${notice.kind === 'ai' ? 'border-blue-300 bg-blue-50/70 text-blue-800' : (notice.down ? 'border-red-300 bg-red-50/70 text-red-800' : 'border-amber-200 bg-amber-50/60 text-amber-900')} text-[14px] font-bold text-center">
+      ⚠️ ${esc(notice.text)}
+    </div>` : ''}
+
     <!-- 錄音控制卡片 -->
     <div class="card rounded-2xl p-6 mb-4 border border-stone-200 shadow-sm">
-      ${controls}
+      ${state.evaluating ? `<div class="text-center py-6 text-[14px] font-bold pulse-text" style="color:var(--indigo-5);">⏳ 評分中，請稍候⋯</div>` : controls}
     </div>
 
     <!-- 備用音檔上傳 -->
@@ -1467,8 +1480,8 @@ function renderQuestion(){
       </button>
     </div>
 
-    <!-- 右下角固定跳過此題按鈕 -->
-    <div class="fixed bottom-6 right-6 z-40">
+    <!-- 右下角固定跳過此題按鈕（服務暫停鎖住時不顯示） -->
+    <div class="fixed bottom-6 right-6 z-40" ${locked ? 'hidden' : ''}>
       <button type="button" onclick="skipCurrentQuestion()" class="group flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 backdrop-blur border border-stone-300 text-stone-700 shadow-md hover:bg-amber-50 hover:text-amber-900 hover:border-amber-300 hover:shadow-lg transition-all text-[13.5px] font-semibold cursor-pointer active:scale-95">
         <span>跳過此題</span>
         <span class="group-hover:translate-x-1 transition-transform">⏩</span>

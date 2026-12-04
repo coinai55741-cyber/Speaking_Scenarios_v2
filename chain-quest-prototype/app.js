@@ -1076,7 +1076,10 @@ const BUS_ARRIVE_ROUTES = {
 // ==========================================
 // 3. 第二階段：客語語音辨識適配器 (Hakka ASR Adapter)
 // ==========================================
+/* 服務暫停提示：紅＝客語辨識／翻譯（客委會），藍＝AI 評分（Gemini），黃＝沒聽清楚 */
 const SERVICE_DOWN_MSG = "⚠️ 客語辨識服務暫停中，請稍後再試。";
+const AI_DOWN_MSG = "⚠️ AI 評分服務暫停中，請稍後再試。";
+const NO_SPEECH_MSG = "⚠️ 沒有聽清楚你說的話，請再說一次。";
 const MIC_UNAVAILABLE_MSG = "⚠️ 無法使用麥克風，請允許麥克風權限後再試一次。";
 
 class HakkaASRAdapter {
@@ -1411,6 +1414,7 @@ class HakkaToMandarinAdapter {
    */
   static async translate(hakkaText) {
     if (!hakkaText || !hakkaText.trim()) return { mandarinText: "", hitTerms: [] };
+    let externalFailed = false;
 
     // 若設定外部翻譯 API (包含 Vercel /api/translate，附帶超時降級)
     if (this.config.engine === "external_mt" && this.config.endpoint) {
@@ -1439,8 +1443,10 @@ class HakkaToMandarinAdapter {
           }
         }
       } catch (err) {
-        console.warn("[HakkaToMandarinAdapter] 外部翻譯 API 超時或異常，自動切換至本機對照引擎：", err);
+        console.warn("[HakkaToMandarinAdapter] 外部翻譯 API 超時或異常：", err);
       }
+      // 客委會翻譯連不上：標記 serviceDown（一般使用者鎖住這題；開發者模式照舊改用本機對照引擎）
+      externalFailed = true;
     }
 
     // 本機字典翻譯引擎 (Built-in Rule Normalizer)
@@ -1456,7 +1462,8 @@ class HakkaToMandarinAdapter {
 
     return {
       mandarinText: translated,
-      hitTerms
+      hitTerms,
+      serviceDown: externalFailed
     };
   }
 }
@@ -3380,8 +3387,7 @@ class UIController {
         if (this.els.statusTip) this.els.statusTip.textContent = errMsg;
         // 服務暫停或一般使用者：只顯示提示，不出現「你說」、對方不回話、不寫進對話紀錄
         if (info.serviceDown || !this.state.isDevMode) {
-          if (this.els.studentSpeechBubble) this.els.studentSpeechBubble.hidden = true;
-          if (this.els.npcResponseSection) this.els.npcResponseSection.hidden = true;
+          this.showServiceNotice(errMsg, info.serviceDown ? "asr" : "info");
           return;
         }
         // 開發者模式（例如瀏覽器不支援 Web Speech）才自動帶入成功範例，方便測流程
@@ -3448,6 +3454,12 @@ class UIController {
     const scenario = this.state.getScenario();
     const isMandarinMode = this.state.speechMode === "mandarin";
 
+    // 服務有連上但沒辨識到字：請學生再說一次，不出現你說／對方回應，不寫進對話紀錄
+    if (!String(userText || "").trim()) {
+      this.showServiceNotice(NO_SPEECH_MSG, "info");
+      return;
+    }
+
     // 步驟 1: 更新 ASR 辨識狀態
     const asrDisplay = isMandarinMode ? `🗣️ [華語] ${userText || "（無語音）"}` : (userText || "（無語音）");
     this.updatePipelineStep(1, "success", asrDisplay);
@@ -3462,6 +3474,11 @@ class UIController {
     } else {
       this.updatePipelineStep(2, "running", "翻譯中...");
       const mtResult = await HakkaToMandarinAdapter.translate(userText);
+      if (mtResult.serviceDown && !this.state.isDevMode) {
+        this.updatePipelineStep(2, "fail", "客委會翻譯連不上");
+        this.showServiceNotice(SERVICE_DOWN_MSG, "asr");
+        return;
+      }
       mandarinText = mtResult.mandarinText;
       hitTerms = mtResult.hitTerms;
       this.updatePipelineStep(2, "success", mtResult.mandarinText, mtResult.hitTerms);
@@ -3478,6 +3495,12 @@ class UIController {
       speechMode: this.state.speechMode,
       dialogueHistoryText
     });
+    // AI（Gemini）連不上：一般使用者鎖住這題；開發者模式照舊顯示本地規則判定
+    if (!evalResult.isFromAPI && !evalResult.isRateLimited && !this.state.isDevMode) {
+      this.updatePipelineStep(3, "fail", evalResult);
+      this.showServiceNotice(AI_DOWN_MSG, "ai");
+      return;
+    }
     this.updatePipelineStep(3, evalResult.isMatch ? "success" : "fail", evalResult);
     this.setLlmFallbackNotice(evalResult);
     // GA4：question 用題目節點 id，不送學生說的內容
@@ -4830,7 +4853,19 @@ class UIController {
     if (this.els.devAutoFillFailBtn) this.els.devAutoFillFailBtn.disabled = false;
   }
 
+  // 服務暫停／沒聽清楚：狀態列顯示提示（依服務上色），收起你說與對方回應
+  showServiceNotice(text, kind) {
+    if (this.els.statusTip) {
+      this.els.statusTip.textContent = text;
+      this.els.statusTip.dataset.kind = kind;
+    }
+    if (this.els.studentSpeechBubble) this.els.studentSpeechBubble.hidden = true;
+    if (this.els.npcResponseSection) this.els.npcResponseSection.hidden = true;
+    if (this.els.statusDot) this.els.statusDot.className = "status-dot";
+  }
+
   setControlsLoading(isLoading) {
+    if (this.els.statusTip) delete this.els.statusTip.dataset.kind;
     if (isLoading) {
       if (this.els.recordBtn) {
         this.els.recordBtn.disabled = false;

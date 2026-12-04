@@ -313,6 +313,8 @@
   .sq-res.v1{color:#B8862B;opacity:1;font-weight:700}
   .sq-res.v0{color:var(--lantern);opacity:1;font-weight:700}
   .sq-demo{font-size:11px;opacity:.4;margin:9px 0 0;line-height:1.5}
+.wt-res.wt-ai-down{color:#1f5fbf;font-weight:700}   /* AI 評分暫停：藍色 */
+.sq-res.sq-down{color:#c0392b;font-weight:700}   /* 客語辨識暫停：紅色 */
 </style>
 <script src="./hakka-pinyin-match.js?v=20261116-pinyin1"></script>
 <script src="./hakka-score.js?v=20261116-score1"></script>
@@ -1041,7 +1043,7 @@ const QUIZ=(()=>{
     bGo=box.querySelector(".wt-go"); bSkip=box.querySelector(".wt-skip");
     res=box.querySelector(".wt-res"); prog=box.querySelector(".wt-prog");
     if(AI_URL==="demo") box.querySelector(".wt-demo").style.display="block";
-    bGo.onclick=submit; bSkip.onclick=()=>{ window.track && window.track("skip_question", {lesson: L && L.tab, question: list[at] && list[at].w}); next(); };
+    bGo.onclick=submit; bSkip.onclick=()=>{ if(bSkip.disabled) return; window.track && window.track("skip_question", {lesson: L && L.tab, question: list[at] && list[at].w}); next(); };
     inp.onkeydown=e=>{ if(e.key==="Enter") submit(); };
     bMic.onclick=speak;
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1106,11 +1108,13 @@ const QUIZ=(()=>{
       window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: v===2 ? "correct" : "wrong"});
       res.textContent=(v===2?"✓ ":v===1?"～ ":"✗ ")+(j.hint||"");
       res.className="wt-res v"+v;
+      bSkip.disabled=false;
       bGo.disabled=false; bGo.textContent="下一題"; bGo.onclick=next;
     }catch(e){
-      res.textContent="連毋著批改服務，這關先跳過。";
-      res.className="wt-res";
-      setTimeout(close,1400);
+      /* AI 批改（Gemini）連毋著：鎖住這題（「這題免」毋做得撳），藍色提示，請稍後再送出 */
+      res.textContent="⚠️ AI 評分服務暫停中，請稍後再試。";
+      res.className="wt-res wt-ai-down";
+      bGo.disabled=false; bSkip.disabled=true;
     }
     busy=false;
   }
@@ -1126,7 +1130,7 @@ const QUIZ=(()=>{
     elW.textContent=q.w; elC.textContent="";      // 華語解答先毋好漏出來
     prog.textContent=(at+1)+" / "+list.length;
     inp.value=""; res.textContent=""; res.className="wt-res";
-    bGo.disabled=false; bGo.textContent="送出"; bGo.onclick=submit;
+    bGo.disabled=false; bGo.textContent="送出"; bGo.onclick=submit; bSkip.disabled=false;
     setTimeout(()=>{ try{inp.focus();}catch(e){} },60);
     renderDeveloperPanel();
   }
@@ -1290,7 +1294,7 @@ const SAY=(()=>{
     bNext=box.querySelector(".sq-next"); bSkip=box.querySelector(".sq-skip");
     res=box.querySelector(".sq-res"); prog=box.querySelector(".sq-prog");
     demo=box.querySelector(".sq-demo");
-    bMic.onclick=speak; bNext.onclick=next; bSkip.onclick=()=>{ window.track && window.track("skip_question", {lesson: L && L.tab, question: list[at] && list[at].w}); next(); };
+    bMic.onclick=speak; bNext.onclick=next; bSkip.onclick=()=>{ if(bSkip.disabled) return; window.track && window.track("skip_question", {lesson: L && L.tab, question: list[at] && list[at].w}); next(); };
     bHear.onclick=()=>{ const q=list[at]; if(!q) return;
       window.track && window.track("replay_audio", {lesson: L && L.tab, question: q.w});
       if(audio) audio.pause(); audio=new Audio(BASE+q.u+".mp3"); audio.play().catch(()=>{}); };
@@ -1311,8 +1315,8 @@ const SAY=(()=>{
     return "";
   }
   let scoreSess=null;
-  /* 辨識一直失敗時讓學生做得行下去：服務連毋著 → 暫停中、開「下一題」，毋算唸毋著；同一詞唸毋著 3 擺 → 開「下一題」（這題毋算著） */
-  const DOWN="客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。", MAXMISS=3;
+  /* 辨識失敗時：服務連毋著 → 鎖住這題（毋開「下一題」），顯示暫停中，請稍後再試；同一詞唸毋著 3 擺 → 開「下一題」（這題毋算著） */
+  const DOWN="客語辨識服務暫停中，請稍後再試。", MAXMISS=3;
   let miss=0;
   function countMiss(){ if(++miss<MAXMISS) return; bNext.disabled=false; res.textContent="這題先到這裡，可以按「下一題」繼續，也可以再念一次。"; }
   function judge(word, got){
@@ -1346,10 +1350,11 @@ const SAY=(()=>{
     if(r.ok) window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: r.pass ? "correct" : "wrong"});
     elW.textContent=q.w; elW.className="sq-ans on";
     bHear.disabled=false; bNext.disabled=false;
+    if(r.ok) bSkip.disabled=false;
     if(r.ok && r.pass){ right++; res.textContent="✓ 著咧！就係「"+q.w+"」。"; res.className="sq-res v2"; }
     else if(r.ok){ res.textContent="發音還差兜仔。正解係「"+q.w+"」—— 撳「聽正解」跈等唸。"; res.className="sq-res v0"; countMiss(); }
     else if(r.silent){ res.textContent="無聽著聲。正解係「"+q.w+"」。"; res.className="sq-res"; }
-    else { res.textContent=DOWN; res.className="sq-res"; }
+    else { res.textContent=DOWN; res.className="sq-res sq-down"; elW.className="sq-ans"; bNext.disabled=true; bHear.disabled=true; bSkip.disabled=true; }   /* 服務暫停：鎖住、毋顯示正解 */
   }
   async function speak(){
     if(busy||recording) { if(recording) stopRec(); return; }
@@ -1379,8 +1384,8 @@ const SAY=(()=>{
       if(kind==="wait"){ res.textContent="連線中⋯⋯"; res.className="sq-res"; return; }
       if(kind==="rec"){ res.textContent="講啊⋯⋯"; res.className="sq-res"; return; }
       if(kind==="err"){ stopRec(true); busy=false;
-        res.textContent=DOWN; res.className="sq-res";
-        bNext.disabled=false; return; }
+        res.textContent=DOWN; res.className="sq-res sq-down";
+        bNext.disabled=true; bSkip.disabled=true; return; }
       stopRec(true); busy=false; grade(msg).catch(()=>{});
     });
     if(!ok){ busy=false; return; }
@@ -1410,7 +1415,7 @@ const SAY=(()=>{
     }
     if(r.v>=0) window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: r.v===2 ? "correct" : "wrong"});
     elW.textContent=q.w; elW.className="sq-ans on";
-    bHear.disabled=false; bNext.disabled=false;
+    bHear.disabled=false; bNext.disabled=false; bSkip.disabled=false;
     if(r.v===2){ right++;
       res.textContent="✓ 著咧！就係「"+q.w+"」。"; res.className="sq-res v2"; }
     else if(r.v===1){
@@ -1431,7 +1436,7 @@ const SAY=(()=>{
     elW.textContent=""; elW.className="sq-ans";
     prog.textContent=(at+1)+" / "+list.length;
     res.textContent=""; res.className="sq-res"; miss=0;
-    bNext.disabled=true; bHear.disabled=true;
+    bNext.disabled=true; bHear.disabled=true; bSkip.disabled=false;
     bMic.disabled=false; bMic.textContent="🎤 講";
     renderDeveloperPanel();
   }

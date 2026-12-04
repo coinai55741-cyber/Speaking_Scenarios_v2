@@ -753,11 +753,9 @@ function bindMissionEvents(stage, mission) {
     const answer = normalizeSentence(rawAnswer);
     const target = normalizeSentence(mission.sentence);
     const matchedByCards = normalizeSentence(state.answerTokens.join("")) === target;
-    const skipped = state.serviceDown && !answer;   // 服務暫停時跳過：照樣往下走，但不記成答對
     // GA4：題目以目標問句當代號，不送辨識文字
-    if (skipped) window.track && window.track("skip_question", { lesson: stage, question: mission.sentence });
-    else window.track && window.track("answer_result", { lesson: stage, question: mission.sentence, result: (answer === target || matchedByCards) ? "correct" : "wrong" });
-    if (skipped || answer === target || matchedByCards) {
+    window.track && window.track("answer_result", { lesson: stage, question: mission.sentence, result: (answer === target || matchedByCards) ? "correct" : "wrong" });
+    if (answer === target || matchedByCards) {
       state.serviceDown = false;
       playSe(8);
       state.askedPerson = state.selectedPerson;
@@ -883,7 +881,7 @@ function sentencePanel(mission) {
   const recordIcon = state.recording ? "stop" : "mic";
   const recordClass = state.recording ? " is-recording" : state.recognizing ? " is-recognizing" : "";
   const hasRecognizedText = Boolean(state.recognizedText && state.recognizedText.trim());
-  const canSubmit = (hasRecognizedText || state.answerTokens.length > 0 || state.serviceDown) && !state.recording && !state.recognizing;
+  const canSubmit = (hasRecognizedText || state.answerTokens.length > 0) && !state.recording && !state.recognizing;
   const isLineText = Boolean(state.askedPerson || (state.recognizedText && !state.recording && !state.recognizing));
 
   return `
@@ -1129,8 +1127,8 @@ function playRecordedAudio() {
   playAudio(state.recordedAudioUrl);
 }
 
-/* 辨識服務連不上：顯示統一暫停說明，「送出」改成可以直接跳過這題（不算答對） */
-const SERVICE_DOWN_MSG = "客語辨識服務暫停中，這題可以先跳過，請按「送出」繼續。";
+/* 辨識服務連不上：顯示暫停說明，這題鎖住（不能跳過），等服務恢復再念 */
+const SERVICE_DOWN_MSG = "客語辨識服務暫停中，請稍後再試。";
 function markServiceDown(detail) {
   if (detail) console.warn("[scene-game] 辨識服務：", detail);
   state.serviceDown = true;

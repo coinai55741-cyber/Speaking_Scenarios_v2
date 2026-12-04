@@ -72,6 +72,8 @@
   let activeMandarinSession = null;
   /* 題目頁開放「下一題」的題號（服務暫停或念錯 3 次時開放，不給分） */
   let nextUnlockedFor = null;
+  /* 服務暫停而鎖住的題號：這題不能跳過、也不開放「下一題」，等服務恢復再念 */
+  let lockedFor = null;
   /* 目前這題念錯次數（重念不歸零，換題才歸零） */
   let wrongAttempts = { qId: null, count: 0 };
 
@@ -213,9 +215,12 @@
   function renderHotspots() {
     hotspotLayer.innerHTML = "";
     const q = qForScreen(state.screen);
-    const unlocked = q && q.before === state.screen && nextUnlockedFor === q.id;
+    const locked = q && q.before === state.screen && lockedFor === q.id;
+    const unlocked = !locked && q && q.before === state.screen && nextUnlockedFor === q.id;
     const unlockedNextBtn = document.getElementById("unlockedNextBtn");
     if (unlockedNextBtn) unlockedNextBtn.style.display = unlocked ? "" : "none";
+    const skipBtn = document.getElementById("skipBtn");
+    if (skipBtn) skipBtn.style.display = locked ? "none" : "";
     const currentHotspots = (hotspots[state.screen] || [])
       .concat(unlocked ? (hotspots[q.after] || []).filter((h) => h.a === "next" || h.a === "finish") : []);
     currentHotspots.forEach((h) => {
@@ -238,8 +243,8 @@
     helpPanel.hidden = false;
   }
 
-  /* 辨識一直失敗時讓學生可以繼續往下（停在題目頁，不給分）：
-   * - 服務連不上（客委會、長問評分）：顯示暫停中、開放「下一題」，不算答錯
+  /* 辨識失敗時：
+   * - 這題需要的辨識服務連不上（長問評分；用客委會的題目則是客委會）：鎖住這題，不能跳過，顯示暫停中，請稍後再試
    * - 同一題念錯 3 次：開放「下一題」，也可以再念一次 */
   const MAX_FAILED_ATTEMPTS = 3;
   function unlockNext(q) {
@@ -248,8 +253,9 @@
   }
 
   function showServiceUnavailable(q) {
-    unlockNext(q);
-    setAsrState("retry", "⚠️ 服務暫停", "客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。", "（尚無辨識文字）");
+    lockedFor = q.id;
+    setAsrState("retry", "⚠️ 服務暫停", "客語辨識服務暫停中，請稍後再試。", "（尚無辨識文字）");
+    renderHotspots();
   }
 
   function countFailedAttempt(q) {
@@ -866,6 +872,7 @@
 
   // 處理辨識結果 (分支 A / 分支 B)
   async function handleRecognitionResult(q, transcript, scored) {
+    if (lockedFor === q.id) { lockedFor = null; renderHotspots(); } // 服務恢復、有評到分：解鎖
     if (answerInput && !scored) answerInput.value = transcript || "";
     const isPassed = scored ? scored.pass : await judgeAnswer(q, transcript);
     // GA4：沒聽到聲音不算作答；題目以標準答案當代號，不送辨識文字
@@ -912,6 +919,7 @@
   // 跳過當前題目功能
   async function skipCurrentQuestion() {
     const q = qForScreen(state.screen);
+    if (q && q.before === state.screen && lockedFor === q.id) return; // 服務暫停鎖住中
     if (!q) {
       if (state.screen === 0) {
         state.screen = 1;
@@ -1025,6 +1033,7 @@
       badgePlayed: false
     };
     nextUnlockedFor = null;
+    lockedFor = null;
     wrongAttempts = { qId: null, count: 0 };
     render();
     showToast("遊戲已重新開始！");
@@ -1076,7 +1085,7 @@
   // 服務暫停／念錯 3 次後開放的「下一題」：不給分，直接到下一題
   document.getElementById("unlockedNextBtn")?.addEventListener("click", async () => {
     const q = qForScreen(state.screen);
-    if (!q || state.screen !== q.before || nextUnlockedFor !== q.id) return;
+    if (!q || state.screen !== q.before || nextUnlockedFor !== q.id || lockedFor === q.id) return;
     await playSfx("next");
     state.screen = Math.min(11, q.after + 1);
     render();

@@ -846,7 +846,7 @@ $("bAns").onclick=()=>{
 };
 $("bNext").onclick=()=>{ if(i<Q.length-1){ i++; build(); } };
 
-const SERVICE_DOWN_MSG="客語辨識服務暫停中，這題可以先跳過，請按「下一段」繼續。";
+const SERVICE_DOWN_MSG="客語辨識服務暫停中，請稍後再試。";   /* 跟等唸係加練，毋影響「下一段」，故所毋鎖題 */
 function asrClear(){ [...lineEl.children].forEach(el=>el.classList.remove("hit","miss")); }
 function asrState(kind,msg){
   const out=$("asrOut");

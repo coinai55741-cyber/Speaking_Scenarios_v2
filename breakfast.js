@@ -67,7 +67,7 @@ let speechAttempt = 0;
  * 長問評分只看「發音像不像指定的詞」，不會發現學生念成別的詞（例：念蘿蔔粄也能拿到卵包的分數），
  * 所以同一段錄音同時送客委會即時辨識，辨識文字要對得上該樣食物（漢字或拼音），而且發音 ≥ 及格分，才算念對。
  * 多樣食物的題目每樣分開判斷，全部念對才過關；只念對幾樣時回傳 partial。
- * 客委會辨識連不上時顯示服務暫停、這題可跳過（不只看發音分數，避免念錯也過關）。 */
+ * 客委會辨識連不上時顯示服務暫停並鎖住這題（不只看發音分數，避免念錯也過關），等服務恢復再念。 */
 function startBreakfastScoring(question, stream) {
   const parts = acceptedAnswers(question).map(answer => {
     const food = findFood(answer);
@@ -95,7 +95,7 @@ function startBreakfastScoring(question, stream) {
         return failed;
       }
 
-      // 客委會辨識連不上時不能只看發音分數（念成別的詞也可能及格，例：豆乳／牛乳都有 nen），改成服務暫停、這題可跳過
+      // 客委會辨識連不上時不能只看發音分數（念成別的詞也可能及格，例：豆乳／牛乳都有 nen），改成服務暫停、鎖住這題
       if (!heard.available) {
         HAKKA_SCORE.setResult(
           parts.map((part, i) => `${part.name} <b>${results[i].score} 分</b>`).join("、")
@@ -508,6 +508,7 @@ function startLesson(lesson) {
   buttonSoundEnabled = true;
   playButtonSound();
   currentIndex = 0;
+  serviceLockedIndex = -1;
   earnedStars = 0;
   earnedQuestions = new Set();
   missedQuestions = new Set();
@@ -545,15 +546,24 @@ function markCurrentQuestionMissed() {
   missedQuestions.add(currentIndex);
 }
 
-/* 辨識一直失敗時讓學生可以繼續往下：
- * - 服務連不上（客委會、評分 API）：顯示暫停中、開放「下一題」，不算答錯
+/* 辨識失敗時：
+ * - 服務連不上（客委會、評分 API）：鎖住這題（「下一題」「跳過」都不能按），顯示暫停中，請稍後再試
  * - 同一題念錯 3 次：開放「下一題」（這題不給星星） */
 const MAX_FAILED_ATTEMPTS = 3;
+const SERVICE_DOWN_MSG = "客語辨識服務暫停中，請稍後再試。";
+let serviceLockedIndex = -1;
 function showServiceUnavailable() {
+  serviceLockedIndex = currentIndex;
   els.feedback.hidden = false;
-  els.feedback.textContent = "客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。";
-  els.nextBtn.disabled = false;
-  if (els.speechStatus) els.speechStatus.textContent = "客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。";
+  els.feedback.textContent = SERVICE_DOWN_MSG;
+  els.nextBtn.disabled = true;
+  if (els.skipBtn) els.skipBtn.disabled = true;
+  if (els.speechStatus) els.speechStatus.textContent = SERVICE_DOWN_MSG;
+}
+function clearServiceLock() {
+  if (serviceLockedIndex !== currentIndex) return;
+  serviceLockedIndex = -1;
+  if (els.skipBtn) els.skipBtn.disabled = false;
 }
 
 function countFailedAttempt() {
@@ -1172,6 +1182,7 @@ async function recognizeBreakfastSpeech(blob, attempt = speechAttempt) {
 }
 
 async function handleSpeechAnswer(text, question, options = {}) {
+  clearServiceLock(); // 有評到分＝服務恢復
   const pass = typeof options.forcePass === "boolean" ? options.forcePass : await speechMatchesQuestionByPinyin(text, question);
   // GA4：題目以標準答案（食物）當代號，不送學生念的內容
   window.track && window.track("answer_result", { lesson: "1", question: [].concat(question.answer).join("+"), result: pass ? "correct" : "wrong" });
@@ -1229,6 +1240,9 @@ function renderQuestion() {
   if (question && window.HAKKA_SCORE) HAKKA_SCORE.setCurrent({ pinyin: questionPinyin(question), text: questionHakkaText(question) });
   selectedAnswers = [];
   resetSpeechAnswer();
+  // 換題／換課後解除服務暫停鎖；同一題重念時維持鎖住
+  if (serviceLockedIndex !== currentIndex) serviceLockedIndex = -1;
+  if (els.skipBtn) els.skipBtn.disabled = serviceLockedIndex === currentIndex;
   if (els.questionNumber) els.questionNumber.textContent = String(currentIndex + 1);
   if (els.visibleQuestionNumber) els.visibleQuestionNumber.textContent = String(currentIndex + 1);
   els.questionType.textContent = "看圖說關鍵字";
@@ -1314,6 +1328,7 @@ function retryQuestion() {
 }
 
 function skipQuestion() {
+  if (serviceLockedIndex === currentIndex) return; // 服務暫停鎖住中
   window.track && window.track("skip_question", { lesson: "1", question: [].concat(activeQuestions[currentIndex]?.answer || "").join("+") });
   markCurrentQuestionMissed();
   playButtonSound();
@@ -1343,6 +1358,7 @@ if (window.LaishangkeCTA) LaishangkeCTA.inline(document.getElementById("lskTop")
 
 function restartGame() {
   currentIndex = 0;
+  serviceLockedIndex = -1;
   earnedStars = 0;
   earnedQuestions = new Set();
   missedQuestions = new Set();

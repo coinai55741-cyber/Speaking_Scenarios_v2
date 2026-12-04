@@ -952,7 +952,7 @@ function show(){
   if(!q){ done(); return; }
   stage = "listen";
   document.querySelector(".card").classList.remove("end");
-  $("next").disabled = false;
+  unlockAfterService();
   $("sent").innerHTML = paint(q.s);
   $("heard").innerHTML = "";
   $("judge").className = "judge";
@@ -1156,14 +1156,22 @@ function onState(kind, msg){
   }
   if(kind === "err"){
     console.warn("[stage4] 客委會辨識：", msg);   /* 技術原因留在主控台，畫面只顯示統一的暫停說明 */
-    h.innerHTML = SERVICE_DOWN_MSG;
+    lockForServiceDown();
     releaseMic(); return;
   }
   if(kind === "done"){ releaseMic(); judge(msg); }
 }
 /* ── 長問發音評分（有拼音个句仔）──────────────── */
 let scoreSess = null;
-const SERVICE_DOWN_MSG = "客語辨識服務暫停中，這題可以先跳過，請按「下一句」繼續。";
+const SERVICE_DOWN_MSG = "客語辨識服務暫停中，請稍後再試。";
+/* 服務暫停：鎖住這句（「下一句」「這句免」都毋做得撳），等服務恢復再念；有評著分或換句正解鎖 */
+function lockForServiceDown(){
+  $("judge").className = "judge";
+  $("heard").innerHTML = SERVICE_DOWN_MSG;
+  $("next").disabled = true;
+  $("skip").disabled = true;
+}
+function unlockAfterService(){ $("next").disabled = false; $("skip").disabled = false; }
 function scoreMethod(){ return window.HAKKA_SCORE ? HAKKA_SCORE.resolve(list[at] && list[at].p).method : "hakka"; }
 async function finishScore(){
   const sess = scoreSess; scoreSess = null;
@@ -1173,9 +1181,10 @@ async function finishScore(){
   if(list[at] !== q) return;
   if(r.ok) window.track && window.track("answer_result", {lesson: DATA[li].g, question: (q.s || "").replace(/\[|\]/g, ""), result: r.pass ? "correct" : "wrong"});
   $("marks").innerHTML = ""; $("raw").textContent = "";
+  if(r.ok) unlockAfterService();
   if(!r.ok){
     if(!r.silent){                                   /* 評分服務連毋著：統一暫停說明，毋算念毋著 */
-      $("judge").className = "judge"; $("heard").innerHTML = SERVICE_DOWN_MSG; return;
+      lockForServiceDown(); return;
     }
     $("jtit").textContent = "無聽著聲";
     $("score").textContent = ""; $("bar").style.width = "0%";
@@ -1223,6 +1232,7 @@ $("mic").onclick = () => { micOn ? stopRec() : startRec(); };
 /* ── 判定：逐字對齊，中率到 PASS 就算過 ───────────── */
 /* 客語：標準句與辨識結果都轉拼音再逐音節比（同音錯別字也算著）；畫面毋顯示辨識出來个字 */
 async function judge(got){
+  unlockAfterService();
   const q = list[at]; if(!q) return;
   const exp = [...q.s.replace(/\[|\]/g,"")].filter(c => ASR.CJK.test(c));
   let a = ASR.align(exp, got);
@@ -1256,8 +1266,8 @@ $("demo").onclick = () => { if(list[at]){ passed.add(at); lanterns();
   $("judge").className = "judge on pass"; } };
 
 function go(n){ if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){ ASR.abort(); releaseMic(); } at = n; show(); }
-$("next").onclick = () => go(at + 1);
-$("skip").onclick = () => { if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: (list[at].s || "").replace(/\[|\]/g, "")}); go(at + 1); };
+$("next").onclick = () => { if(!$("next").disabled) go(at + 1); };
+$("skip").onclick = () => { if($("skip").disabled) return; if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: (list[at].s || "").replace(/\[|\]/g, "")}); go(at + 1); };
 
 $("foot").textContent = ASR_URL ? "" : "（還吂設定客語語音辨識 —— 這下用示範模式）";
 

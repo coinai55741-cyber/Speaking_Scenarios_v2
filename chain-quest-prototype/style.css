@@ -2449,3 +2449,8 @@ html, body {
 
 
 
+
+/* 服務暫停提示：紅＝客語辨識／翻譯（客委會），藍＝AI 評分（Gemini），黃＝沒聽清楚 */
+.status-tip[data-kind="asr"] { color: #c0392b; font-weight: 800; }
+.status-tip[data-kind="ai"] { color: #1f5fbf; font-weight: 800; }
+.status-tip[data-kind="info"] { color: #9a6b00; font-weight: 800; }

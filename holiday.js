@@ -420,16 +420,12 @@ function showReview() {
   }, 460);
 }
 
-/* 辨識服務連不上：這題先跳過（解鎖下一步，但不算答對），畫面顯示統一的暫停說明 */
+/* 辨識服務連不上：鎖住這題（不標成完成，下一步維持鎖住），顯示暫停說明，等服務恢復再念 */
 function showServiceUnavailable(detail) {
   if (detail) console.warn("[holiday] 辨識服務：", detail);
-  const saved = answers[currentStep];
-  if (!saved.completed) { saved.completed = true; saved.needsPractice = true; saved.skipped = true; }
-  const nextLabel = currentStep < tasks.length - 1
-    ? (els.steps[currentStep + 1]?.textContent || "").trim()
-    : "完成任務";
   els.asrStatus.textContent = "服務暫停";
-  els.recordingStatus.textContent = `客語辨識服務暫停中，這題可以先跳過，請按「${nextLabel}」繼續。`;
+  els.recordingStatus.textContent = "客語辨識服務暫停中，請稍後再試。";
+  setCheckEnabled(false, "服務暫停");
   updateStepLocks();
   updateFinishPanel();
 }

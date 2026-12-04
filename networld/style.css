@@ -95,3 +95,9 @@
 .btn-primary:hover{background:#e66512}
 .btn-secondary{background:#2f946f;color:#fff}
 .btn-secondary:hover{background:#247557}
+
+/* 服務暫停提示：紅＝客語辨識（客委會），藍＝AI 評分（Gemini），灰＝沒聽清楚 */
+.service-notice{left:18%;right:18%;top:3%;bottom:auto;width:auto;max-height:none;font-weight:700;font-size:15px;line-height:1.6;text-align:center;justify-content:center;pointer-events:none}   /* 放畫面頂端、不擋按鈕 */
+.service-notice.asr{border-color:#d64545;background:#fff3f3;color:#a12a2a}
+.service-notice.ai{border-color:#2f6fd6;background:#f1f6ff;color:#1f4f9e}
+.service-notice.info{border-color:#c9a227;background:#fffaf0;color:#7a5a00}

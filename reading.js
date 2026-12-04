@@ -284,12 +284,6 @@
     $('transcript').textContent = answer.transcript || '（無辨識文字）';
     $('liveTranscriptBox').hidden = false;
     $('nextBtn').textContent = current === answers.length - 1 ? '完成任務 →' : '下一段 →';
-    // 服務暫停而跳過的段落：不顯示分數與「讀完了」，只顯示暫停說明
-    const skippedMsg = answer.skipped ? `客語辨識服務暫停中，這題可以先跳過，請按「${current === answers.length - 1 ? '完成任務' : '下一段'}」繼續。` : '';
-    if ($('feedbackTitle')) $('feedbackTitle').textContent = answer.skipped ? '這段先跳過' : '你已經讀完整段短文！';
-    if ($('feedbackSubtitle') && answer.skipped) $('feedbackSubtitle').textContent = '';
-    if ($('feedbackMetrics')) $('feedbackMetrics').hidden = Boolean(answer.skipped);
-    if (answer.skipped) $('feedbackText').textContent = skippedMsg;
   }
 
   function render(focus = true) {
@@ -495,15 +489,8 @@
       if (request !== controller || leaving) return;
       diagnostic().status = error.name === 'AbortError' ? '辨識逾時，錄音已保留' : '辨識失敗或沒有文字，錄音已保留';
       if (error.message !== 'recognition') {
-        // 辨識服務連不上／逾時：這段先跳過（標成完成、沒有辨識文字），讓孩子可以往下一段
-        const nextLabel = current === answers.length - 1 ? '完成任務' : '下一段';
-        const msg = `客語辨識服務暫停中，這題可以先跳過，請按「${nextLabel}」繼續。`;
-        answer.transcript = '';
-        answer.completed = true;
-        answer.skipped = true;
-        showFeedback();
-        setPhase('feedback', msg);
-        $('nextBtn').focus();
+        // 辨識服務連不上／逾時：鎖住這段（不標成完成，不能往下一段），錄音保留，等服務恢復再送出
+        setPhase('preview', '客語辨識服務暫停中，請稍後再試。');
         return;
       }
       setPhase('preview', '這次沒有取得辨識結果，錄音還在。請稍後重新送出，或重新朗讀。');

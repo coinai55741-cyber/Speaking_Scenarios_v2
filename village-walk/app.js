@@ -169,7 +169,7 @@ let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
    } catch (e) {
      console.warn('ASR 辨識異常：', e);
    }
-   return '';
+   return null;   // 服務連不上（空字串＝有連上但沒辨識到字）
  }
 
  async function callJudgeApi(q, transcriptText, duration) {
@@ -227,14 +227,7 @@ let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
      console.warn('AI 考官評審異常：', e);
    }
 
-   return {
-     score: 85,
-     relevance: '基本符合情境要求。',
-     vocabulary: '客莊詞彙有發揮空間。',
-     grammar: '語法基本通順。',
-     critique: '已完成客莊口說走讀表達，詞彙運用與發音清晰度表現良好！',
-     suggestedExpression: q.target
-   };
+   return null;   // AI 考官（Gemini）連不上：不給固定分數
  }
 
  let activeUserAudio = null;
@@ -491,6 +484,7 @@ let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
       }
 
       const judgeRes = await callJudgeApi(qData, text, 3);
+      if (!judgeRes) { if (asrStatusText) asrStatusText.textContent = '⚠️ AI 評分服務暫停中，請稍後再試。'; walkRecords[targetQ] = null; render(); return; }
       walkRecords[targetQ] = {
         status: 'done',
         score: judgeRes.score,
@@ -590,56 +584,62 @@ let walkCompleteTracked = false; // GA4：每輪只記一次 lesson_complete
     const finalDuration = Math.max(1, recordDuration);
     cleanupMic();
 
-    // 先存入 evaluating 狀態
-    walkRecords[currentQuestionPage] = {
-      status: 'evaluating',
+    await evaluateAndAdvance(currentQuestionPage, qData, audioBlob, audioUrl, finalDuration);
+  }
+
+  /* ── 服務暫停：停在題目頁鎖住（題目頁本來就沒有「下一題」），顯示提示，等服務恢復再錄 ──
+   * 紅：客語辨識（客委會）；藍：AI 評分（Gemini）；黃：沒聽清楚，請重錄 */
+  const ASR_DOWN_MSG = '⚠️ 客語辨識服務暫停中，請稍後再試。';
+  const AI_DOWN_MSG = '⚠️ AI 評分服務暫停中，請稍後再試。';
+  const NO_SPEECH_MSG = '沒有聽清楚你的回答，請再錄一次。';
+
+  function showServiceNotice(text, kind){
+    document.querySelector('.ai-eval-card')?.remove();
+    const card = document.createElement('div');
+    card.className = `ai-eval-card service-notice ${kind}`;
+    card.textContent = text;
+    (img.parentElement || document.body).appendChild(card);
+  }
+
+  async function evaluateAndAdvance(qPage, qData, audioBlob, audioUrl, duration){
+    showServiceNotice('⏳ 語音辨識與 AI 考官講評中，請稍候⋯', 'info');
+    let transcript = '';
+    if (selectedAsrProvider === 'browser_mandarin') {
+      transcript = browserTranscript || '';
+    } else if (audioBlob) {
+      transcript = await callSpeechRecognizeApi(audioBlob);
+    }
+    let judgeRes = null, fail = null;
+    if (transcript === null) fail = ['asr', ASR_DOWN_MSG];
+    else if (!transcript) fail = ['info', NO_SPEECH_MSG];
+    else {
+      judgeRes = await callJudgeApi(qData, transcript, duration);
+      if (!judgeRes) fail = ['ai', AI_DOWN_MSG];
+    }
+    busy = false;
+    if (page !== qPage) return;   // 學生已離開這題
+    if (fail) {
+      showServiceNotice(fail[1], fail[0]);
+      if (asrStatusText) asrStatusText.textContent = fail[1];
+      return;
+    }
+    if (asrStatusText) asrStatusText.textContent = `✅ 辨識完成：${transcript}`;
+    if (answerInput) answerInput.value = transcript;
+    walkRecords[qPage] = {
+      status: 'done',
+      score: judgeRes.score,
+      relevance: judgeRes.relevance,
+      vocabulary: judgeRes.vocabulary,
+      grammar: judgeRes.grammar,
+      critique: judgeRes.critique,
+      suggestedExpression: judgeRes.suggestedExpression,
+      transcript: transcript,
       audioUrl: audioUrl,
-      duration: finalDuration,
-      score: 0,
-      transcript: '',
-      relevance: '',
-      vocabulary: '',
-      grammar: '',
-      critique: '',
-      suggestedExpression: ''
+      duration: duration
     };
-
-    setTimeout(()=>{
-      play(A.success);
-      go(page+1);
-    },350);
-
-    // 背景非同步辨識與評審
-    (async () => {
-      let transcript = '';
-      if (selectedAsrProvider === 'browser_mandarin') {
-        transcript = browserTranscript || '';
-      } else if (audioBlob) {
-        transcript = await callSpeechRecognizeApi(audioBlob);
-      }
-
-      if (asrStatusText) asrStatusText.textContent = `✅ 辨識完成：${transcript || '（無文字）'}`;
-      if (answerInput) answerInput.value = transcript;
-
-      const judgeRes = await callJudgeApi(qData, transcript, finalDuration);
-      walkRecords[currentQuestionPage] = {
-        status: 'done',
-        score: judgeRes.score,
-        relevance: judgeRes.relevance,
-        vocabulary: judgeRes.vocabulary,
-        grammar: judgeRes.grammar,
-        critique: judgeRes.critique,
-        suggestedExpression: judgeRes.suggestedExpression,
-        transcript: transcript,
-        audioUrl: audioUrl,
-        duration: finalDuration
-      };
-
-      if (page === currentQuestionPage + 1 || page === 22) {
-        render();
-      }
-      updateDeveloperPanel();
-    })();
+    play(A.success);
+    go(qPage + 1);
+    updateDeveloperPanel();
   }
 
   function recordToggle(){if(recording)stopAndRecognize();else startRecording()}

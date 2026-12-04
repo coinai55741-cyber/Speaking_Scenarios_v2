@@ -314,7 +314,7 @@ window.addEventListener("message", e => {
       if (note) note.textContent = message;
       if (bNext) bNext.disabled = (stars === 0);
     }
-    if (notice) showStage1Notice(notice);
+    if (notice) showStage1Notice(notice, notice === SERVICE_DOWN_MSG);
     if (asrTextEl) {
       asrTextEl.textContent = (cleanedGot ? "★★★".slice(0, stars) + "☆☆☆".slice(0, 3 - stars) : "無辨識到聲音");
     }
@@ -555,11 +555,11 @@ function pinyinForWord(k) {
   return "";
 }
 
-/* 辨識一直失敗時讓學生做得續下去（本頁个「下一題」係覆誦卡頂个「好了，續下去」）：
- * - 服務連毋著（長問評分、客委會辨識票券／連線）：顯示暫停中、開放續下去，毋算唸毋著
+/* 辨識失敗時（本頁个「下一題」係覆誦卡頂个「好了，續下去」）：
+ * - 服務連毋著（長問評分、客委會辨識票券／連線）：鎖住這題（毋開放續下去），顯示暫停中，請稍後再試
  * - 同一隻詞唸毋著 3 擺：開放續下去（這隻詞照樣無三粒星） */
 const MAX_FAILED_ATTEMPTS = 3;
-const SERVICE_DOWN_MSG = "客語辨識服務暫停中，這題可以先跳過，請按「好了，續下去」繼續。";
+const SERVICE_DOWN_MSG = "客語辨識服務暫停中，請稍後再試。";
 const TOO_MANY_FAILS_MSG = "這題先到這裡，可以按「好了，續下去」繼續，也可以再念一次。";
 let stage1RecId = 0, stage1AsrDown = false;
 let failedWordKey = "", failedCount = 0, failedCountedRec = -1;
@@ -578,7 +578,7 @@ function trackStage1Answer(word, ok) {
   trackedAnswerRec = stage1RecId;
   window.track && window.track("answer_result", {lesson: GAMES[currentLessonIdx]?.lesson, question: word, result: ok ? "correct" : "wrong"});
 }
-function showStage1Notice(message) {
+function showStage1Notice(message, lock = false) {   /* lock：服務暫停，鎖住續下去、毋顯示星星 */
   /* 子畫面自家个比對評分會晏兜仔蓋過提示，過一下再補一擺（還係同一擺錄音、同一隻詞正補） */
   const recId = stage1RecId;
   const word = frame.contentDocument?.querySelector(".echo-w")?.textContent?.trim() || "";
@@ -589,7 +589,8 @@ function showStage1Notice(message) {
     const note = doc.querySelector(".echo-note");
     const bNext = doc.querySelector(".echo-next");
     if (note) note.textContent = message;
-    if (bNext) bNext.disabled = false;
+    if (bNext) bNext.disabled = lock;
+    if (lock) { const starsEl = doc.querySelector(".echo-stars"); if (starsEl) { starsEl.textContent = ""; starsEl.className = "echo-stars"; } }
   };
   apply();
   setTimeout(apply, 1500);
@@ -617,7 +618,7 @@ function awardFromScore(r) {
     if (note) note.textContent = message;
     if (bNext) bNext.disabled = (stars === 0);
   }
-  if (notice) showStage1Notice(notice);
+  if (notice) showStage1Notice(notice, notice === SERVICE_DOWN_MSG);
   if (asrTextEl) asrTextEl.textContent = stars ? "★★★".slice(0, stars) + "☆☆☆".slice(0, 3 - stars) : "無辨識到聲音";
   renderDeveloperPanel();
 }
