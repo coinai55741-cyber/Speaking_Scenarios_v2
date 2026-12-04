@@ -249,7 +249,7 @@
 
   function showServiceUnavailable(q) {
     unlockNext(q);
-    setAsrState("retry", "⚠️ 服務暫停", "客語辨識服務暫停中，請按「下一題」繼續。", "（尚無辨識文字）");
+    setAsrState("retry", "⚠️ 服務暫停", "客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。", "（尚無辨識文字）");
   }
 
   function countFailedAttempt(q) {

@@ -559,7 +559,7 @@ function pinyinForWord(k) {
  * - 服務連毋著（長問評分、客委會辨識票券／連線）：顯示暫停中、開放續下去，毋算唸毋著
  * - 同一隻詞唸毋著 3 擺：開放續下去（這隻詞照樣無三粒星） */
 const MAX_FAILED_ATTEMPTS = 3;
-const SERVICE_DOWN_MSG = "客語辨識服務暫停中，請按「好了，續下去」繼續。";
+const SERVICE_DOWN_MSG = "客語辨識服務暫停中，這題可以先跳過，請按「好了，續下去」繼續。";
 const TOO_MANY_FAILS_MSG = "這題先到這裡，可以按「好了，續下去」繼續，也可以再念一次。";
 let stage1RecId = 0, stage1AsrDown = false;
 let failedWordKey = "", failedCount = 0, failedCountedRec = -1;

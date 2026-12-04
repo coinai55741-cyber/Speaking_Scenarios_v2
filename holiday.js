@@ -420,6 +420,20 @@ function showReview() {
   }, 460);
 }
 
+/* 辨識服務連不上：這題先跳過（解鎖下一步，但不算答對），畫面顯示統一的暫停說明 */
+function showServiceUnavailable(detail) {
+  if (detail) console.warn("[holiday] 辨識服務：", detail);
+  const saved = answers[currentStep];
+  if (!saved.completed) { saved.completed = true; saved.needsPractice = true; saved.skipped = true; }
+  const nextLabel = currentStep < tasks.length - 1
+    ? (els.steps[currentStep + 1]?.textContent || "").trim()
+    : "完成任務";
+  els.asrStatus.textContent = "服務暫停";
+  els.recordingStatus.textContent = `客語辨識服務暫停中，這題可以先跳過，請按「${nextLabel}」繼續。`;
+  updateStepLocks();
+  updateFinishPanel();
+}
+
 function isAnswerReady(answer) {
   return Boolean(answer.trim());
 }
@@ -541,8 +555,7 @@ async function startRecording() {
             setCheckEnabled(true, "等待辨識");
             saveCurrentAnswer();
           } else if (realtimeError) {
-            els.asrStatus.textContent = "即時辨識失敗";
-            els.recordingStatus.textContent = realtimeError;
+            showServiceUnavailable(realtimeError);
           } else {
             els.asrStatus.textContent = "未辨識出文字";
             els.recordingStatus.textContent = "沒有辨識到文字。請重新錄音，或切換檔案辨識。";
@@ -551,7 +564,7 @@ async function startRecording() {
         },
         onError(message) {
           realtimeError = message || "即時辨識連線失敗";
-          els.asrStatus.textContent = realtimeError;
+          els.asrStatus.textContent = "服務暫停";
         }
       });
       const realtimeOk = await realtimeSession.start(stream);
@@ -578,7 +591,9 @@ async function startRecording() {
         realtimeSession?.stop?.();
         setTimeout(() => {
           cleanupStream();
-          if (!realtimeTranscript && !realtimeError) {
+          if (!realtimeTranscript && realtimeError) {
+            showServiceUnavailable(realtimeError);   // 連線一開始就失敗時 onFinal 不會被呼叫，這裡補處理
+          } else if (!realtimeTranscript) {
             els.asrStatus.textContent = "未辨識出文字";
             els.recordingStatus.textContent = "沒有辨識到文字。請重新錄音，或切換檔案辨識。";
           }
@@ -677,8 +692,7 @@ async function transcribeAudioBlob(blob) {
     }
   } catch (error) {
     console.warn("Local ASR failed / not reachable:", error);
-    els.asrStatus.textContent = "本機 ASR 離線";
-    els.recordingStatus.textContent = "本機 ASR 尚未連線或辨識失敗。開發者模式可手動修正，或重新錄音。";
+    showServiceUnavailable(error && error.message);
   } finally {
     isTranscribing = false;
     setCheckEnabled(Boolean(els.answerInput.value.trim()), "等待辨識");

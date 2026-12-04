@@ -846,11 +846,12 @@ $("bAns").onclick=()=>{
 };
 $("bNext").onclick=()=>{ if(i<Q.length-1){ i++; build(); } };
 
+const SERVICE_DOWN_MSG="客語辨識服務暫停中，這題可以先跳過，請按「下一段」繼續。";
 function asrClear(){ [...lineEl.children].forEach(el=>el.classList.remove("hit","miss")); }
 function asrState(kind,msg){
   const out=$("asrOut");
   if(kind==="wait"||kind==="rec"){ asrClear(); if(msg) out.textContent=msg; return; }
-  if(kind==="err"){ asrClear(); out.textContent="（"+msg+"，錄音結束後由本機 Port 5000 辨識）"; return; }
+  if(kind==="err"){ asrClear(); console.warn("[vocab-high] 客委會辨識：", msg); out.textContent=SERVICE_DOWN_MSG; return; }
   /* kind === "done" */
   const q=Q[i], sen=S[q.si];
   if(!msg){ asrClear(); out.textContent="（無辨識著內容，再唸一擺看啊。）"; return; }
@@ -930,7 +931,7 @@ $("bRec").onclick=async()=>{
           console.warn("Port 5000 辨識失敗:", err);
         }
         if (!useAsr) {
-          $("asrOut").textContent = window.SPEECH_API?.isLocalHost?.() ? "（本機辨識無回應，請確認 Port 5000 是否已啟動）" : "（線上版會使用客語即時辨識；華語檔案辨識仍需本機後端）";
+          $("asrOut").textContent = window.SPEECH_API?.isLocalHost?.() ? "（本機辨識無回應，請確認 Port 5000 是否已啟動）" : SERVICE_DOWN_MSG;
         }
       }
     };

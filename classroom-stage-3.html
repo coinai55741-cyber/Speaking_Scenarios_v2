@@ -871,7 +871,7 @@ const MAX_WRONG = 3, GIVE_UP_MSG = "這題先到這裡，可以按「下一隻�
 let wrongTries = 0;
 function serviceDown(){
   if(stage !== "say") return;
-  $("heard").innerHTML = "客語辨識服務暫停中，請按「下一隻」繼續。";
+  $("heard").innerHTML = "客語辨識服務暫停中，這題可以先跳過，請按「下一隻」繼續。";
   $("next").disabled = false;
 }
 function countWrong(){

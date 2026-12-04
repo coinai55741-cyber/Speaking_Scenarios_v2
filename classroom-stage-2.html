@@ -1312,7 +1312,7 @@ const SAY=(()=>{
   }
   let scoreSess=null;
   /* 辨識一直失敗時讓學生做得行下去：服務連毋著 → 暫停中、開「下一題」，毋算唸毋著；同一詞唸毋著 3 擺 → 開「下一題」（這題毋算著） */
-  const DOWN="客語辨識服務暫停中，請按「下一題」繼續。", MAXMISS=3;
+  const DOWN="客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。", MAXMISS=3;
   let miss=0;
   function countMiss(){ if(++miss<MAXMISS) return; bNext.disabled=false; res.textContent="這題先到這裡，可以按「下一題」繼續，也可以再念一次。"; }
   function judge(word, got){

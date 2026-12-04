@@ -753,9 +753,12 @@ function bindMissionEvents(stage, mission) {
     const answer = normalizeSentence(rawAnswer);
     const target = normalizeSentence(mission.sentence);
     const matchedByCards = normalizeSentence(state.answerTokens.join("")) === target;
+    const skipped = state.serviceDown && !answer;   // 服務暫停時跳過：照樣往下走，但不記成答對
     // GA4：題目以目標問句當代號，不送辨識文字
-    window.track && window.track("answer_result", { lesson: stage, question: mission.sentence, result: (answer === target || matchedByCards) ? "correct" : "wrong" });
-    if (answer === target || matchedByCards) {
+    if (skipped) window.track && window.track("skip_question", { lesson: stage, question: mission.sentence });
+    else window.track && window.track("answer_result", { lesson: stage, question: mission.sentence, result: (answer === target || matchedByCards) ? "correct" : "wrong" });
+    if (skipped || answer === target || matchedByCards) {
+      state.serviceDown = false;
       playSe(8);
       state.askedPerson = state.selectedPerson;
       state.responseReady = false;
@@ -880,7 +883,7 @@ function sentencePanel(mission) {
   const recordIcon = state.recording ? "stop" : "mic";
   const recordClass = state.recording ? " is-recording" : state.recognizing ? " is-recognizing" : "";
   const hasRecognizedText = Boolean(state.recognizedText && state.recognizedText.trim());
-  const canSubmit = (hasRecognizedText || state.answerTokens.length > 0) && !state.recording && !state.recognizing;
+  const canSubmit = (hasRecognizedText || state.answerTokens.length > 0 || state.serviceDown) && !state.recording && !state.recognizing;
   const isLineText = Boolean(state.askedPerson || (state.recognizedText && !state.recording && !state.recognizing));
 
   return `
@@ -965,13 +968,13 @@ async function startSentenceRecording(stage, mission) {
           state.recognizedText = state.realtimeTranscript;
           state.lastRecognitionPayload = { text: state.realtimeTranscript, provider: "hakka_realtime_asr", mode: "realtime" };
           state.answerTokens = mapRecognitionToCards(state.lastRecognitionPayload, mission);
-          state.recognitionError = state.recognizedText ? "" : "辨識完成，但沒有讀到文字。";
+          state.recognitionError = state.recognizedText ? "" : (state.serviceDown ? SERVICE_DOWN_MSG : "辨識完成，但沒有讀到文字。");
           state.realtimeSession = null;
           renderDeveloperPanel(stage);
           renderMission(stage);
         },
         onError(message) {
-          state.recognitionError = message || "即時辨識連線失敗。";
+          markServiceDown(message || "即時辨識連線失敗。");
           renderMission(stage);
         }
       });
@@ -1019,10 +1022,10 @@ async function finishSentenceRecording(stage, mission) {
     renderDeveloperPanel(stage);
     state.recognitionError = state.recognizedText
       ? ""
-      : "辨識完成，但沒有讀到文字。";
+      : (state.serviceDown ? SERVICE_DOWN_MSG : "辨識完成，但沒有讀到文字。");
   } catch (error) {
     state.lastRecognitionPayload = null;
-    state.recognitionError = error.message || "辨識失敗，請確認華語後端已開啟。";
+    markServiceDown(error.message || "辨識失敗");
     state.recognizedText = "";
   } finally {
     state.recognizing = false;
@@ -1126,7 +1129,16 @@ function playRecordedAudio() {
   playAudio(state.recordedAudioUrl);
 }
 
+/* 辨識服務連不上：顯示統一暫停說明，「送出」改成可以直接跳過這題（不算答對） */
+const SERVICE_DOWN_MSG = "客語辨識服務暫停中，這題可以先跳過，請按「送出」繼續。";
+function markServiceDown(detail) {
+  if (detail) console.warn("[scene-game] 辨識服務：", detail);
+  state.serviceDown = true;
+  state.recognitionError = SERVICE_DOWN_MSG;
+}
+
 function resetRecognitionAnswer() {
+  state.serviceDown = false;
   state.answerTokens = [];
   state.sentenceResult = "";
   state.sentenceHinted = false;

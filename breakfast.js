@@ -545,9 +545,9 @@ function markCurrentQuestionMissed() {
 const MAX_FAILED_ATTEMPTS = 3;
 function showServiceUnavailable() {
   els.feedback.hidden = false;
-  els.feedback.textContent = "客語辨識服務暫停中，這題可以先跳過。";
+  els.feedback.textContent = "客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。";
   els.nextBtn.disabled = false;
-  if (els.speechStatus) els.speechStatus.textContent = "客語辨識服務暫停中，請按「下一題」繼續。";
+  if (els.speechStatus) els.speechStatus.textContent = "客語辨識服務暫停中，這題可以先跳過，請按「下一題」繼續。";
 }
 
 function countFailedAttempt() {
