@@ -1828,7 +1828,10 @@
       const noticeBox = $("kbNotice");
       const IME_DOWNLOAD_URL = "https://www.hakka.gov.tw/chhakka/app/data/view?module=downloadSpace&id=235&serno=47362";
       const IME_IOS_URL = "https://apps.apple.com/tw/app/hakka%E5%AE%A2%E8%AA%9E%E8%BC%B8%E5%85%A5%E6%B3%95/id6633414048";
-      const IME_VIDEO_URL = "/assets/video/hakka-ime-typing-demo-20261204.mp4";
+      const IME_VIDEOS = {
+        install: "/assets/video/hakka-ime-install-20261204.mp4",
+        typing: "/assets/video/hakka-ime-typing-demo-20261204.mp4",
+      };
       let searchReqId = 0;
       let noticeType = "";
 
@@ -1854,21 +1857,31 @@
           <p>也可以在電腦安裝「客委會客語輸入法」，直接打出客語字：</p>
           <div class="kb-notice-actions">
             <a class="kb-notice-btn" href="${IME_DOWNLOAD_URL}" target="_blank" rel="noopener" data-placement="kb_notice">⬇ 下載客委會客語輸入法（Windows）</a>
-            <button type="button" class="kb-notice-btn" id="kbNoticeVideoBtn">▶ 看打字示範（43 秒）</button>
+            <button type="button" class="kb-notice-btn" data-video="install">▶ 安裝教學（44 秒）</button>
+            <button type="button" class="kb-notice-btn" data-video="typing">▶ 打字示範（43 秒）</button>
           </div>
           <p class="kb-notice-small">裝好後語言列會多出客委會的三種客語輸入法，打拼音請選其中的「教育部客語拼音輸入法」（客委會輸入法內建的拼音模式）。iPhone／iPad 請下載 <a href="${IME_IOS_URL}" target="_blank" rel="noopener">App Store「Hakka客語輸入法」</a>。</p>`;
         noticeBox.removeAttribute("hidden");
-        const vBtn = $("kbNoticeVideoBtn");
-        if (vBtn) vBtn.addEventListener("click", () => {
-          let v = noticeBox.querySelector("video");
-          if (v) { v.remove(); vBtn.textContent = "▶ 看打字示範（43 秒）"; return; }
-          v = document.createElement("video");
-          v.className = "kb-notice-video";
-          v.src = IME_VIDEO_URL;
-          v.controls = true; v.playsInline = true; v.preload = "metadata";
-          vBtn.closest(".kb-notice-actions").insertAdjacentElement("afterend", v);
-          vBtn.textContent = "✕ 收起影片";
-          v.play().catch(() => {});
+        // 兩支影片共用一個播放區：按同一顆＝收起，按另一顆＝換片
+        const vBtns = noticeBox.querySelectorAll("[data-video]");
+        vBtns.forEach(btn => {
+          btn.dataset.label = btn.textContent;
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.video;
+            let v = noticeBox.querySelector("video");
+            const same = v && v.dataset.key === key;
+            if (v) v.remove();
+            vBtns.forEach(b => { b.textContent = b.dataset.label; });
+            if (same) return;
+            v = document.createElement("video");
+            v.className = "kb-notice-video";
+            v.dataset.key = key;
+            v.src = IME_VIDEOS[key];
+            v.controls = true; v.playsInline = true; v.preload = "metadata";
+            btn.closest(".kb-notice-actions").insertAdjacentElement("afterend", v);
+            btn.textContent = "✕ 收起影片";
+            v.play().catch(() => {});
+          });
         });
       }
 
@@ -1877,7 +1890,7 @@
         const items = (exactList && exactList.length > 0) ? exactList : (fuzzyList || []).slice(0, 30);
         if (!items || items.length === 0) {
           hideSuggestions();
-          return;
+          return 0;
         }
 
         selectedSuggestionIndex = -1;
@@ -1889,6 +1902,7 @@
         }).join("");
 
         suggestionsList.removeAttribute("hidden");
+        return items.length;
       }
 
       function updateSuggestionHighlight(newIndex) {
