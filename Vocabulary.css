@@ -977,4 +977,339 @@ h1 {
   font-family: "GenSekiGothic2TW", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
+/* ===== 日系教育無框美化（套用於口說詞彙卡／聽音辨字／單元快問快答／繪本朗讀選單） ===== */
+body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.97) 0%, rgba(243, 249, 241, 0.98) 100%),
+    radial-gradient(circle, rgba(24, 52, 74, 0.06) 1px, transparent 1.4px) 0 0 / 18px 18px;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  border-radius: 0 0 58% 42%;
+  background: rgba(255, 224, 113, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.game-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 32px));
+  padding: 20px 0 64px;
+}
+
+.game-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 4px 0 26px;
+}
+
+.game-topbar h1 {
+  margin: 0;
+  color: #1d2f5f;
+  font-family: "GenSekiGothic2TW", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
+}
+
+.back-link {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: #1d2f5f;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(34, 53, 77, 0.08);
+  font-size: 14px;
+  font-weight: 900;
+  gap: 6px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.back-link::before {
+  content: "←";
+  color: #2f946f;
+  font-weight: 900;
+}
+
+.back-link:hover {
+  background: #ffffff;
+  color: #2f946f;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(34, 53, 77, 0.11);
+}
+
+.intro-copy {
+  padding: 12px 0 24px;
+}
+
+/* 腔別選擇：無框柔和白底橫條 */
+.dialect-area {
+  margin: 0 0 30px;
+  padding: 16px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(34, 53, 77, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.dialect-area h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #2f946f;
+  white-space: nowrap;
+}
+
+.dialect-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.dialect {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  color: #354f67;
+  background: #f2f5f2;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dialect:not(:disabled):hover {
+  background: #e4f2e8;
+  color: #1d6b4e;
+}
+
+.dialect.is-active {
+  border: 0;
+  color: #ffffff;
+  background: #2f946f;
+  box-shadow: 0 6px 14px rgba(47, 148, 111, 0.24);
+}
+
+.dialect:disabled {
+  color: #9ba7b0;
+  background: #f2f4f3;
+  opacity: 0.72;
+}
+
+/* 單元標題列 */
+.lesson-area {
+  margin-top: 8px;
+}
+
+.lesson-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-bottom: 20px;
+}
+
+.lesson-heading h3 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #1d2f5f;
+  letter-spacing: 0.04em;
+}
+
+.lesson-heading h3::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  border-radius: 99px;
+  background: #2f946f;
+}
+
+.lesson-heading p {
+  font-size: 14px;
+  font-weight: 700;
+  color: #6b7c88;
+}
+
+/* 卡片網格：2 張卡片時自動 2 欄更平衡 */
+.lesson-carousel {
+  gap: 22px;
+  padding: 0;
+}
+
+.lesson-carousel:has(> .lesson-card:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+}
+
+/* 日系無框圓角白卡 */
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 14px 20px;
+  border: 0;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #1d2f5f;
+  box-shadow: 0 12px 30px rgba(34, 53, 77, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lesson-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #f8f6ee;
+  mix-blend-mode: normal;
+  margin-bottom: 4px;
+}
+
+/* 學習階段柔和無框標籤（1～5 階段依序柔和換色） */
+.lesson-card span {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 2px 8px 0;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #eaf5ee;
+  color: #1d6b4e;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.lesson-card:nth-child(2) span { background: #fff4d6; color: #9c610b; }
+.lesson-card:nth-child(3) span { background: #ebf3fc; color: #26578c; }
+.lesson-card:nth-child(4) span { background: #fdeee8; color: #a34029; }
+.lesson-card:nth-child(5) span { background: #f2eefb; color: #5b3e96; }
+
+.lesson-card strong {
+  margin: 2px 8px 0;
+  color: #1d2f5f;
+  font-family: "GenSekiGothic2TW", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 21px;
+  font-weight: 900 !important;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.lesson-card small {
+  margin: 0 8px;
+  color: #5b6d79;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.68;
+  align-self: stretch;
+  flex: 1;
+}
+
+.lesson-card::after {
+  content: "開始練習  ›";
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 10px 8px 0 auto;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #2f946f;
+  transition: transform 0.18s ease;
+}
+
+.lesson-card:not(:disabled):hover {
+  border: 0;
+  background: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(34, 53, 77, 0.12);
+}
+
+.lesson-card:not(:disabled):hover::after {
+  transform: translateX(3px);
+}
+
+.lesson-card:focus-visible {
+  outline: 3px solid #2f946f;
+  outline-offset: 3px;
+}
+
+.lesson-card:disabled,
+.lesson-card.is-locked {
+  background: rgba(255, 255, 255, 0.72);
+  opacity: 0.68;
+  box-shadow: 0 6px 18px rgba(34, 53, 77, 0.04);
+}
+
+.lesson-card:disabled span,
+.lesson-card.is-locked span {
+  background: #eceff1;
+  color: #7d8b94;
+}
+
+.lesson-card:disabled strong,
+.lesson-card.is-locked strong {
+  color: #5c6c77;
+}
+
+.lesson-card:disabled small,
+.lesson-card.is-locked small {
+  color: #84929c;
+}
+
+.lesson-card:disabled::after,
+.lesson-card.is-locked::after {
+  content: "即將推出";
+  color: #8b98a2;
+}
+
+@media (max-width: 760px) {
+  .game-shell {
+    padding: 16px 0 48px;
+  }
+
+  .game-topbar {
+    padding-bottom: 18px;
+  }
+
+  .dialect-area {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .lesson-carousel:has(> .lesson-card:nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
 

@@ -11,32 +11,53 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=20261203b">
+  <link rel="stylesheet" href="./styles.css?v=20261208-footer1">
   <script src="./speech-api-config.js?v=20261201"></script>
+<style>
+.brand .brand-book-logo{display:block;width:54px;height:50px;object-fit:contain;flex-shrink:0}.top-nav .brand{gap:12px}@media(max-width:760px){.brand .brand-book-logo{width:45px;height:40px}.top-nav .brand{gap:10px}}
+
+/* Full-width yellow masthead; keep the content column unchanged. */
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:84px;border-radius:0 0 58% 42%;background:rgba(255,224,113,.78);pointer-events:none}
+.hero-header::before{display:none}
+
+@media(max-width:760px){.hero-section .hero-illustration{margin-top:48px}}
+
+/* Crop the blank lower area of the home-scenario thumbnail only. */
+.jp-mini-scene-art img.art-home{height:145%;object-fit:cover;object-position:center top}
+</style>
 </head>
 
 <body>
   <header class="hero-header" id="top">
     <nav class="top-nav" aria-label="主要導覽">
       <a class="brand" href="#top" aria-label="回到首頁">
-        <span class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-            stroke-linejoin="round" style="width: 24px; height: 24px;">
-            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-            <line x1="9" x2="9.01" y1="9" y2="9" />
-            <line x1="15" x2="15.01" y1="9" y2="9" />
-          </svg>
-        </span>
+        <img class="brand-book-logo" src="./assets/logo-speaking-book.svg?v=20261208" width="54" height="50" alt="" aria-hidden="true">
         <span>來上客實驗室</span>
       </a>
     </nav>
 
     <section class="hero-section" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="pill-label">##依程度選內容，照生活練開口</p>
-        <h1 id="heroTitle">用生活任務<br>練習開口說客語！</h1>
-        <p>依照孩子的程度選擇內容，從基礎句子、課堂練習到生活情境，讓客語在聽得到、說得出、用得上的任務裡慢慢長出來。</p>
+        <a class="nav-wish-link" id="participationLauncher" href="./participation.html" aria-label="前往許願池與票選遊戲">
+          <span class="nav-wish-avatar">
+            <img src="./assets/participation-girl-megaphone-avatar.png" alt="" aria-hidden="true">
+            <i class="nav-wish-dot" aria-hidden="true"></i>
+          </span>
+          <span class="nav-wish-label">許願池 / 票選遊戲</span>
+          <span class="nav-wish-arrow" aria-hidden="true">›</span>
+        </a>
+        <h1 id="heroTitle">練習開口說客語！</h1>
+        <p>依學習程度選關卡，從基礎單字一路練到生活對話。</p>
+        <div class="hero-guide-row">
+          <button class="level-guide-trigger" id="openLevelGuideBtn" type="button" aria-haspopup="dialog" aria-controls="levelGuideModal">
+            <svg class="guide-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <line x1="9" y1="10" x2="9" y2="20" />
+            </svg>
+            <span>不知道從哪關開始？看學習階段 1～5 分級對照表</span>
+          </button>
+        </div>
       </div>
       <div class="hero-illustration" aria-hidden="true">
         <img class="hero-main-art" src="./assets/hero-language-lab-cutout.webp" alt="">
@@ -50,177 +71,459 @@
         </span>
       </div>
     </section>
-
-    <aside class="quick-sidebar collapsed" id="quickSidebar">
-      <button class="sidebar-toggle-out" id="sidebarToggleOut" aria-label="開啟側欄">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" style="width: 20px; height: 20px;">
-          <circle cx="12" cy="12" r="10" />
-          <path d="m14 16-4-4 4-4" />
-        </svg>
-      </button>
-      <div class="sidebar-panel">
-        <div class="sidebar-links">
-          <a class="sidebar-link" href="#basic">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" />
-            </svg>
-            <span>基礎學習</span>
-          </a>
-          <a class="sidebar-link" href="#classroom">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m8.5 14.5-3-3 3-3" />
-              <path d="m15.5 14.5 3-3-3-3" />
-              <path d="M11 19h2" />
-              <path d="M12 5v14" />
-            </svg>
-            <span>課堂測驗</span>
-          </a>
-          <a class="sidebar-link" href="#assessment">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="6" />
-              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-            </svg>
-            <span>分級測驗</span>
-          </a>
-          <a class="sidebar-link" href="#situations">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m3 10 9-7 9 7" />
-              <path d="M5 10v10h14V10" />
-              <path d="M9 20v-6h6v6" />
-            </svg>
-            <span>情境應用</span>
-          </a>
-          <a class="sidebar-link" href="#top">
-            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-              stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m18 15-6-6-6 6" />
-            </svg>
-            <span>回頂部</span>
-          </a>
-        </div>
-        <button class="sidebar-toggle-in" id="sidebarToggleIn" aria-label="收起側欄">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" style="width: 24px; height: 24px;">
-            <circle cx="12" cy="12" r="10" />
-            <path d="m10 8 4 4-4 4" />
-          </svg>
-        </button>
-      </div>
-    </aside>
   </header>
 
-  <main>
+  <main class="home-main">
 
-    <section id="basic" class="module-section module-basic" aria-labelledby="basicTitle">
-      <div class="section-heading">
-        <p class="section-index">1</p>
-        <div>
-          <p class="eyebrow">彈性入門</p>
+    <nav class="jp-jump-bar" aria-label="四大學習區快速導覽">
+      <div class="jp-jump-inner">
+        <a class="jp-jump-item c1" href="#basic">
+          <span class="jp-jump-left">
+            <span class="jp-jump-dot">01</span>
+            <span class="jp-jump-text"><strong>基礎學習</strong><small>彈性入門</small></span>
+          </span>
+          <span class="jp-jump-down" aria-hidden="true">↓</span>
+        </a>
+        <a class="jp-jump-item c2" href="#classroom">
+          <span class="jp-jump-left">
+            <span class="jp-jump-dot">02</span>
+            <span class="jp-jump-text"><strong>課堂互動測驗</strong><small>課堂延伸</small></span>
+          </span>
+          <span class="jp-jump-down" aria-hidden="true">↓</span>
+        </a>
+        <a class="jp-jump-item c3" href="#assessment">
+          <span class="jp-jump-left">
+            <span class="jp-jump-dot">03</span>
+            <span class="jp-jump-text"><strong>認證模擬評分</strong><small>能力評測</small></span>
+          </span>
+          <span class="jp-jump-down" aria-hidden="true">↓</span>
+        </a>
+        <a class="jp-jump-item c4" href="#situations">
+          <span class="jp-jump-left">
+            <span class="jp-jump-dot">04</span>
+            <span class="jp-jump-text"><strong>情境應用</strong><small>生活任務</small></span>
+          </span>
+          <span class="jp-jump-down" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="jp-wave-sep wave-hero-to-1" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#ffffff" d="M0,26 C400,0 1040,44 1440,14 L1440,44 L0,44 Z"/></svg>
+    </div>
+
+    <section id="basic" class="jp-band bg-white module-basic" aria-labelledby="basicTitle">
+      <div class="jp-inner">
+        <header class="jp-sec-head">
+          <p class="jp-step-eyebrow accent-green">01・彈性入門</p>
           <h2 id="basicTitle">基礎學習</h2>
-          <p>先從常用詞、生活短句和發音練習開始，讓孩子用適合自己的速度累積客語能力。</p>
+          <div class="jp-sec-bar bar-green" aria-hidden="true"></div>
+          <p class="jp-sec-lead">先從常用詞、生活短句和發音練習開始，讓孩子用適合自己的速度累積客語能力。</p>
+          <span class="jp-sec-scope">涵蓋 學習階段 1～4（國小低年級～國中）</span>
+        </header>
+
+        <div class="jp-grid-3">
+          <a class="jp-card basic-card-one" href="./Vocabulary.html">
+            <div class="jp-card-art">
+              <img src="./assets/area-basic-learning.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="jp-card-body">
+              <h3>口說詞彙卡</h3>
+              <p>引導孩子聽音跟讀，打好生活對話基本功，提升口說信心。</p>
+              <div class="jp-card-foot"><span>進入學習</span><span class="jp-circle-arrow" aria-hidden="true">›</span></div>
+            </div>
+          </a>
+
+          <a class="jp-card basic-card-two" href="./listening-practice.html">
+            <div class="jp-card-art">
+              <img src="./assets/area-basic-learning2.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="jp-card-body">
+              <h3>聽音辨字</h3>
+              <p>聆聽道地客語原音，輸入華語文字，透過 AI 翻譯即時比對客語正字。</p>
+              <div class="jp-card-foot"><span>進入學習</span><span class="jp-circle-arrow" aria-hidden="true">›</span></div>
+            </div>
+          </a>
+
+          <article class="jp-card basic-card-three is-soon" aria-disabled="true">
+            <div class="jp-card-art">
+              <img src="./assets/area-life-situations.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="jp-card-body">
+              <h3>口說生活短句</h3>
+              <p>從問候、吃飯、上課與活動句開始，把短句變成日常能用的話。</p>
+              <div class="jp-card-foot"><span class="jp-soon-text">即將推出</span></div>
+            </div>
+          </article>
         </div>
-      </div>
-      <div class="learning-grid">
-        <article class="learning-card basic-card-one">
-          <img class="mini-art" src="./assets/area-basic-learning.webp" alt="" aria-hidden="true">
-          <h3>口說詞彙卡</h3>
-          <p>引導孩子聽音跟讀，打好生活對話基本功，提升口說信心。</p>
-          <a class="start-learning-btn" href="./Vocabulary.html">進入學習</a>
-        </article>
-        <article class="learning-card basic-card-two">
-          <img class="mini-art" src="./assets/area-basic-learning2.webp" alt="" aria-hidden="true">
-          <h3>聽音辨字</h3>
-          <p>聆聽道地客語原音，輸入華語文字，透過 AI 翻譯即時比對客語正字。</p>
-          <a class="start-learning-btn" href="./listening-practice.html">進入學習</a>
-        </article>
-        <article class="learning-card basic-card-three is-disabled" aria-disabled="true">
-          <img class="mini-art" src="./assets/area-life-situations.webp" alt="" aria-hidden="true">
-          <h3>口說生活短句</h3>
-          <p>從問候、吃飯、上課與活動句開始，把短句變成日常能用的話。</p>
-          <button class="start-learning-btn is-disabled" type="button" disabled aria-disabled="true">即將推出</button>
-        </article>
       </div>
     </section>
 
-    <section id="classroom" class="module-section module-classroom" aria-labelledby="classroomTitle">
-      <div class="section-heading">
-        <p class="section-index">2</p>
-        <div>
-          <p class="eyebrow">課堂延伸</p>
+    <div class="jp-wave-sep wave-1-to-2" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#f2f8f2" d="M0,28 C360,0 1080,44 1440,12 L1440,44 L0,44 Z"/></svg>
+    </div>
+
+    <section id="classroom" class="jp-band bg-mint module-classroom" aria-labelledby="classroomTitle">
+      <div class="jp-inner">
+        <header class="jp-sec-head">
+          <p class="jp-step-eyebrow accent-amber">02・課堂延伸</p>
           <h2 id="classroomTitle">課堂互動測驗</h2>
-          <p>依照課程單元安排題組，讓學生在課堂中完成聽、說、讀的練習。</p>
+          <div class="jp-sec-bar bar-amber" aria-hidden="true"></div>
+          <p class="jp-sec-lead">依照課程單元安排題組，讓學生在課堂中完成聽、說、讀的練習。</p>
+          <span class="jp-sec-scope">涵蓋 學習階段 1～5（國小低年級～高中）</span>
+        </header>
+
+        <div class="jp-grid-2">
+          <article class="jp-wide-card lesson-card">
+            <div class="jp-wide-art">
+              <img src="./assets/area-classroom-quiz.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="jp-wide-copy">
+              <h3>單元快問快答</h3>
+              <p>聆聽語音，引導孩子說出正確應答，強化開口即戰力。</p>
+              <a class="jp-solid-btn btn-amber" href="./classroom.html">進入學習 <span aria-hidden="true">›</span></a>
+            </div>
+          </article>
+
+          <article class="jp-wide-card record-card">
+            <div class="jp-wide-art">
+              <img src="./assets/scenario-picture-book-reading.webp" alt="" aria-hidden="true">
+            </div>
+            <div class="jp-wide-copy">
+              <h3>繪本朗讀</h3>
+              <p>看著繪本課文朗讀，聽聽自己的聲音，再練一次。</p>
+              <a class="jp-solid-btn btn-amber" href="./reading.html">進入學習 <span aria-hidden="true">›</span></a>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="classroom-layout">
-        <article class="wide-card lesson-card">
-          <img class="wide-art" src="./assets/area-classroom-quiz.webp" alt="" aria-hidden="true">
-          <div>
-            <h3>單元快問快答</h3>
-            <p>聆聽語音，引導孩子說出正確應答，強化開口即戰力。</p>
-            <a class="start-learning-btn" href="./classroom.html">進入學習</a>
+    </section>
+
+    <div class="jp-wave-sep wave-2-to-3" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#f1f6fc" d="M0,12 C420,44 1020,0 1440,28 L1440,44 L0,44 Z"/></svg>
+    </div>
+
+    <section id="assessment" class="jp-band bg-sky module-assessment" aria-labelledby="assessmentTitle">
+      <div class="jp-inner">
+        <header class="jp-sec-head">
+          <p class="jp-step-eyebrow accent-blue">03・能力評測</p>
+          <h2 id="assessmentTitle">客語認證模擬評分</h2>
+          <div class="jp-sec-bar bar-blue" aria-hidden="true"></div>
+          <p class="jp-sec-lead">依據客語能力認證口說題型設計，模擬看圖表達、口語表達、複誦與朗讀流程，協助熟悉正式測驗節奏。</p>
+          <span class="jp-sec-scope">基礎級暨初級・中級暨中高級</span>
+        </header>
+
+        <article class="jp-pickup-box assessment-card-one">
+          <div class="jp-pickup-art">
+            <img src="./assets/test-card-learning.webp" alt="" aria-hidden="true">
           </div>
-        </article>
-        <article class="wide-card record-card">
-          <img class="wide-art" src="./assets/scenario-picture-book-reading.webp" alt="" aria-hidden="true">
-          <div>
-            <h3>繪本朗讀</h3>
-            <p>看著繪本課文朗讀，聽聽自己的聲音，再練一次。</p>
-            <a class="start-learning-btn" href="./reading.html">進入學習</a>
+          <div class="jp-pickup-copy">
+            <h3>分級測驗</h3>
+            <p>進入測驗後，請依題目提示在時間內開口作答。系統會錄下你的回答，整理辨識結果，並提供發音、流暢度與內容表現的回饋。</p>
+            <ul class="jp-feature-points">
+              <li>看圖表達</li>
+              <li>口語表達</li>
+              <li>複誦測驗</li>
+              <li>韻文與散文朗讀</li>
+            </ul>
+            <a class="jp-solid-btn btn-blue" href="./speaking-exam.html">進入測驗 <span aria-hidden="true">›</span></a>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="assessment" class="module-section module-assessment" aria-labelledby="assessmentTitle">
-      <div class="section-heading">
-        <p class="section-index">3</p>
-        <div>
-          <p class="eyebrow">能力評測</p>
-          <h2 id="assessmentTitle">客語認證模擬評分
-          </h2>
-          <p>依據客語能力認證口說題型設計，模擬看圖表達、口語表達、複誦與朗讀流程，協助熟悉正式測驗節奏。</p>
-        </div>
-      </div>
-      <div class="learning-grid">
-        <article class="learning-card assessment-card-one">
-          <img class="mini-art" src="./assets/test-card-learning.webp" alt="" aria-hidden="true">
-          <h3>分級測驗</h3>
-          <p>進入測驗後，請依題目提示在時間內開口作答。系統會錄下你的回答，整理辨識結果，並提供發音、流暢度與內容表現的回饋。</p>
-          <a class="start-learning-btn" href="./speaking-exam.html">進入測驗</a>
-        </article>
+    <div class="jp-wave-sep wave-3-to-4" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#fff9eb" d="M0,26 C480,0 960,44 1440,14 L1440,44 L0,44 Z"/></svg>
+    </div>
 
-      </div>
-    </section>
-
-    <section id="situations" class="module-section module-situations" aria-labelledby="situationsTitle">
-      <div class="section-heading">
-        <p class="section-index">4</p>
-        <div>
-          <p class="eyebrow">生活任務</p>
+    <section id="situations" class="jp-band bg-cream module-situations" aria-labelledby="situationsTitle">
+      <div class="jp-inner">
+        <header class="jp-sec-head">
+          <p class="jp-step-eyebrow accent-coral">04・生活任務</p>
           <h2 id="situationsTitle">情境應用</h2>
-          <p>走入孩子最熟悉的日常情境，從簡單會話到完整任務，讓客語自然融入生活。</p>
-        </div>
+          <div class="jp-sec-bar bar-coral" aria-hidden="true"></div>
+          <p class="jp-sec-lead">走入孩子最熟悉的日常情境，從簡單會話到完整任務，讓客語自然融入生活。</p>
+          <span class="jp-sec-scope">跨階段生活對話實戰</span>
+        </header>
+
+        <div class="jp-situations-layout" id="scenarioGrid"></div>
       </div>
-      <div class="scenario-grid" id="scenarioGrid"></div>
     </section>
+
+    <div class="jp-wave-sep wave-4-to-wish" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#fff2cf" d="M0,14 C440,42 1000,2 1440,26 L1440,44 L0,44 Z"/></svg>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <p>來上客實驗室</p>
-    <p>結合分級教材、課堂練習與生活應用，陪孩子循序漸進提升客語能力。</p>
-    <p><a class="site-footer-link" href="./privacy.html">隱私權說明</a></p>
+  <section class="wish-closing-section" aria-labelledby="wishClosingTitle">
+    <div class="wish-banner-card">
+      <div class="wish-banner-copy">
+        <p class="eyebrow">一起參與・打造下一個客語任務</p>
+        <h2 id="wishClosingTitle">還想玩什麼客語關卡？來許願或票選！</h2>
+        <p>匿名寫下想學的主題，或幫喜歡的遊戲類型投票。</p>
+        <p class="wish-banner-note">※ 收集的想法將由團隊評估整理，作為「來上客」未來新競賽活動的規劃參考。</p>
+        <a class="wish-banner-btn" href="./participation.html">
+          <span>前往許願池 / 票選遊戲</span>
+          <span class="wish-banner-btn-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+      <div class="wish-banner-visual">
+        <img class="wish-banner-art" src="./assets/participation-girl-megaphone-half.webp" alt="拿著大聲公邀請大家許願與票選的女孩插圖">
+      </div>
+    </div>
+  </section>
+
+  <div class="jp-wave-sep wave-wish-to-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 34" preserveAspectRatio="none"><path fill="#ffffff" d="M0,20 C480,0 960,34 1440,12 L1440,34 L0,34 Z"/></svg>
+  </div>
+
+  <footer class="jp-site-footer">
+    <div class="jp-footer-inner">
+      <div class="jp-footer-grid">
+        <div class="jp-footer-brand-col">
+          <a class="jp-footer-brand" href="#top" aria-label="回到來上客實驗室頂部">
+            <img class="jp-footer-logo" src="./assets/logo-speaking-book.svg?v=20261208" width="44" height="40" alt="" aria-hidden="true">
+            <span>來上客實驗室</span>
+          </a>
+          <p class="jp-footer-desc">「來上客－12 年國教客語文學習入口網站」延伸口說練習平台，陪孩子從詞彙、課堂互動一路練到生活對話。</p>
+          <ul class="jp-footer-contact">
+            <li>
+              <strong>聯絡信箱：</strong>
+              <a href="mailto:youthhakkaservice@gmail.com">youthhakkaservice@gmail.com</a>
+            </li>
+            <li>
+              <strong>聯絡電話：</strong>
+              <span><a href="tel:0285211105">02-8521-1105</a> 吳小姐</span>
+            </li>
+          </ul>
+        </div>
+
+        <nav class="jp-footer-nav" aria-label="頁尾網站導覽">
+          <div>
+            <h3 class="jp-footer-col-title">學習分區</h3>
+            <ul class="jp-footer-links">
+              <li><a href="#basic">01 基礎學習</a></li>
+              <li><a href="#classroom">02 課堂互動測驗</a></li>
+              <li><a href="#assessment">03 認證模擬評分</a></li>
+              <li><a href="#situations">04 情境應用</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="jp-footer-col-title">站內服務</h3>
+            <ul class="jp-footer-links">
+              <li><button class="jp-footer-link-btn" type="button" data-open-level-guide aria-haspopup="dialog" aria-controls="levelGuideModal">分級對照表</button></li>
+              <li><a href="./participation.html">許願池 / 票選遊戲</a></li>
+              <li><a href="./privacy.html">隱私權說明</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="jp-footer-site-col">
+          <h3 class="jp-footer-col-title">關聯網站</h3>
+          <a class="jp-main-site-card" href="https://12basic.hakka.gov.tw/?utm_source=laishangke_lab&utm_medium=footer&utm_campaign=index" target="_blank" rel="noopener noreferrer">
+            <span class="jp-site-kicker">12 年國教客語文學習入口網站</span>
+            <span class="jp-site-title">
+              <span>前往「來上客」本站</span>
+              <span class="jp-site-ext" aria-hidden="true">↗</span>
+            </span>
+            <p class="jp-site-desc">完整 1～12 年級六腔客語教材、課文音檔與自學資源，與本實驗室單元互相對應。</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="jp-footer-bottom">
+        <span>© 來上客實驗室</span>
+        <div class="jp-footer-bottom-links">
+          <a href="./privacy.html">隱私權說明</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-
-  <a class="participation-launcher" id="participationLauncher" href="./participation.html" aria-label="前往許願池與票選遊戲">
-    <img src="./assets/participation-girl-megaphone-avatar.png" alt="" aria-hidden="true">
-    <span>前往[許願池 / 票選遊戲]</span><i class="participation-launcher-dot" aria-hidden="true"></i>
+  <a class="back-to-top-btn" id="backToTopBtn" href="#top" aria-label="回到頁面頂部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+    <span>回頂部</span>
   </a>
 
-  <script src="./app.js?v=20261203-img"></script>
+  <div class="level-guide-backdrop" id="levelGuideModal" role="dialog" aria-modal="true" aria-labelledby="levelGuideTitle" hidden>
+    <article class="level-guide-board">
+      <header class="level-guide-head">
+        <div>
+          <h2 id="levelGuideTitle">來上客實驗室｜學習階段 1～5 分級對照表</h2>
+          <p>依 108 課綱學習階段（國小低年級～高中）與跨階段任務整理，點選單元名稱即可直接進入練習。</p>
+        </div>
+        <button class="level-guide-close" id="closeLevelGuideBtn" type="button" aria-label="關閉分級對照表">×</button>
+      </header>
+
+      <div class="level-guide-body">
+        <table class="level-guide-table">
+          <thead>
+            <tr>
+              <th>學習階段</th>
+              <th>模組分類</th>
+              <th>單元名稱</th>
+              <th>一句話看懂怎麼玩</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 學習階段 1 -->
+            <tr>
+              <td class="lg-stage-cell" rowspan="2">
+                <strong>學習階段 1</strong>
+                <span>國小 1–2 年級</span>
+                <small>詞彙啟蒙入門</small>
+              </td>
+              <td class="lg-module-cell" data-label="模組分類">口說詞彙卡</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./classroom-stage-1.html">客語互動場景</a></td>
+              <td data-label="怎麼玩">對應 1–2 年級（囥人尋、果子攤、注射），點繪本物件聽發音跟讀生詞</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr class="lg-group-end">
+              <td class="lg-module-cell" data-label="模組分類">單元快問快答</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./breakfast.html">我要吃早餐</a></td>
+              <td data-label="怎麼玩">對應 1 年上第 1 課，看早餐食物圖卡開口說出客語名稱與認拼音</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+
+            <!-- 學習階段 2 -->
+            <tr>
+              <td class="lg-stage-cell" rowspan="4">
+                <strong>學習階段 2</strong>
+                <span>國小 3–4 年級</span>
+                <small>聽辨與組詞</small>
+              </td>
+              <td class="lg-module-cell" data-label="模組分類">口說詞彙卡</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./field-trip.html">戶外教學趣</a></td>
+              <td data-label="怎麼玩">對應 3 年上第 1 課〈公廳〉，客庄實景聽示範跟讀詞語並即時辨識計分</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr>
+              <td class="lg-module-cell" data-label="模組分類">聽音辨字</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./basic-listening.html?stage=1">聽音辨字 1</a></td>
+              <td data-label="怎麼玩">對應 3 年級（基礎第一階），聽客語原音打華語，AI 即時比對客語正字</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr>
+              <td class="lg-module-cell" data-label="模組分類">聽音辨字</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./basic-listening.html?stage=2">聽音辨字 2</a></td>
+              <td data-label="怎麼玩">對應 4 年級（基礎第二階），進階聽音打字與詞彙正字對照練習</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr class="lg-group-end">
+              <td class="lg-module-cell" data-label="模組分類">單元快問快答</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./classroom-stage-2.html">字磚拼拼樂</a></td>
+              <td data-label="怎麼玩">對應 3–4 年級（正月半、灶下、禾埕等 5 課），聽音拼字磚再開口唸</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+
+            <!-- 學習階段 3 -->
+            <tr>
+              <td class="lg-stage-cell" rowspan="2">
+                <strong>學習階段 3</strong>
+                <span>國小 5–6 年級</span>
+                <small>拼音與組句</small>
+              </td>
+              <td class="lg-module-cell" data-label="模組分類">口說詞彙卡</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./classroom-stage-3.html">拼音磚</a></td>
+              <td data-label="怎麼玩">對應 5–6 年級（共 4 課），用聲韻調鍵盤拼客語拼音並口說複誦點亮燈籠</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr class="lg-group-end">
+              <td class="lg-module-cell" data-label="模組分類">單元快問快答</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./Vocabulary-High-1-v2.html">客庄廣播電台</a></td>
+              <td data-label="怎麼玩">對應 5 年上第 1 課，聽廣播找線索、用字磚組句再開口朗讀</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+
+            <!-- 學習階段 4 -->
+            <tr>
+              <td class="lg-stage-cell" rowspan="2">
+                <strong>學習階段 4</strong>
+                <span>國中 7–9 年級</span>
+                <small>課文與表達</small>
+              </td>
+              <td class="lg-module-cell" data-label="模組分類">口說詞彙卡</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./classroom-stage-4.html">課文朗誦</a></td>
+              <td data-label="怎麼玩">對應國中 7 年上（第 1～4 課），課文逐句朗讀評測、挑戰逐字命中率</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr class="lg-group-end">
+              <td class="lg-module-cell" data-label="模組分類">單元快問快答</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./networld/index.html">網路世界</a></td>
+              <td data-label="怎麼玩">對應國中 7 年上第 1 課，針對網路生活議題用客語表達看法、AI 評分講評</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+
+            <!-- 學習階段 5 -->
+            <tr class="lg-group-end">
+              <td class="lg-stage-cell">
+                <strong>學習階段 5</strong>
+                <span>高中 10–12 年級</span>
+                <small>走讀與敘述</small>
+              </td>
+              <td class="lg-module-cell" data-label="模組分類">單元快問快答</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./village-walk/index.html">巷口帶路</a></td>
+              <td data-label="怎麼玩">對應高中選修〈客莊客巷學客語〉，10 題客莊建築、工藝與走讀心得口說 AI 評分</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+
+            <!-- 跨階段：繪本、認證與生活任務 -->
+            <tr>
+              <td class="lg-stage-cell lg-stage-cross" rowspan="6">
+                <strong>跨階段適用</strong>
+                <span>繪本・認證・情境</span>
+                <small>依興趣與程度挑選</small>
+              </td>
+              <td class="lg-module-cell" data-label="模組分類">課堂互動測驗</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./reading.html">繪本朗讀</a></td>
+              <td data-label="怎麼玩">繪本〈𠊎中意讀書〉三段朗讀與錄音回聽（篇章 2、3 籌備中）</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr>
+              <td class="lg-module-cell" data-label="模組分類">能力評測</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./speaking-exam.html">分級測驗</a></td>
+              <td data-label="怎麼玩">涵蓋基礎級暨初級、中級暨中高級共 11 題，擬真倒數錄音 AI 評分</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr>
+              <td class="lg-module-cell" data-label="模組分類">生活任務</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./holiday.html">休假日</a></td>
+              <td data-label="怎麼玩">公園打籃球邀請、分享煩惱與看圖回答 3 步驟生活對話</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr>
+              <td class="lg-module-cell" data-label="模組分類">生活任務</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="./scene-game-1-2.html">你家在哪</a></td>
+              <td data-label="怎麼玩">放學後討論去誰家玩、聽問路並用客語回應完成前往任務</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr>
+              <td class="lg-module-cell" data-label="模組分類">生活任務</td>
+              <td data-label="單元名稱"><a class="lg-unit-link" href="https://speaking-scenarios-v2.vercel.app/chain-quest-prototype/" target="_blank" rel="noopener noreferrer">連鎖生活任務</a></td>
+              <td data-label="怎麼玩">動物園、美食點餐、校外教學打包、問路、健康中心、天氣穿搭 6 大多分支情境</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-ok">可遊玩</span></td>
+            </tr>
+            <tr class="lg-row-soon">
+              <td class="lg-module-cell" data-label="模組分類">基礎學習</td>
+              <td data-label="單元名稱"><span class="lg-unit-soon">口說生活短句</span></td>
+              <td data-label="怎麼玩">問候、吃飯、上課與日常活動短句口說銜接</td>
+              <td class="lg-status-cell" data-label="狀態"><span class="lg-status-soon">即將推出</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="level-guide-foot">
+        <span>※ 腔調目前以四縣腔為主，其餘腔調陸續建置中。</span>
+        <button class="level-guide-foot-close" type="button" data-close-level-guide>返回首頁瀏覽</button>
+      </footer>
+    </article>
+  </div>
+
+  <script src="./app.js?v=20261208-jp3"></script>
 </body>
 
 </html>

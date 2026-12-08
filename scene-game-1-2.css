@@ -1978,4 +1978,175 @@ body.debug-mode .page-shell {
   100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
 
+/* ===== 日系教育無框外殼美化（不更動 .game-frame 內遊戲座標與互動） ===== */
+body {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.97) 0%, rgba(243, 249, 241, 0.98) 100%),
+    radial-gradient(circle, rgba(24, 52, 74, 0.06) 1px, transparent 1.4px) 0 0 / 18px 18px;
+  background-size: auto, 18px 18px;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  border-radius: 0 0 58% 42%;
+  background: rgba(255, 224, 113, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1140px, calc(100vw - 32px));
+  padding: 20px 0 42px;
+}
+
+.lesson-header {
+  gap: 14px 18px;
+  margin-bottom: 18px;
+  padding-top: 4px;
+}
+
+.lesson-header h1 {
+  color: #1d2f5f;
+  font-family: "GenSekiGothic2TW", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
+}
+
+.back-link {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: #1d2f5f;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(34, 53, 77, 0.08);
+  font-size: 14px;
+  gap: 6px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.back-link::before {
+  content: "←";
+  color: #2f946f;
+  font-weight: 900;
+}
+
+.back-link:hover {
+  background: #ffffff;
+  color: #2f946f;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(34, 53, 77, 0.11);
+}
+
+.ghost-button,
+.mode-toggle {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d2f5f;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(34, 53, 77, 0.06);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ghost-button:hover,
+.mode-toggle:hover {
+  background: #ffffff;
+  color: #2f946f;
+  transform: translateY(-1px);
+}
+
+.stage-tabs {
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 24px rgba(34, 53, 77, 0.06);
+}
+
+.stage-tab {
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #546672;
+  font-size: 14.5px;
+  font-weight: 900;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.stage-tab:hover:not([aria-selected="true"]) {
+  background: #f2f7f3;
+  color: #1d6b4e;
+}
+
+.stage-tab[aria-selected="true"] {
+  background: #2f946f;
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 6px 16px rgba(47, 148, 111, 0.25);
+}
+
+.game-frame {
+  border: 6px solid #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(34, 53, 77, 0.12);
+}
+
+.control-strip {
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 6px 20px rgba(34, 53, 77, 0.05);
+  gap: 10px 24px;
+}
+
+.control-strip label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #546672;
+}
+
+.control-strip input[type="range"] {
+  accent-color: #2f946f;
+}
+
+@media (max-width: 760px) {
+  .stage-tabs {
+    border-radius: 18px;
+    padding: 6px;
+  }
+
+  .stage-tab {
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .game-frame {
+    border-width: 4px;
+    border-radius: 16px;
+  }
+
+  .control-strip {
+    border-radius: 18px;
+    padding: 12px 16px;
+  }
+}
+
 
