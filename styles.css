@@ -3612,3 +3612,46 @@ body.level-guide-open {
 
 /* 首頁：主視覺和藤蔓故意往外推，寬度 1000～1100 時會超出右邊產生橫向捲動；整頁裁掉橫向溢出（clip 不影響 sticky 導覽列） */
 html, body { overflow-x: clip; }
+
+/* 首頁手機版：卡片改左右滑動輪播（露出下一張的邊，提示可以滑），縮短頁面長度 */
+@media (max-width: 760px) {
+  .jp-grid-3,
+  .jp-grid-2,
+  .jp-situations-layout {
+    display: flex !important;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    margin: 0 -16px;
+    padding: 4px 16px 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    align-items: stretch;
+  }
+  .jp-grid-3::-webkit-scrollbar,
+  .jp-grid-2::-webkit-scrollbar,
+  .jp-situations-layout::-webkit-scrollbar { display: none; }
+  .jp-situations-layout .jp-scene-stack { display: contents; }
+  .jp-grid-3 > *,
+  .jp-grid-2 > *,
+  .jp-situations-layout > a,
+  .jp-situations-layout .jp-scene-stack > * {
+    flex: 0 0 84%;
+    width: auto;
+    min-width: 0;
+    margin: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  /* 輪播圓點 */
+  .jp-dots { display: flex; justify-content: center; gap: 7px; margin: 10px 0 0; }
+  .jp-dots button {
+    width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px;
+    background: rgba(32, 52, 103, .22); cursor: pointer;
+    transition: width .2s ease, background-color .2s ease;
+  }
+  .jp-dots button[aria-current="true"] { width: 22px; background: #2f946f; }
+}
+@media (min-width: 761px) { .jp-dots { display: none; } }

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=20261209-rwd2">
+  <link rel="stylesheet" href="./styles.css?v=20261209-carousel1">
   <script src="./speech-api-config.js?v=20261201"></script>
 <style>
 .brand .brand-book-logo{display:block;width:54px;height:50px;object-fit:contain;flex-shrink:0}.top-nav .brand{gap:12px}@media(max-width:760px){.brand .brand-book-logo{width:45px;height:40px}.top-nav .brand{gap:10px}}
@@ -562,6 +562,38 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:84px;borde
   </div>
 
   <script src="./app.js?v=20261208-jp3"></script>
+  <script>
+  /* 手機版卡片輪播：每組卡片下方加圓點，滑動時跟著亮，點圓點跳到那張 */
+  (function () {
+    document.querySelectorAll(".jp-grid-3, .jp-grid-2, .jp-situations-layout").forEach(function (track) {
+      var cards = [].slice.call(track.querySelectorAll(":scope > a, :scope > article, :scope > div:not(.jp-scene-stack), .jp-scene-stack > *"));
+      if (cards.length < 2) return;
+      var dots = document.createElement("div");
+      dots.className = "jp-dots";
+      dots.setAttribute("aria-hidden", "true");
+      cards.forEach(function (card, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.tabIndex = -1;
+        b.addEventListener("click", function () { track.scrollTo({ left: card.offsetLeft - track.offsetLeft - 16, behavior: "smooth" }); });
+        dots.appendChild(b);
+      });
+      track.insertAdjacentElement("afterend", dots);
+      function update() {
+        var x = track.scrollLeft, best = 0, bestD = Infinity;
+        cards.forEach(function (card, i) {
+          var d = Math.abs(card.offsetLeft - track.offsetLeft - 16 - x);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        /* 滑到最右邊時，最後一張卡片沒辦法貼齊左側，直接算最後一張 */
+        if (x >= track.scrollWidth - track.clientWidth - 4) best = cards.length - 1;
+        [].forEach.call(dots.children, function (b, i) { b.setAttribute("aria-current", i === best ? "true" : "false"); });
+      }
+      track.addEventListener("scroll", update, { passive: true });
+      update();
+    });
+  })();
+  </script>
 </body>
 
 </html>
