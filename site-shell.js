@@ -29,7 +29,7 @@
     "field-trip.html": ["basic", VOCAB, "戶外教學趣"],
     "classroom-stage-3.html": ["basic", VOCAB, "拼音磚"],
     "classroom-stage-4.html": ["basic", VOCAB, "課文朗誦"],
-    "basic-listening.html": ["basic", LISTEN, stage ? "聽音辨字 " + stage : "客字磚"],
+    "basic-listening.html": ["basic", LISTEN, ({ 1: "聽音辨字 1", 2: "聽音辨字 2" })[stage] || "聽音辨字"],
     "breakfast.html": ["classroom", QUIZ, "我要吃早餐"],
     "classroom-stage-2.html": ["classroom", QUIZ, "字磚拼拼樂"],
     "Vocabulary-High-1-v2.html": ["classroom", QUIZ, "客庄廣播電台"],

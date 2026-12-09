@@ -127,3 +127,8 @@ html[data-shell-page="chain-quest-prototype"] :is(.app-container, .dev-dock-side
 html:is([data-shell-page="village-walk"], [data-shell-page="networld"]) .audio-panel { top: calc(var(--site-shell-h) + 10px); }
 /* 客字磚：右上角背景音樂鈕移到頁首下方 */
 html[data-shell-page="basic-listening"] .bgm { top: calc(var(--site-shell-h) + 10px); }
+/* 客字磚：頁名已在頁首，拿掉原本深色頂列的標題（開發者模式開關照常顯示） */
+html[data-shell-page="basic-listening"] .top-nav-bar .nav-title { display: none; }
+html[data-shell-page="basic-listening"] .top-nav-bar { padding: 0 18px; background: none; border-bottom: 0; backdrop-filter: none; min-height: 0; justify-content: flex-start; }
+/* 客字磚：頁名已在頁首，拿掉大標「客 字 磚」 */
+html[data-shell-page="basic-listening"] .wrap > header > h1 { display: none; }
