@@ -145,3 +145,30 @@ html[data-shell-page="classroom-stage-4"] .crest {
 }
 /* 頂列只剩標題的頁面，整列收起 */
 html:is([data-shell-page="Vocabulary"], [data-shell-page="listening-practice"], [data-shell-page="classroom"], [data-shell-page="reading"]) .game-topbar { padding: 0; min-height: 0; gap: 0; }
+
+/* ---- 頁尾：許願池 / 票選遊戲 ---- */
+:root { --site-foot-h: 56px; }
+html body .site-foot {
+  position: relative; z-index: 40; box-sizing: border-box;
+  width: 100%; min-height: var(--site-foot-h); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px 16px; margin: 0; clear: both; text-align: center;
+}
+html body .site-foot-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 0 18px; border-radius: 999px;
+  background: #ffe58a; color: #203467; text-decoration: none;
+  font-size: 15px; font-weight: 900; line-height: 1;
+  box-shadow: 0 4px 14px rgba(34, 53, 77, .12);
+  transition: transform .16s ease, background-color .16s ease;
+}
+html body .site-foot-link span { color: #8a5c14; font-size: 20px; line-height: 1; }
+html body .site-foot-link:hover { background: #ffd95c; transform: translateY(-1px); }
+@media (max-width: 600px) {
+  :root { --site-foot-h: 50px; }
+  html body .site-foot-link { font-size: 14px; min-height: 32px; padding: 0 15px; }
+}
+/* 滿版遊戲：頁尾也要扣掉高度 */
+html.has-site-foot[data-shell-page="village-walk"] #game { --vh: calc(100dvh - var(--site-shell-h) - var(--site-foot-h)); }
+/* 網路世界、巷口帶路：右下角固定的課程連結移到頁尾上方 */
+html.has-site-foot:is([data-shell-page="village-walk"], [data-shell-page="networld"]) .lsk-top[style], html.has-site-foot:is([data-shell-page="village-walk"], [data-shell-page="networld"]) #lskTop { bottom: calc(var(--site-foot-h) + 6px) !important; }

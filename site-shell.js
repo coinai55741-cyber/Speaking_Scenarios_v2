@@ -68,6 +68,14 @@
   document.documentElement.classList.add("has-site-shell");
   document.documentElement.setAttribute("data-shell-page", path.replace(/\.html$/, "").replace(/\/$/, "").replace(/[^\w-]/g, "-"));
 
+  // 遊戲頁最下方：許願池 / 票選遊戲（一起參與、隱私權說明本身不加）
+  if (path !== "participation.html" && path !== "privacy.html") {
+    var foot = '<div class="site-foot"><a class="site-foot-link" href="/participation.html">許願池 / 票選遊戲<span aria-hidden="true">›</span></a></div>';
+    var addFoot = function () { if (!document.querySelector(".site-foot")) document.body.insertAdjacentHTML("beforeend", foot); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFoot); else addFoot();
+    document.documentElement.classList.add("has-site-foot");
+  }
+
   var st = document.createElement("style");
   st.textContent = "html.has-site-shell :is(" + HIDE + "){display:none!important}";
   document.head.appendChild(st);
