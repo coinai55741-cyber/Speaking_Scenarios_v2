@@ -1066,7 +1066,8 @@ h1 {
 }
 
 .art-home {
-  object-position: center 42%;
+  /* 首頁卡片用裁好的圖（已去掉下方留白），置中就好 */
+  object-position: center;
 }
 
 .art-day .person-a {

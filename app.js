@@ -47,7 +47,7 @@ const scenarios = [
     title: "你家在哪",
     subtitle: "放學問路・互動任務",
     artClass: "art-home",
-    image: "./assets/scene-game-1-2/intro-school-friends.webp",
+    image: "./assets/scene-game-1-2/intro-school-friends-card.webp",
     description: "放學後大家討論要去誰家玩，聽一聽、問一問，完成任務吧！",
     ctaLabel: "開始任務",
     flow: [
