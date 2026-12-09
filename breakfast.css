@@ -1269,3 +1269,11 @@ body.screen-complete .mode-toggle {
 .breakfast-scene .table-foods img {width:45%;height:100%;max-height:none;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 8px 8px rgba(91,67,35,.12));}
 .breakfast-scene .table-foods img:only-child {width:65%;}
 #choiceGrid[hidden] {display:none !important;}
+
+/* 手機版情境圖（4:3，對話框完整）：題目文字對齊圖中對話框，桌上食物對齊男孩 */
+.breakfast-scene picture { display: contents; }
+@media (max-width: 760px) {
+  .breakfast-scene { min-height: 0; aspect-ratio: 4 / 3; }
+  .scene-question { left: 2.1%; top: 4.1%; width: 31.7%; min-height: 0; height: 29.3%; padding: 0 0 2%; white-space: nowrap; font-size: clamp(13px, 4.1vw, 24px); }
+  .table-foods { left: 58%; }
+}

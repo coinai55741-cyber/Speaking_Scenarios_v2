@@ -1221,7 +1221,10 @@ function renderSceneStage(question, selectedChoice = null) {
   const pictures = targetFoods.map(food => `<img src="${food.image}" alt="${food.alt}">`).join("");
   els.imageStage.innerHTML = `
     <div class="breakfast-scene">
-      <img class="scene-bg" src="./assets/lesson-1-breakfast-game-scene.webp?v=20260909-table" alt="早餐廚房與桌面">
+      <picture>
+        <source media="(max-width: 760px)" srcset="./assets/lesson-1-breakfast-game-scene-mobile.webp?v=20261209">
+        <img class="scene-bg" src="./assets/lesson-1-breakfast-game-scene.webp?v=20260909-table" alt="早餐廚房與桌面">
+      </picture>
       <div class="scene-question hakka-font" lang="hak">${question.title}</div>
       <div class="table-foods" aria-label="看圖說出食物名稱">${pictures}</div>
     </div>`;
