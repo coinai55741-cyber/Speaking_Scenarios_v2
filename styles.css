@@ -3538,3 +3538,21 @@ body.level-guide-open {
     padding: 36px 0 26px;
   }
 }
+
+/* 首頁許願池頭像：放大縮小吸引注意，紅點同步閃一下 */
+.nav-wish-avatar { animation: wishPulse 1.8s ease-in-out infinite; transform-origin: center; }
+.nav-wish-dot { animation: wishDot 1.8s ease-in-out infinite; }
+.nav-wish-link:hover .nav-wish-avatar,
+.nav-wish-link:focus-visible .nav-wish-avatar { animation-play-state: paused; }
+@keyframes wishPulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  60% { transform: scale(1.1); }
+}
+@keyframes wishDot {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 59, 53, .5); }
+  45% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(236, 59, 53, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-wish-avatar, .nav-wish-dot { animation: none; }
+}
