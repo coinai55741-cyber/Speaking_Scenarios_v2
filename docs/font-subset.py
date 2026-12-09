@@ -1,5 +1,5 @@
 # 重新產生 GenSeki 子集字型（新增罕用字後若顯示成其他字型時執行）
-# 需求：pip install fonttools brotli；原始 OTF 不在 repo 內，需另外取得放到 assets/fonts/
+# 需求：pip install fonttools brotli；原始字型用本機安裝的 GenSekiGothic2-R/B.ttc（%LOCALAPPDATA%\Microsoft\Windows\Fonts，--font-number=0 是 TW 版）
 # 用法（在 demo_v2 目錄）：
 #   python docs/font-subset.py . chars.txt
 #   python -m fontTools.subset assets/fonts/GenSekiGothic2TW-R.otf --text-file=chars.txt --flavor=woff2 --layout-features="*" --output-file=assets/fonts/GenSekiGothic2TW-R-subset.woff2

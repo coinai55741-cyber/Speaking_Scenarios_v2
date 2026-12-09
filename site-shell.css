@@ -1,0 +1,129 @@
+/* 共用頁首與字型（搭配 /site-shell.js）
+   字型：全站統一源石黑體 TW（有收客語用字），缺字再用客家宋體、Noto Sans TC。 */
+@font-face {
+  font-family: "GenSekiGothic2TW";
+  src: url("/assets/fonts/GenSekiGothic2TW-R-subset.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GenSekiGothic2TW";
+  src: url("/assets/fonts/GenSekiGothic2TW-B-subset.woff2") format("woff2");
+  font-weight: 600 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HAKKAsong";
+  src: url("/assets/fonts/HakkaSong-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --site-font: "GenSekiGothic2TW", "HAKKAsong", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --site-shell-h: 52px;
+}
+html.site-font body,
+html.site-font body *:not(.site-keep-font) {
+  font-family: var(--site-font) !important;
+}
+
+/* 選擇器前加 html body，避免被各頁原本的 a/li/ol/div 樣式蓋過 */
+html body .site-shell {
+  position: relative;
+  z-index: 50;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--site-shell-h);
+  min-height: var(--site-shell-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  margin: 0;
+  background: #ffe58a;
+  border-radius: 0 0 40% 4%;
+  color: #203467;
+  line-height: 1.2;
+  text-align: left;
+  font-size: 16px;
+}
+html body .site-shell * { box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; position: static; transform: none; float: none; width: auto; height: auto; min-width: 0; max-width: none; min-height: 0; text-transform: none; letter-spacing: normal; opacity: 1; line-height: 1.2; }
+html body .site-shell a { text-decoration: none; }
+html body .site-shell-brand {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  color: #15334a; font-size: 17px; font-weight: 900; white-space: nowrap;
+}
+html body .site-shell-brand img { width: 34px; height: 34px; display: block; }
+html body .site-shell-crumbs { min-width: 0; flex: 1; }
+html body .site-shell-crumbs ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: 0; min-width: 0; overflow: hidden;
+}
+html body .site-shell-crumbs li { display: flex; align-items: center; white-space: nowrap; min-width: 0; margin: 0; padding: 0; }
+html body .site-shell-crumbs li::before {
+  content: "/"; color: #8b8058; font-size: 20px; margin: 0 12px; font-weight: 400;
+}
+html body .site-shell-crumbs a { color: #4d5f74; font-size: 15px; font-weight: 700; }
+html body .site-shell-crumbs a:hover { color: #2f946f; text-decoration: underline; text-underline-offset: 3px; }
+html body .site-shell-crumbs [aria-current] span {
+  color: #203467; font-size: 20px; font-weight: 900; letter-spacing: .02em;
+  overflow: hidden; text-overflow: ellipsis;
+}
+html body .site-shell-back {
+  flex-shrink: 0; margin-left: auto;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 34px; padding: 0 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); color: #1d2f5f;
+  font-size: 13px; font-weight: 900;
+  box-shadow: 0 6px 18px rgba(34, 53, 77, .08);
+  transition: transform .16s ease, box-shadow .16s ease, color .16s ease;
+}
+html body .site-shell-back span { color: #2f946f; font-size: 18px; line-height: 1; }
+html body .site-shell-back:hover { background: #fff; color: #2f946f; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(34, 53, 77, .11); }
+
+@media (max-width: 760px) {
+  /* 中間層收起，只留學習區與本頁 */
+  html body .site-shell-crumbs li:not(:first-child):not([aria-current]) { display: none; }
+}
+@media (max-width: 600px) {
+  :root { --site-shell-h: 46px; }
+  html body .site-shell { gap: 6px; padding: 0 10px 0 12px; }
+  html body .site-shell-brand { font-size: 12px; gap: 4px; }
+  html body .site-shell-brand img { width: 24px; height: 24px; }
+  html body .site-shell-crumbs li:not([aria-current]) { display: none; }
+  html body .site-shell-crumbs li::before { font-size: 14px; margin: 0 6px; }
+  html body .site-shell-crumbs [aria-current] span { font-size: 14px; }
+  html body .site-shell-back { min-height: 30px; padding: 0 12px; font-size: 12px; gap: 5px; }
+}
+@media (max-width: 360px) {
+  html body .site-shell-brand span { display: none; }
+}
+
+/* ---- 個別頁面：原本把 body 當置中容器或滿版的頁面，讓頁首固定在最上方 ---- */
+/* 戶外教學趣：body 是 grid 置中 */
+html[data-shell-page="field-trip"] body { display: block; padding: 0; }
+html[data-shell-page="field-trip"] body > .shell { margin: 12px auto; }
+/* 客庄廣播電台：body 是 flex 置中 */
+html[data-shell-page="Vocabulary-High-1-v2"] body { flex-direction: column; justify-content: flex-start; padding: 0 0 15px; }
+html[data-shell-page="Vocabulary-High-1-v2"] body > .frame { margin: auto; padding: 15px 15px 0; }
+/* 巷口帶路：16:9 滿版遊戲，扣掉頁首高度 */
+html[data-shell-page="village-walk"] body { flex-direction: column; justify-content: flex-start; height: 100vh; height: 100dvh; }
+html[data-shell-page="village-walk"] #game {
+  --vh: calc(100dvh - var(--site-shell-h));
+  width: min(100vw, calc(var(--vh) * 16 / 9));
+  height: min(var(--vh), calc(100vw * 9 / 16));
+  margin: auto;
+}
+/* 情境式口說任務：100vh 滿版，扣掉頁首高度 */
+html[data-shell-page="chain-quest-prototype"] body { display: flex; flex-direction: column; }
+html[data-shell-page="chain-quest-prototype"] .layout-shell { height: auto; flex: 1; min-height: 0; }
+html[data-shell-page="chain-quest-prototype"] :is(.app-container, .dev-dock-sidebar) { height: auto; max-height: 100%; }
+/* 網路世界、巷口帶路：右上角音量面板移到頁首下方 */
+html:is([data-shell-page="village-walk"], [data-shell-page="networld"]) .audio-panel { top: calc(var(--site-shell-h) + 10px); }
+/* 客字磚：右上角背景音樂鈕移到頁首下方 */
+html[data-shell-page="basic-listening"] .bgm { top: calc(var(--site-shell-h) + 10px); }
