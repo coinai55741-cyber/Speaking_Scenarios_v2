@@ -71,7 +71,7 @@
   // 遊戲頁最下方：許願池 / 票選遊戲（一起參與、隱私權說明本身不加）
   if (path !== "participation.html" && path !== "privacy.html") {
     var foot = '<div class="site-foot"><a class="site-foot-link" href="/participation.html" aria-label="前往許願池與票選遊戲">' +
-      '<span class="site-foot-avatar" aria-hidden="true"><img src="/assets/participation-girl-megaphone-avatar.png" alt="" width="40" height="40"><i></i></span>' +
+      '<span class="site-foot-avatar" aria-hidden="true"><img src="/assets/participation-girl-megaphone-avatar-96.webp" alt="" width="40" height="40"><i></i></span>' +
       '<span class="site-foot-label">許願池 / 票選遊戲</span><span class="site-foot-arrow" aria-hidden="true">›</span></a></div>';
     var addFoot = function () { if (!document.querySelector(".site-foot")) document.body.insertAdjacentHTML("beforeend", foot); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFoot); else addFoot();
