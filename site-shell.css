@@ -147,26 +147,43 @@ html[data-shell-page="classroom-stage-4"] .crest {
 html:is([data-shell-page="Vocabulary"], [data-shell-page="listening-practice"], [data-shell-page="classroom"], [data-shell-page="reading"]) .game-topbar { padding: 0; min-height: 0; gap: 0; }
 
 /* ---- 頁尾：許願池 / 票選遊戲 ---- */
-:root { --site-foot-h: 56px; }
+:root { --site-foot-h: 64px; }
 html body .site-foot {
   position: relative; z-index: 40; box-sizing: border-box;
   width: 100%; min-height: var(--site-foot-h); flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
   padding: 10px 16px; margin: 0; clear: both; text-align: center;
 }
+/* 跟首頁「許願池 / 票選遊戲」入口同款：頭像＋紅點、螢光筆底線、咖啡色箭頭；外加米白膠囊，深色頁面也看得清楚 */
 html body .site-foot-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 36px; padding: 0 18px; border-radius: 999px;
-  background: #ffe58a; color: #203467; text-decoration: none;
-  font-size: 15px; font-weight: 900; line-height: 1;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 5px 18px 5px 6px; border-radius: 999px;
+  background: rgba(255, 250, 235, .96); border: 1px solid #efe3bd;
+  color: #1d2f5f; text-decoration: none;
+  font-size: 17px; font-weight: 900; line-height: 1.2; white-space: nowrap;
   box-shadow: 0 4px 14px rgba(34, 53, 77, .12);
-  transition: transform .16s ease, background-color .16s ease;
+  transition: transform .14s ease, color .14s ease;
 }
-html body .site-foot-link span { color: #8a5c14; font-size: 20px; line-height: 1; }
-html body .site-foot-link:hover { background: #ffd95c; transform: translateY(-1px); }
+html body .site-foot-link:hover { color: #1d6b4e; transform: translateX(2px); }
+html body .site-foot-link:focus-visible { outline: 3px solid #2f946f; outline-offset: 3px; }
+html body .site-foot-avatar { position: relative; display: block; width: 40px; height: 40px; flex-shrink: 0; animation: siteFootPulse 1.8s ease-in-out infinite; }
+html body .site-foot-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 0; box-shadow: none; }
+html body .site-foot-avatar i { position: absolute; right: 0; top: 0; width: 10px; height: 10px; border: 2px solid #fffaf0; border-radius: 50%; background: #ec3b35; }
+html body .site-foot-label { position: relative; z-index: 1; display: inline-block; padding: 0 4px; }
+html body .site-foot-label::before {
+  content: ""; position: absolute; left: -2px; right: -2px; bottom: 1px; height: 48%; z-index: -1;
+  border-radius: 4px 6px 4px 5px; background: #ffe159; transform: rotate(-.6deg);
+}
+html body .site-foot-arrow { color: #8a5c14; font-size: 24px; line-height: 1; }
+html body .site-foot-link:hover .site-foot-avatar { animation-play-state: paused; }
+@keyframes siteFootPulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.14); } 60% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { html body .site-foot-avatar { animation: none; } }
 @media (max-width: 600px) {
-  :root { --site-foot-h: 50px; }
-  html body .site-foot-link { font-size: 14px; min-height: 32px; padding: 0 15px; }
+  :root { --site-foot-h: 54px; }
+  html body .site-foot { padding: 6px 12px; }
+  html body .site-foot-link { font-size: 15px; gap: 8px; padding: 4px 14px 4px 5px; }
+  html body .site-foot-avatar { width: 34px; height: 34px; }
+  html body .site-foot-arrow { font-size: 21px; }
 }
 /* 滿版遊戲：頁尾也要扣掉高度 */
 html.has-site-foot[data-shell-page="village-walk"] #game { --vh: calc(100dvh - var(--site-shell-h) - var(--site-foot-h)); }
