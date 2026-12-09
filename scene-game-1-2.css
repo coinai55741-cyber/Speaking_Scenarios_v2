@@ -2150,3 +2150,46 @@ body::before {
 }
 
 
+
+/* =====================================================================
+   手機版（≤ 760px）
+   ===================================================================== */
+@media (max-width: 760px) {
+  /* 情境介紹／教學：人名標籤會蓋住對話框，手機不顯示；說話的人看對話框上的大頭貼 */
+  .characters-layer .name-marker { display: none; }
+  /* 對話框背景霧面模糊，文字更清楚 */
+  .galgame-panel {
+    background: rgba(255, 253, 247, 0.8) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 任務遊戲：遊戲框跟著內容長高，任務說明、朋友名單、操作區由上往下排，不再被切掉 */
+  .game-frame:has(.mission-layout) { height: auto; }
+  .game-frame:has(.mission-layout) .stage-view { position: relative; height: auto; display: block; }
+  .mission-layout .mission-top {
+    background: rgba(255, 253, 247, 0.86);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .mission-layout .mission-people-panel {
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mission-layout .person-card {
+    min-height: 0;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .mission-layout .person-face { grid-row: 1; grid-column: 1; }
+  .mission-layout .person-card strong { grid-row: 1; grid-column: 2; font-size: 15px; white-space: nowrap; }
+  .mission-layout .person-card .person-transport,
+  .mission-layout .person-card .transport-slot { grid-row: 1; grid-column: 3; justify-self: end; }
+}
