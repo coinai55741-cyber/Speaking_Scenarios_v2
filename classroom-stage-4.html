@@ -716,7 +716,9 @@ header em{color:#7c5b3d !important;opacity:.88 !important;font-weight:700;letter
 <style id="home-theme">
 /* 首頁風格：米白底、深藍字、綠色主按鈕、白卡細框（只改外觀，不動錄音與判定流程） */
 html body{color:#203467;background:linear-gradient(180deg,rgba(255,250,235,.95),rgba(242,250,231,.96)) !important;background-attachment:fixed !important;}
-html body .wrap{max-width:760px !important;margin:18px auto 36px !important;padding:22px 24px 30px !important;border-radius:24px !important;background:#fff !important;border:1px solid #e3e6d8 !important;box-shadow:0 10px 30px rgba(34,53,77,.06) !important;backdrop-filter:none !important;}
+html body .wrap{max-width:760px !important;margin:0 auto 36px !important;padding:18px 16px 30px !important;border-radius:0 !important;background:none !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;}
+/* 拿掉階段說明文字與燈籠進度列 */
+html body .wrap > header,html body .lant{display:none !important;}
 html body header em{color:#647784 !important;opacity:1 !important;font-weight:700 !important;letter-spacing:.06em !important;margin-top:0 !important;}
 html body .lant{background:#f6f8ef !important;border-radius:14px !important;}
 html body .lg .body{fill:#fff !important;stroke:#b8cebe !important;}
@@ -763,7 +765,7 @@ html body .row button:hover,html body #skip:hover{background:#edf5ed !important;
 html body .row button.go,html body #next{background:#2f946f !important;border:1px solid #2f946f !important;color:#fff !important;box-shadow:none !important;text-shadow:none !important;}
 html body .row button.go:hover,html body #next:hover{background:#277e5f !important;}
 html body .row button:disabled{opacity:.45 !important;}
-@media (max-width:600px){html body .wrap{margin:10px 8px 24px !important;padding:16px 12px 24px !important;border-radius:18px !important;}}
+@media (max-width:600px){html body .wrap{margin:0 auto 24px !important;padding:12px 12px 24px !important;}}
 </style>
 </head>
 <body><script src="/site-shell.js?v=20261209-shell4"></script>
