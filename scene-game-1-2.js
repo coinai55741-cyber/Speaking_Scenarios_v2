@@ -765,7 +765,7 @@ function bindMissionEvents(stage, mission) {
       const askedName = state.selectedPerson;
       renderMission(stage);
       // 先播答對音效，播完才接朋友的回答，免得音效被語音蓋過
-      playCorrectAudio(() => {
+      playCorrectAudio(8, () => {
         if (state.askedPerson !== askedName) return;
         playAudio(audioUrl(mission.responseAudio[askedName]), () => {
           if (state.askedPerson !== askedName) return;
@@ -822,9 +822,9 @@ function bindMissionEvents(stage, mission) {
           state.mission1OkPlayed = true;
           window.track && window.track("lesson_complete", { lesson: stage, correct: state.completedMission1.length, total: Object.keys(mission.transportByPerson).length });
           // 答對音效播完再接任務完成音效
-          playCorrectAudio(playMissionOkAudio);
+          playCorrectAudio(9, playMissionOkAudio);
         } else {
-          playCorrectAudio();
+          playCorrectAudio(9);
         }
         state.transportResult = `${targetPerson}：${transport}`;
         state.selectedCommand = "";
@@ -1319,23 +1319,24 @@ function stopCallAudio() {
 function playPickPhoneAudio() {
   playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_pickphone.mp3`);
 }
-// 跟其他遊戲頁同一組：答對一題 S2_m1_next，整段完成 S2_m1_correct
-function playCorrectAudio(onEnded) {
-  playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_next.mp3`, onEnded, true);
+// 答對音效：問句唸對 008、交通方式選對 009（原本的音效）；onEnded 等音效播完才接下一步
+function playCorrectAudio(index, onEnded) {
+  playLocalAudio(`${BGM_ROOT}/${String(index).padStart(3, "0")}.mp3`, onEnded, true, 2);
 }
 function playMissionOkAudio() {
-  playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_correct.mp3`);
+  playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_ok.mp3`, null, false, 2);
 }
 function playWrongAudio() {
   playLocalAudio(WRONG_SENTENCE_AUDIO);
 }
 
-function playLocalAudio(src, onEnded, mustContinue) {
+// boost：答對、完成音效以效果音量的 2 倍播放（最大 100%），效果音量預設 40% 時約跟語音一樣大聲
+function playLocalAudio(src, onEnded, mustContinue, boost = 1) {
   if (!src) return;
   if (state.se) state.se.pause();
   const se = new Audio(src);
   state.se = se;
-  se.volume = Number(document.querySelector("#seVolume").value) / 100;
+  se.volume = Math.min(1, Number(document.querySelector("#seVolume").value) / 100 * boost);
   if (onEnded) {
     // mustContinue：音效被擋或載入失敗時，後面的流程（朋友回答、完成音效）照樣接下去
     let called = false;
