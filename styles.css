@@ -2338,7 +2338,6 @@ body.level-guide-open {
 
 .level-guide-table thead th:last-child {
   border-right: 0;
-  text-align: center;
 }
 
 .level-guide-table tbody td {
@@ -2351,8 +2350,6 @@ body.level-guide-open {
 
 .level-guide-table tbody td:last-child {
   border-right: 0;
-  text-align: center;
-  white-space: nowrap;
 }
 
 .level-guide-table tbody tr.lg-group-end td {
@@ -3555,4 +3552,60 @@ body.level-guide-open {
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-wish-avatar, .nav-wish-dot { animation: none; }
+}
+
+/* 分級對照表：拿掉狀態欄後，「即將推出」改成單元名稱旁的小標籤 */
+.lg-soon-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f3efe4;
+  color: #8a7a5c;
+  font-size: 11.5px;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+
+/* 分級對照表（手機直式卡片）：每個模組一張獨立卡片，卡片內不畫橫線，階段名稱當卡片上方的小標題 */
+@media (max-width: 760px) {
+  .level-guide-table tbody tr,
+  .level-guide-table tbody tr:has(.lg-stage-cell),
+  .level-guide-table tbody tr.lg-group-end,
+  .level-guide-table tbody tr:last-child {
+    margin: 0 0 10px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+  .level-guide-table tbody tr.lg-group-end { margin-bottom: 22px; }
+  .level-guide-table tbody tr:last-child { margin-bottom: 4px; }
+
+  .level-guide-table tbody td,
+  .level-guide-table tbody tr.lg-group-end td {
+    border: 0 !important;
+  }
+  .level-guide-table tbody td:not(.lg-stage-cell) {
+    padding: 4px 14px;
+    background: #fffef9;
+    border-left: 1.5px solid #e3d8bf !important;
+    border-right: 1.5px solid #e3d8bf !important;
+  }
+  .level-guide-table tbody td.lg-module-cell {
+    padding-top: 12px;
+    border-top: 1.5px solid #e3d8bf !important;
+    border-radius: 14px 14px 0 0;
+  }
+  .level-guide-table tbody td:last-child {
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #e3d8bf !important;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .lg-stage-cell {
+    padding: 2px 4px 8px !important;
+    background: none !important;
+  }
+  .lg-stage-cell strong { font-size: 17px; }
 }
