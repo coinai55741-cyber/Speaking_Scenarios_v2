@@ -513,7 +513,7 @@ html, body {
   border: 1.5px solid transparent;
   color: var(--color-ink);
   padding: 6px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px; /* 分頁膠囊形，與其他遊戲頁一致 */
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
