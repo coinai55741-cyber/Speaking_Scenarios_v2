@@ -132,3 +132,16 @@ html[data-shell-page="basic-listening"] .top-nav-bar .nav-title { display: none;
 html[data-shell-page="basic-listening"] .top-nav-bar { padding: 0 18px; background: none; border-bottom: 0; backdrop-filter: none; min-height: 0; justify-content: flex-start; }
 /* 客字磚：頁名已在頁首，拿掉大標「客 字 磚」 */
 html[data-shell-page="basic-listening"] .wrap > header > h1 { display: none; }
+
+/* ---- 頁名已在頁首：各頁原本重複的大標題只留給螢幕閱讀器 ---- */
+html:is(
+  [data-shell-page="Vocabulary"], [data-shell-page="listening-practice"], [data-shell-page="classroom"], [data-shell-page="reading"],
+  [data-shell-page="breakfast"], [data-shell-page="reading-story-1"], [data-shell-page="holiday"], [data-shell-page="scene-game-1-2"],
+  [data-shell-page="classroom-stage-3"], [data-shell-page="privacy"]
+) body h1:not(.site-shell *),
+html[data-shell-page="classroom-stage-4"] .crest {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+/* 頂列只剩標題的頁面，整列收起 */
+html:is([data-shell-page="Vocabulary"], [data-shell-page="listening-practice"], [data-shell-page="classroom"], [data-shell-page="reading"]) .game-topbar { padding: 0; min-height: 0; gap: 0; }

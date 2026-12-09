@@ -11,7 +11,7 @@
   var VOCAB = { t: "口說詞彙卡", h: "/Vocabulary.html" };
   var QUIZ = { t: "單元快問快答", h: "/classroom.html" };
   var LISTEN = { t: "聽音辨字", h: "/listening-practice.html" };
-  var READ = { t: "繪本朗讀", h: "/reading.html" };
+  var READ = { t: "繪本朗讀任務", h: "/reading.html" };
 
   var stage = (location.search.match(/stage=(\d)/) || [])[1];
   // 每頁：[學習區, 中間層..., 本頁名稱]
@@ -19,7 +19,7 @@
     "Vocabulary.html": ["basic", "口說詞彙卡"],
     "listening-practice.html": ["basic", "聽音辨字"],
     "classroom.html": ["classroom", "單元快問快答"],
-    "reading.html": ["classroom", "繪本朗讀"],
+    "reading.html": ["classroom", "繪本朗讀任務"],
     "reading-story-1.html": ["classroom", READ, "𠊎中意讀書"],
     "speaking-exam.html": ["assessment", "分級測驗"],
     "holiday.html": ["situations", "休假日"],
