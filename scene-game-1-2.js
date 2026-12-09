@@ -758,20 +758,23 @@ function bindMissionEvents(stage, mission) {
     window.track && window.track("answer_result", { lesson: stage, question: mission.sentence, result: (answer === target || matchedByCards) ? "correct" : "wrong" });
     if (answer === target || matchedByCards) {
       state.serviceDown = false;
-      playSe(8);
       state.askedPerson = state.selectedPerson;
       state.responseReady = false;
       state.questionPlaying = true;
       state.sentenceResult = "";
       const askedName = state.selectedPerson;
       renderMission(stage);
-      playAudio(audioUrl(mission.responseAudio[askedName]), () => {
+      // 先播答對音效，播完才接朋友的回答，免得音效被語音蓋過
+      playCorrectAudio(() => {
         if (state.askedPerson !== askedName) return;
-        state.questionPlaying = false;
-        state.responseReady = true;
-        state.selectedCommand = "";
-        state.travelPerson = askedName;
-        renderMission(stage);
+        playAudio(audioUrl(mission.responseAudio[askedName]), () => {
+          if (state.askedPerson !== askedName) return;
+          state.questionPlaying = false;
+          state.responseReady = true;
+          state.selectedCommand = "";
+          state.travelPerson = askedName;
+          renderMission(stage);
+        });
       });
       return;
     } else {
@@ -813,13 +816,15 @@ function bindMissionEvents(stage, mission) {
       // GA4：題目 = 要幫哪位（故事角色）選交通方式
       window.track && window.track("answer_result", { lesson: stage, question: `transport-${targetPerson}`, result: transport === expected ? "correct" : "wrong" });
       if (transport === expected) {
-        playSe(9);
         stopCallAudio();
         state.completedMission1.push(targetPerson);
         if (state.completedMission1.length >= 4 && !state.mission1OkPlayed) {
           state.mission1OkPlayed = true;
           window.track && window.track("lesson_complete", { lesson: stage, correct: state.completedMission1.length, total: Object.keys(mission.transportByPerson).length });
-          playMissionOkAudio();
+          // 答對音效播完再接任務完成音效
+          playCorrectAudio(playMissionOkAudio);
+        } else {
+          playCorrectAudio();
         }
         state.transportResult = `${targetPerson}：${transport}`;
         state.selectedCommand = "";
@@ -1314,20 +1319,35 @@ function stopCallAudio() {
 function playPickPhoneAudio() {
   playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_pickphone.mp3`);
 }
+// 跟其他遊戲頁同一組：答對一題 S2_m1_next，整段完成 S2_m1_correct
+function playCorrectAudio(onEnded) {
+  playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_next.mp3`, onEnded, true);
+}
 function playMissionOkAudio() {
-  playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_ok.mp3`);
+  playLocalAudio(`${LOCAL_MUSIC_ROOT}/S2_m1_correct.mp3`);
 }
 function playWrongAudio() {
   playLocalAudio(WRONG_SENTENCE_AUDIO);
 }
 
-function playLocalAudio(src, onEnded) {
+function playLocalAudio(src, onEnded, mustContinue) {
   if (!src) return;
   if (state.se) state.se.pause();
-  state.se = new Audio(src);
-  state.se.volume = Number(document.querySelector("#seVolume").value) / 100;
-  if (onEnded) state.se.addEventListener("ended", onEnded, { once: true });
-  state.se.play().catch(() => { });
+  const se = new Audio(src);
+  state.se = se;
+  se.volume = Number(document.querySelector("#seVolume").value) / 100;
+  if (onEnded) {
+    // mustContinue：音效被擋或載入失敗時，後面的流程（朋友回答、完成音效）照樣接下去
+    let called = false;
+    const go = () => { if (!called) { called = true; onEnded(); } };
+    se.addEventListener("ended", go, { once: true });
+    if (mustContinue) {
+      se.addEventListener("error", go, { once: true });
+      se.play().catch(go);
+      return;
+    }
+  }
+  se.play().catch(() => { });
 }
 
 function shuffleItems(items) {
