@@ -3655,3 +3655,26 @@ html, body { overflow-x: clip; }
   .jp-dots button[aria-current="true"] { width: 22px; background: #2f946f; }
 }
 @media (min-width: 761px) { .jp-dots { display: none; } }
+
+/* 首頁手機版：情境應用三張卡的圖片同一個大小（同寬、同比例 16:10、同圓角） */
+@media (max-width: 760px) {
+  .jp-situations-layout .jp-featured-art,
+  .jp-situations-layout .jp-mini-scene-art {
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+  .jp-situations-layout .jp-featured-art { margin: 16px 18px 0 !important; }
+  .jp-situations-layout .jp-featured-art img,
+  .jp-situations-layout .jp-mini-scene-art img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+}
