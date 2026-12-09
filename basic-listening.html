@@ -628,6 +628,14 @@
       color: var(--ink);
     }
 
+    /* 手機：輸入框自己一整列，客語鍵盤、送出兩個鈕排在下面，避免擠出畫面 */
+    .ask input { min-width: 0; }
+    @media (max-width: 520px) {
+      .ask { flex-wrap: wrap; }
+      .ask input { flex: 1 1 100%; max-width: none; }
+      .ask button { flex: 1 1 0; min-height: 46px; justify-content: center; }
+    }
+
     /* ── 客語懸浮小鍵盤視窗 (來上客同款：拼音查字、客語聲調符號、全形半形符號) ── */
     .hakka-floating-kb {
       position: fixed;

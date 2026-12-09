@@ -2454,3 +2454,46 @@ html, body {
 .status-tip[data-kind="asr"] { color: #c0392b; font-weight: 800; }
 .status-tip[data-kind="ai"] { color: #1f5fbf; font-weight: 800; }
 .status-tip[data-kind="info"] { color: #9a6b00; font-weight: 800; }
+
+/* =====================================================================
+   手機／平板直式（≤ 860px）：桌機是「一個畫面剛好放滿」的三欄固定高度排版，
+   手機改成一般網頁往下捲：任務說明 → 情境圖 → 對話區，上下排列。只改排版，不動遊戲流程。
+   ===================================================================== */
+@media (max-width: 860px) {
+  html, body { height: auto; min-height: 100%; width: 100%; overflow-x: hidden; overflow-y: auto; }
+
+  html body .layout-shell { display: block; height: auto; width: 100%; overflow: visible; }
+  /* 開發者面板（內部用）：手機改成從左邊滑出的抽屜，不佔版面 */
+  html body .dev-dock-sidebar {
+    position: fixed !important; left: 0; top: 0; bottom: 0;
+    height: 100vh !important; height: 100dvh !important; max-height: none !important;
+    width: min(320px, 88vw); margin-left: 0;
+    transform: translateX(-105%); transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1200;
+  }
+  html body .layout-shell.is-dev-open .dev-dock-sidebar { transform: none; }
+  html body .app-container { height: auto; max-height: none; overflow: visible; padding: 8px 10px 14px; gap: 10px; }
+
+  /* 頂列：標題一列，情境分頁另起一列可左右滑 */
+  html body .app-header { height: auto; min-height: 0; flex-wrap: wrap; padding: 8px 10px; gap: 8px; }
+  html body .scenario-nav { order: 3; flex: 1 1 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  html body .scenario-nav::-webkit-scrollbar { display: none; }
+  html body .header-right-actions { margin-left: auto; }
+
+  html body .main-stage { display: flex; flex-direction: column; gap: 10px; overflow: visible; min-height: 0; }
+  html body .scenario-sidebar { height: auto; overflow: visible; }
+
+  html body .interactive-stage { display: flex; flex-direction: column; gap: 10px; height: auto; overflow: visible; }
+  html body .stage-visual-col,
+  html body .stage-dialogue-col { height: auto; min-height: 0; overflow: visible; }
+
+  /* 情境圖是直式 3:4，滿寬會太高；手機限高、取人物上半部，讓對話和錄音鈕早點出現 */
+  html body .showcase-img-container { flex: none; height: min(300px, 80vw); }
+  html body .showcase-img { height: 100%; object-position: center 30%; }
+
+  /* NPC 回應卡：「繼續前進」移到回應文字下方、整列寬，文字不被擠成細長一條 */
+  html body .npc-response-card { flex-wrap: wrap; }
+  html body .npc-response-card > :not(.continue-action-wrap) { min-width: 0; }
+  html body .continue-action-wrap { flex: 1 1 100%; margin: 4px 0 0; }
+  html body .continue-action-wrap .btn-continue { width: 100%; justify-content: center; }
+}

@@ -2129,7 +2129,7 @@ h1 {
   max-width: 400px;
   object-fit: contain;
   transform: scale(1.14);
-  transform-origin: bottom center;
+  transform-origin: bottom right; /* 往左放大，避免平板寬度超出右邊產生橫向捲動 */
   filter: drop-shadow(0 12px 18px rgba(91, 67, 35, 0.14));
 }
 
@@ -2166,6 +2166,7 @@ h1 {
   .wish-banner-art {
     max-width: 290px;
     transform: scale(1.08);
+    transform-origin: bottom center;
   }
 }
 
@@ -3608,3 +3609,6 @@ body.level-guide-open {
   }
   .lg-stage-cell strong { font-size: 17px; }
 }
+
+/* 首頁：主視覺和藤蔓故意往外推，寬度 1000～1100 時會超出右邊產生橫向捲動；整頁裁掉橫向溢出（clip 不影響 sticky 導覽列） */
+html, body { overflow-x: clip; }
