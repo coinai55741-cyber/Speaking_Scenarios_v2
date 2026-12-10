@@ -850,7 +850,7 @@ ${q.target ? `參考指標/標準示範：${q.target}` : ''}
         grammar: data.grammar || '語意連貫通順。',
         critique: data.critique || '作答表現良好，掌握題目重點。',
         suggestedExpression: data.suggestedExpression || q.target || '',
-        modelUsed: data.modelUsed || 'Claude AI',
+        modelUsed: typeof data.modelUsed === 'string' ? data.modelUsed.trim() : '',
         isFromAPI: true
       };
     }
@@ -1520,6 +1520,7 @@ function renderResultItem(item, idx){
 
   const isAIEval = item.scoreType === 'llm_judge';
   const fb = item.aiFeedback;
+  const modelUsed = [item.modelUsed, fb?.modelUsed].find(value => typeof value === "string" && value.trim())?.trim() || "";
 
   return `
     <div class="card rounded-2xl p-5 mb-4 border border-stone-200 shadow-sm bg-white fade-in">
@@ -1532,8 +1533,8 @@ function renderResultItem(item, idx){
         <div>
           ${isAIEval 
             ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full text-indigo-700 border border-indigo-200" style="background:#eef2ff;">
-                <span>⭐️</span> ${item.modelUsed ? (item.modelUsed.toLowerCase().includes('claude') ? 'Claude AI' : (item.modelUsed.toLowerCase().includes('gemini') ? 'Gemini AI' : item.modelUsed)) : 'Claude AI'} 考官評閱
-               </span>`
+                <span>⭐️</span> AI 評閱建議
+               </span>${modelUsed ? `<div class="text-[11px] text-stone-500" style="margin-top:4px;overflow-wrap:anywhere;">本次評閱：${esc(modelUsed)}</div>` : ''}`
             : (item.scoreType === 'skipped'
                 ? `<span class="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-500 border border-stone-200 font-medium">⏭️ 略過未作答</span>`
                 : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -1563,7 +1564,7 @@ function renderResultItem(item, idx){
       )}
 
       ${isAIEval && fb ? `
-        <!-- Gemini 評審三大面向維度卡 -->
+        <!-- AI 評審三大面向維度卡 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2 my-3.5">
           <div class="p-3 rounded-xl border border-indigo-100 bg-indigo-50/40 text-[12px]">
             <div class="font-bold text-indigo-900 flex items-center gap-1 mb-1">
