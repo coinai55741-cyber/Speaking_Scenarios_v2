@@ -4,7 +4,7 @@
   <script src="/analytics.js?v=20261202-cta4"></script>
 <script src="/answer-sfx.js?v=20261209-sfx1"></script>
   <script src="/dev-lock.js?v=20261117"></script>
-  <script src="/laishangke-cta.js?v=20261203-corner3"></script>
+  <script src="/laishangke-cta.js?v=20261218-pill1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>客語互動場景｜學習階段一</title>
@@ -252,27 +252,39 @@ h1{font-weight:900;letter-spacing:.04em}.tab b{font-weight:900;letter-spacing:.0
 @media(max-width:600px){.preview-masthead{gap:6px;padding-right:94px}.preview-brand{max-width:none;font-size:12px;gap:4px;white-space:nowrap}.preview-brand img{width:24px;height:24px}.masthead-divider{font-size:14px}.masthead-title{font-size:14px}}
 @media(max-width:360px){.preview-brand img{width:20px;height:20px}.preview-brand{font-size:11px}.masthead-title{font-size:12px}.preview-masthead{gap:4px;padding-left:8px;padding-right:84px}.menu-back{right:6px;padding:0 10px}}
 </style><link rel="stylesheet" href="/site-shell.css?v=20261209-shell9">
-<style id="tab-pill">/* 分頁圓角統一為膠囊形（同拼音磚、課文朗誦） */html body .tab{border-radius:999px !important;padding-left:22px !important;padding-right:22px !important;}</style>
+<style id="tab-pill">/* 分頁圓角統一為膠囊形（同拼音磚、課文朗誦） */html body .tab{border-radius:999px !important;padding-left:22px !important;padding-right:22px !important;}
+/* 麥克風控制改掛載至遊戲畫框左下角，頂層主狀態容器隱藏 */
+body > .mic{display:none !important;}
+header > .mode-toggle{position:fixed;top:60px;right:20px;z-index:45;background:#fff;color:#526c73;border-color:#d8ddc9;}
+/* 頂部課次導覽與「這課在來上客」間距配置（標籤樣式由 laishangke-cta.js 全站統一提供） */
+html body > header{padding:12px 20px 2px !important;gap:9px !important;}
+html body .lsk-top{margin:0 !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;}
+html body .lsk-top > span{display:inline-flex;}
+html body .lsk-top > span:empty{display:none;}
+main{padding-top:2px !important;}
+@media(max-width:600px){
+  html body > header{padding:8px 12px 2px !important;gap:7px !important;}
+}
+</style>
 </head>
 <body><script src="/site-shell.js?v=20261209-shell9"></script><a class="menu-back" href="./Vocabulary.html" aria-label="返回口說詞彙卡"><span aria-hidden="true" style="color:#2f946f;font-size:18px;line-height:1">←</span><span>返回</span></a>
   <header>
     <nav id="tabs"></nav>
     <p class="lsk-top" id="lskTop"><span id="lskTopA"></span><span id="lskTopB"></span></p>
-    <div class="lsk-end" id="lskEnd"><div id="lskSlotA"></div><div id="lskSlotB"></div></div>
-  </header>
-  <div class="mic">
-    <button id="micBtn" type="button">開麥克風</button>
-    <span id="micMsg">錄音愛先開麥克風。開毋起來就用單課檔，抑係放到 https 伺服器頂。</span>
-    <span id="asrLiveBadge" class="asr-badge" style="display:none">即時辨識：<b id="asrText"></b></span>
     <label class="mode-toggle" title="顯示語音辨識與開發者面板" data-dev-toggle>
       <input id="debugToggle" type="checkbox">
       <span>開發者模式</span>
     </label>
+  </header>
+  <div class="mic" hidden aria-hidden="true">
+    <button id="micBtn" type="button">開麥克風</button>
+    <span id="micMsg">請先點「開麥克風」開啟錄音權限。</span>
+    <span id="asrLiveBadge" class="asr-badge" style="display:none">即時辨識：<b id="asrText"></b></span>
   </div>
   <main><iframe id="frame" title="遊戲畫面" allow="microphone"></iframe></main>
 
 <script>
-const GAMES = [{"lesson": "1年上 第6課", "title": "囥人尋", "n": "7", "src": "/assets/classroom-stage-1/game-1.html?v=20261209-fill"}, {"lesson": "1年下 第1課", "title": "果子攤", "n": "8", "src": "/assets/classroom-stage-1/game-2.html?v=3c7e729e"}, {"lesson": "2年上 第6課", "title": "注射", "n": "10", "src": "/assets/classroom-stage-1/game-3.html?v=7b0dbf12"}];
+const GAMES = [{"lesson": "1年上 第6課", "title": "囥人尋", "n": "7", "src": "/assets/classroom-stage-1/game-1.html?v=20261218-zh1"}, {"lesson": "1年下 第1課", "title": "果子攤", "n": "8", "src": "/assets/classroom-stage-1/game-2.html?v=20261218-zh1"}, {"lesson": "2年上 第6課", "title": "注射", "n": "10", "src": "/assets/classroom-stage-1/game-3.html?v=20261218-zh1"}];
 const tabs = document.getElementById("tabs");
 const frame = document.getElementById("frame");
 
@@ -332,16 +344,16 @@ window.addEventListener("message", e => {
     let message = "";
     if (!cleanedGot) {
       stars = 0;
-      message = "無聽著聲音，請靠近麥克風再唸一擺。";
+      message = "沒聽到聲音，請靠近麥克風再唸一次。";
     } else if (result && result.pass) {
       stars = 3;
-      message = "當著！發音正確。";
+      message = "太棒了！發音非常正確。";
     } else if (result && result.ok > 0) {
       stars = 2;
-      message = "當接近咧！再唸一擺看會較像無。";
+      message = "很接近了！再唸一次看看會更標準喔。";
     } else {
       stars = 1;
-      message = "同標準發音還有差，請再試一次。";
+      message = "和標準發音還有一點差距，請再試一次。";
     }
     let notice = "";
     if (!cleanedGot && stage1AsrDown) notice = SERVICE_DOWN_MSG;           /* 客委會服務暫停：毋算唸毋著 */
@@ -399,8 +411,8 @@ window.addEventListener("message", e => {
         if (starsEl) { starsEl.textContent = ""; starsEl.className = "echo-stars"; }
         if (note) {
           note.textContent = isMandarin
-            ? `錄音中⋯⋯請唸出華語意思「${targetGloss}」，唸完撳「停」。`
-            : `錄音中⋯⋯請照客語拼音唸「${targetWord}」，唸完撳「停」。`;
+            ? `錄音中⋯⋯請唸出華語意思「${targetGloss}」，唸完按「停止」。`
+            : `錄音中⋯⋯請照客語唸出「${targetWord}」，唸完按「停止」。`;
         }
         if (bNext) { bNext.disabled = true; }
       }
@@ -488,21 +500,56 @@ window.addEventListener("message", e => {
   }
 });
 
-micBtn.onclick = async () => {
-  micBtn.disabled = true; micMsg.textContent = "討權限中⋯⋯";
+async function requestHostMic() {
+  if (micBtn.classList.contains("ok") || micBtn.disabled) return;
+  micBtn.disabled = true; micMsg.textContent = "等待允許麥克風權限⋯⋯";
+  syncHostMic();
   try{
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
       throw new Error("NoMediaDevices");
     micStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    micBtn.disabled = false;
     micBtn.textContent = "麥克風已開"; micBtn.classList.add("ok");
-    micMsg.textContent = "好了 —— 新詞出現時就做得錄音。";
+    micMsg.textContent = "麥克風已開啟，新詞出現時即可錄音練習。";
+    syncHostMic();
     announce();
   }catch(e){
     micBtn.disabled = false;
-    micMsg.textContent = "開毋起來（" + ((e && e.name) || e) +
-      "）。改用單課檔，抑係放到 https 伺服器頂。";
+    micMsg.textContent = "無法開啟麥克風，請確認瀏覽器已允許麥克風權限。";
+    syncHostMic();
   }
-};
+}
+micBtn.onclick = requestHostMic;
+
+function syncHostMic() {
+  try {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    const hBtn = doc.getElementById("hostMicBtn");
+    const hMsg = doc.getElementById("hostMicMsg");
+    const hBadge = doc.getElementById("hostAsrBadge");
+    const hText = doc.getElementById("hostAsrText");
+    if (!hBtn) return;
+    const isOk = micBtn.classList.contains("ok");
+    hBtn.textContent = micBtn.textContent;
+    hBtn.disabled = micBtn.disabled && !isOk;
+    hBtn.classList.toggle("ok", isOk);
+    const badgeShown = asrBadge && asrBadge.style.display !== "none";
+    if (hBadge) hBadge.style.display = badgeShown ? "inline-flex" : "none";
+    if (hText && asrTextEl) hText.textContent = asrTextEl.textContent;
+    if (hMsg) {
+      hMsg.textContent = micMsg.textContent;
+      hMsg.style.display = badgeShown ? "none" : "";
+    }
+  } catch(e) {}
+}
+
+const micMasterRoot = document.querySelector("body > .mic");
+if (micMasterRoot) {
+  new MutationObserver(syncHostMic).observe(micMasterRoot, {
+    subtree: true, childList: true, characterData: true, attributes: true
+  });
+}
 
 function hookSubGame() {
   try {
@@ -527,25 +574,20 @@ function updateLskTop(lesson){
   else b.textContent = "";
 }
 
-/* 小遊戲煞尾：父頁看子頁畫面判斷（同來源 iframe），煞咧就顯示「到來上客繼續學」 */
+/* 小遊戲煞尾：僅記錄完成事件，本頁結束關卡後不顯示「到來上客繼續學」大按鈕 */
 let lskObserver = null, lskDone = false;
 function lskIsDone(doc){
   const title = GAMES[currentLessonIdx] && GAMES[currentLessonIdx].title;
   const go = doc.getElementById("go"), hint = doc.getElementById("hint");
-  if (title === "果子攤") return !!hint && /想再搞一擺就撳/.test(hint.textContent);
-  return !!go && !go.disabled && /再搞一擺|再來一擺/.test(go.textContent);
+  if (title === "果子攤") return !!hint && /再玩一次|想再搞一擺就撳/.test(hint.textContent);
+  return !!go && !go.disabled && /再玩一次|再搞一擺|再來一擺/.test(go.textContent);
 }
 function lskSetEnd(done){
-  if (done === lskDone || !window.LaishangkeCTA) return;
+  if (done === lskDone) return;
   lskDone = done;
+  if (!done) return;
   const lesson = GAMES[currentLessonIdx].lesson;
-  const a = document.getElementById("lskSlotA"), b = document.getElementById("lskSlotB");
-  if (!done){ LaishangkeCTA.hide(a); LaishangkeCTA.hide(b); return; }
   window.track && window.track("lesson_complete", {lesson: lesson});
-  const main = LaishangkeCTA.parseTab(lesson);
-  if (main) LaishangkeCTA.show(a, Object.assign({}, main, {dialect: "sixian"}));
-  const extra = LSK_EXTRA[lesson];
-  if (extra) LaishangkeCTA.show(b, Object.assign({}, extra, {dialect: "sixian", kicker: "相關主題"}));
 }
 function watchSubGameEnd(){
   if (lskObserver) { lskObserver.disconnect(); lskObserver = null; }
@@ -609,7 +651,7 @@ function pinyinForWord(k) {
  * - 同一隻詞唸毋著 3 擺：開放續下去（這隻詞照樣無三粒星） */
 const MAX_FAILED_ATTEMPTS = 3;
 const SERVICE_DOWN_MSG = "客語辨識服務暫停中，請稍後再試。";
-const TOO_MANY_FAILS_MSG = "這題先到這裡，可以按「好了，續下去」繼續，也可以再念一次。";
+const TOO_MANY_FAILS_MSG = "這題先到這裡，可以按「完成，繼續」，也可以再念一次。";
 let stage1RecId = 0, stage1AsrDown = false;
 let failedWordKey = "", failedCount = 0, failedCountedRec = -1;
 function resetFailedAttempts(word) {       /* 換詞正歸零，同一隻詞重錄照算 */
@@ -648,10 +690,10 @@ function showStage1Notice(message, lock = false) {   /* lock：服務暫停，�
 function awardFromScore(r) {
   /* stage1Scoring 留到下一擺錄音正改，免得原本辨識流程晏兜仔又蓋過評分結果 */
   let stars, message, notice = "";
-  if (r.ok && r.pass) { stars = 3; message = "當著！發音正確。"; }
-  else if (r.ok && r.score >= 40) { stars = 2; message = "當接近咧！再唸一擺看會較像無。"; }
-  else if (r.ok) { stars = 1; message = "同標準發音還有差，請再試一次。"; }
-  else { stars = 0; message = r.silent ? "無聽著聲音，請靠近麥克風再唸一擺。" : "評分無成功，請再唸一擺。"; }
+  if (r.ok && r.pass) { stars = 3; message = "太棒了！發音非常正確。"; }
+  else if (r.ok && r.score >= 40) { stars = 2; message = "很接近了！再唸一次看看會更標準喔。"; }
+  else if (r.ok) { stars = 1; message = "和標準發音還有一點差距，請再試一次。"; }
+  else { stars = 0; message = r.silent ? "沒聽到聲音，請靠近麥克風再唸一次。" : "評分未成功，請再唸一次。"; }
   if (!r.ok && !r.silent) notice = SERVICE_DOWN_MSG;                       /* 服務暫停：毋算唸毋著 */
   else if (r.ok && !r.pass && countFailedAttempt()) notice = TOO_MANY_FAILS_MSG;
   if (r.ok) trackStage1Answer(frame.contentDocument?.querySelector(".echo-w")?.textContent?.trim() || lastTargetWord || "", !!r.pass);
@@ -855,14 +897,26 @@ renderDeveloperPanel();
 <script>/* 其他子遊戲在背景先抓，切換時不用等 */window.addEventListener("load",function(){setTimeout(function(){GAMES.forEach(function(g){fetch(g.src);});},1500);},{once:true});</script>
 
 <script>
-// Apply presentation-only overrides to each existing game after it loads.
+// Apply presentation-only overrides and mount the bottom-left mic control into each game after it loads.
 document.getElementById('frame').addEventListener('load', () => {
  const doc = document.getElementById('frame').contentDocument;
- if (!doc || doc.getElementById('homepage-game-skin')) return;
- const style = doc.createElement('style'); style.id = 'homepage-game-skin';
- style.textContent = `body{background:transparent;padding:16px;align-items:flex-start;min-height:0}.stage{box-shadow:none}.bottom{color:#203467}.hint{opacity:1;color:#617981}button.go{background:#2f946f;color:#fff;box-shadow:none}button.go:hover{background:#257958;box-shadow:none}.frame{margin:0 auto;max-width:1040px;width:min(100%,calc((100dvh - 88px)*1.73))}body{height:100dvh;overflow:auto;padding:8px;align-items:flex-start} @media(max-width:600px){body{padding:8px}.bottom{flex-wrap:wrap;gap:10px}.hint{font-size:11px;flex-basis:100%} .frame{width:min(100%,calc((100dvh - 110px)*1.73))}.count{font-size:14px}button.go{padding:10px 24px}}`;
- style.textContent += '@font-face {\n  font-family: "GenSekiGothic2TW";\n  src: url("/assets/fonts/GenSekiGothic2TW-R-subset.woff2") format("woff2");\n  font-weight: 400 500;\n  font-style: normal;\n  font-display: swap;\n}@font-face {\n  font-family: "GenSekiGothic2TW";\n  src: url("/assets/fonts/GenSekiGothic2TW-B-subset.woff2") format("woff2");\n  font-weight: 600 700 900;\n  font-style: normal;\n  font-display: swap;\n}.bottom .hint,.bottom .count,button.go{font-family:"GenSekiGothic2TW","Noto Sans TC","Microsoft JhengHei",sans-serif}.bottom .hint{font-weight:400}.bottom .count,button.go{font-weight:900;letter-spacing:.02em}';
- doc.head.appendChild(style);
+ if (!doc) return;
+ if (!doc.getElementById('homepage-game-skin')) {
+   const style = doc.createElement('style'); style.id = 'homepage-game-skin';
+   style.textContent = `body{background:transparent;height:100dvh;overflow:auto;padding:8px;align-items:flex-start;min-height:0}.stage{box-shadow:none}.bottom{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#203467}.hint{flex:1 1 auto;text-align:right;font-size:13px;opacity:1;color:#526c73;line-height:1.45;margin:0;padding:0 4px}.stage.prestart ~ .bottom .hint{color:#277e5f;font-weight:700}button.go{background:#2f946f;color:#fff;box-shadow:none}button.go:hover:not(:disabled){background:#257958;box-shadow:none}.frame{margin:0 auto;max-width:1040px;width:min(100%,calc((100dvh - 88px)*1.73))}.host-mic{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0}.host-mic-btn{background:#fff;border:1.5px solid #2f946f;color:#277e5f;border-radius:999px;padding:6px 15px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;transition:.18s}.host-mic-btn:hover:not(:disabled):not(.ok){background:#2f946f;color:#fff}.host-mic-btn.ok{background:#fff;border-color:#2f946f;color:#277e5f;cursor:default}.host-mic-btn:disabled:not(.ok){opacity:.6;cursor:default}.host-mic-msg{font-size:12.5px;color:#526c73;line-height:1.4;white-space:nowrap}.host-asr-badge{background:#eef5e9;border:1px solid #bad7bc;padding:4px 12px;border-radius:999px;font-size:12px;color:#277e5f;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.host-asr-badge b{color:#203467;font-weight:700}@media(max-width:780px){.bottom{flex-wrap:wrap;gap:8px 10px}.bottom .hint{flex:1 1 100%;order:-1;text-align:left;font-size:12px;padding:0}.host-mic{flex:1 1 auto}.host-mic-msg{white-space:normal;font-size:11.5px}.frame{width:min(100%,calc((100dvh - 118px)*1.73))}}@media(max-width:600px){body{padding:8px}.count{font-size:14px}button.go{padding:10px 22px}.start-tip{font-size:12px;padding:7px 14px;right:10px;bottom:10px}}`;
+   style.textContent += '@font-face {\n  font-family: "GenSekiGothic2TW";\n  src: url("/assets/fonts/GenSekiGothic2TW-R-subset.woff2") format("woff2");\n  font-weight: 400 500;\n  font-style: normal;\n  font-display: swap;\n}@font-face {\n  font-family: "GenSekiGothic2TW";\n  src: url("/assets/fonts/GenSekiGothic2TW-B-subset.woff2") format("woff2");\n  font-weight: 600 700 900;\n  font-style: normal;\n  font-display: swap;\n}.bottom .hint,.bottom .count,button.go,.host-mic,.host-mic-btn,.start-tip{font-family:"GenSekiGothic2TW","Noto Sans TC","Microsoft JhengHei",sans-serif}.bottom .hint{font-weight:400}.stage.prestart ~ .bottom .hint{font-weight:700}.bottom .count,button.go,.host-mic-btn{font-weight:900;letter-spacing:.02em}';
+   doc.head.appendChild(style);
+ }
+ const bottom = doc.querySelector('.bottom');
+ if (bottom && !doc.getElementById('hostMicBar')) {
+   const bar = doc.createElement('div');
+   bar.className = 'host-mic';
+   bar.id = 'hostMicBar';
+   bar.innerHTML = '<button type="button" class="host-mic-btn" id="hostMicBtn"></button><span class="host-mic-msg" id="hostMicMsg"></span><span class="host-asr-badge" id="hostAsrBadge" style="display:none">即時辨識：<b id="hostAsrText"></b></span>';
+   bottom.insertBefore(bar, bottom.firstChild);
+   doc.getElementById('hostMicBtn')?.addEventListener('click', () => requestHostMic());
+ }
+ if (typeof syncHostMic === 'function') syncHostMic();
 });
 </script>
 

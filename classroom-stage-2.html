@@ -210,15 +210,28 @@
   .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
   .tool{background:rgba(253,251,245,.12);border:1.5px solid rgba(253,251,245,.24);color:var(--paper);
     border-radius:10px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:"Noto Sans TC";
-    transition:.18s;white-space:nowrap}
+    transition:.18s;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+  .tool svg,.spk svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   .tool:hover{background:rgba(253,251,245,.22)}
   .tool:disabled{opacity:.35;cursor:default}
 
   .slots{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
   .slot{width:60px;height:60px;border-radius:12px;border:2.5px dashed rgba(253,251,245,.3);
     display:flex;align-items:center;justify-content:center;font-family:"HAKKAsong","Noto Serif TC",serif;
-    font-size:30px;font-weight:900;cursor:pointer;transition:.18s;background:rgba(31,58,95,.3)}
+    font-size:30px;font-weight:900;cursor:pointer;transition:.18s;background:rgba(31,58,95,.3);position:relative}
+  .slot.active{border-style:solid;border-color:#2f946f !important;box-shadow:0 0 0 3px rgba(47,148,111,.2);animation:slotPulse 1.6s ease-in-out infinite}
+  .slot.active::after{content:"點字磚";font-family:"Noto Sans TC",sans-serif;font-size:11px;font-weight:700;color:#2f946f;opacity:.75;letter-spacing:0}
+  @keyframes slotPulse{50%{box-shadow:0 0 0 6px rgba(47,148,111,.12)}}
   .slot.filled{border-style:solid;border-color:var(--grain);background:var(--grain);color:var(--ink)}
+  .slot.filled:hover{transform:translateY(-2px);filter:brightness(.97)}
+  .guide-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;
+    margin:0 0 10px;padding:6px 12px;border-radius:10px;background:rgba(47,148,111,.08);
+    color:#203467;font-size:12.5px;font-weight:700;line-height:1.5}
+  .guide-bar span{display:inline-flex;align-items:center;gap:4px}
+  .guide-bar i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+    background:#2f946f;color:#fff;font-style:normal;font-size:11px;font-weight:900;line-height:1}
+  .guide-bar em{font-style:normal;opacity:.55;font-weight:500}
+  @media(max-width:600px){.guide-bar{font-size:11.5px;gap:4px 8px;padding:6px 10px}}
   .slot.good{border-color:var(--bamboo);background:var(--bamboo);color:var(--paper)}
   .slot.given{border-color:#9AA7AE;background:#9AA7AE;color:var(--paper)}
   .slot.bad{animation:nope .42s}
@@ -244,7 +257,8 @@
   .who{background:rgba(232,200,122,.16);border:1px solid rgba(232,200,122,.4);
     border-radius:999px;padding:3px 12px;font-size:12px;color:var(--grain)}
   .spk{margin-left:auto;background:var(--grain);color:var(--ink);border:0;border-radius:999px;
-    padding:7px 16px;font-family:"Noto Sans TC";font-weight:700;font-size:13px;cursor:pointer}
+    padding:7px 16px;font-family:"Noto Sans TC";font-weight:700;font-size:13px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px}
   .spk:hover{background:var(--paper)}
   .spk.mute{background:rgba(253,251,245,.12);color:rgba(253,251,245,.5);cursor:default}
   .tha{font-family:"HAKKAsong","Noto Serif TC",serif;font-size:19px;font-weight:500;line-height:1.85;letter-spacing:.02em}
@@ -284,6 +298,8 @@
     background:var(--grain);color:var(--ink)}
   .wt-btns .wt-skip{background:transparent;border:1.5px solid rgba(32,36,43,.2);opacity:.7}
   .wt-btns button:disabled{opacity:.35;cursor:default}
+  .wt-mic,.sq-btns button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .wt-mic svg,.sq-btns button svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
   /* ===== 口說考驗 (SAY) ===== */
   .sqbox{position:absolute;inset:0;z-index:42;display:flex;align-items:center;justify-content:center;
@@ -319,7 +335,7 @@
 </style>
 <script src="./hakka-pinyin-match.js?v=20261116-pinyin1"></script>
 <script src="./hakka-score.js?v=20261116-score1"></script>
-<script src="/laishangke-cta.js?v=20261203-corner3"></script>
+<script src="/laishangke-cta.js?v=20261218-pill1"></script>
 <style>
 /* Shared visual identity; game layout and states remain independent. */
 body{padding:0 0 24px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
@@ -363,16 +379,23 @@ body>.frame{margin-top:12px;max-width:1040px}nav{gap:10px;margin-bottom:7px;padd
       <g id="objs"></g>
       <rect id="tint" width="900" height="400" opacity="0" style="mix-blend-mode:multiply"/>
     </svg>
-    <div class="heat"><span>鬧熱</span><div class="heatbar"><i id="heat"></i></div></div>
+    <div class="heat"><span>完成進度</span><div class="heatbar"><i id="heat"></i></div></div>
     <div class="say" id="say"></div>
   </div>
 
   <div class="quiz">
+    <div class="guide-bar" aria-label="操作步驟">
+      <span><i>1</i> 聽發音看提示</span>
+      <em>→</em>
+      <span><i>2</i> 點下方字磚排入空格（點空格可退回）</span>
+      <em>→</em>
+      <span><i>3</i> 拼完 10 詞解鎖開口挑戰</span>
+    </div>
     <div class="qtop">
-      <p class="clue">愛揣个係：<b id="clue">－</b></p>
+      <p class="clue">請拼出：<b id="clue">－</b></p>
       <div class="tools">
-        <button class="tool" id="btnPlay">🔊 聽一擺</button>
-        <button class="tool" id="btnDemo">看順序</button>
+        <button class="tool" id="btnPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>再聽一次</span></button>
+        <button class="tool" id="btnDemo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>提示字磚</span></button>
         <button class="tool" id="btnAns">解答</button>
         <button class="tool" id="btnSkip">跳過</button>
       </div>
@@ -385,14 +408,14 @@ body>.frame{margin-top:12px;max-width:1040px}nav{gap:10px;margin-bottom:7px;padd
     <div class="thead">
       <span class="tlab" id="tLab">華 語</span>
       <span class="who" id="tWho">—</span>
-      <button class="spk" id="tSpk">🔊 聽這句</button>
+      <button class="spk" id="tSpk"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>聽這句</span></button>
     </div>
     <p class="tha" id="tHa"></p>
     <p class="tpy" id="tPy"></p>
   </div>
 
   <div class="bottom">
-    <p class="hint" id="hint">從字磚揣出正確个字，照順序排入格仔。</p>
+    <p class="hint" id="hint"></p>
     <p class="count" id="count">0 / 10</p>
     <button class="restart" id="btnReset">重新開始</button>
   </div>
@@ -945,7 +968,7 @@ function showSentence(word){
   $("tHa").innerHTML = rec.h.replaceAll(word, `<em>${word}</em>`);
   $("tPy").textContent=rec.p;
   const btn=$("tSpk");
-  btn.className="spk"; btn.textContent="🔊 聽這句";
+  btn.className="spk"; btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>聽這句</span>';
   btn.onclick=()=>{
     if(sentAudio) sentAudio.pause();
     if(audio) audio.pause();
@@ -1048,17 +1071,17 @@ const QUIZ=(()=>{
     box=document.createElement("div");
     box.className="wtest";
     box.innerHTML='<div class="wt-card">'
-      +'<p class="wt-top"><span class="wt-tip">用華語講看啊，這隻詞係麼个意思</span>'
+      +'<p class="wt-top"><span class="wt-tip">請用華語說明這個詞的意思</span>'
       +'<span class="wt-prog"></span></p>'
       +'<b class="wt-w"></b><span class="wt-c"></span>'
       +'<div class="wt-row">'
-      +'<input class="wt-in" type="text" maxlength="60" placeholder="打字，抑係撳麥克風講">'
-      +'<button type="button" class="wt-mic" title="用講个">🎤</button>'
+      +'<input class="wt-in" type="text" maxlength="60" placeholder="輸入意思，或點右側麥克風用說的">'
+      +'<button type="button" class="wt-mic" title="語音輸入"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>'
       +'</div>'
       +'<p class="wt-res"></p><p class="wt-demo">示範模式：正式 AI 判斷需 Anthropic API 金鑰</p>'
       +'<div class="wt-btns">'
       +'<button type="button" class="wt-go">送出</button>'
-      +'<button type="button" class="wt-skip">這題免</button>'
+      +'<button type="button" class="wt-skip">跳過這題</button>'
       +'</div></div>';
     (document.getElementById("stage")||document.body).appendChild(box);
     elW=box.querySelector(".wt-w");  elC=box.querySelector(".wt-c");
@@ -1083,9 +1106,9 @@ const QUIZ=(()=>{
     if(rec){ try{rec.stop();}catch(e){} rec=null; bMic.classList.remove("on"); return; }
     rec=new SR(); rec.lang="zh-TW"; rec.interimResults=false; rec.maxAlternatives=1;
     rec.onresult=e=>{ inp.value=e.results[0][0].transcript; };
-    rec.onerror=()=>{ res.textContent="麥克風用毋著，直接打字就好。"; res.className="wt-res"; };
+    rec.onerror=()=>{ res.textContent="無法使用麥克風，請直接打字輸入。"; res.className="wt-res"; };
     rec.onend=()=>{ rec=null; bMic.classList.remove("on"); };
-    try{ rec.start(); bMic.classList.add("on"); res.textContent="講啊⋯⋯"; res.className="wt-res"; }
+    try{ rec.start(); bMic.classList.add("on"); res.textContent="請說話⋯⋯"; res.className="wt-res"; }
     catch(e){ rec=null; }
   }
 
@@ -1093,7 +1116,7 @@ const QUIZ=(()=>{
   function demoJudge(gloss, ans){
     const clean=t=>String(t||"").replace(/[\s，。、,.!！?？「」（）()]/g,"");
     const a=clean(ans);
-    if(a.length<2) return {verdict:0, hint:"再多講一屑仔看啊。"};
+    if(a.length<2) return {verdict:0, hint:"再多寫幾個字說明看看。"};
     let best=0;
     clean(gloss).length;
     String(gloss).split(/[、，,\/]/).forEach(g=>{
@@ -1104,7 +1127,7 @@ const QUIZ=(()=>{
       const uniq=Object.keys(seen).length||1;
       best=Math.max(best, hit/uniq);
     });
-    if(best>=0.99) return {verdict:2, hint:"答著咧，就係這个意思。"};
+    if(best>=0.99) return {verdict:2, hint:"答對了！就是這個意思。"};
     if(best>=0.5)  return {verdict:1, hint:"沾到邊了，再想想還少了什麼。"};
     return {verdict:0, hint:"再想想，可以回頭看那句課文。"};
   }
@@ -1112,7 +1135,7 @@ const QUIZ=(()=>{
   async function submit(){
     if(busy) return;
     const ans=inp.value.trim();
-    if(!ans){ res.textContent="先講看啊，抑係撳「這題免」。"; res.className="wt-res"; return; }
+    if(!ans){ res.textContent="請先輸入意思，或點「跳過這題」。"; res.className="wt-res"; return; }
     busy=true; bGo.disabled=true; res.textContent="批改中⋯⋯"; res.className="wt-res";
     const q=list[at];
     try{
@@ -1129,13 +1152,13 @@ const QUIZ=(()=>{
       const v=j.verdict===2?2:j.verdict===1?1:0;
       if(v===2) right++;
       window.track && window.track("answer_result", {lesson: L && L.tab, question: q.w, result: v===2 ? "correct" : "wrong"});
-      res.textContent=(v===2?"✓ ":v===1?"～ ":"✗ ")+(j.hint||"");
+      res.textContent=(v===2?"答對！":v===1?"接近：":"再想想：")+(j.hint||"");
       res.className="wt-res v"+v;
       bSkip.disabled=false;
       bGo.disabled=false; bGo.textContent="下一題"; bGo.onclick=next;
     }catch(e){
       /* AI 批改（Gemini）連毋著：鎖住這題（「這題免」毋做得撳），藍色提示，請稍後再送出 */
-      res.textContent="⚠️ AI 評分服務暫停中，請稍後再試。";
+      res.textContent="AI 評分服務暫停中，請稍後再試。";
       res.className="wt-res wt-ai-down";
       bGo.disabled=false; bSkip.disabled=true;
     }
@@ -1298,17 +1321,17 @@ const SAY=(()=>{
     box=document.createElement("div");
     box.className="sqbox";
     box.innerHTML='<div class="sq-card">'
-      +'<p class="sq-top"><span class="sq-tip">用客語講看啊</span><span class="sq-prog"></span></p>'
+      +'<p class="sq-top"><span class="sq-tip">請用客語唸出來</span><span class="sq-prog"></span></p>'
       +'<b class="sq-c"></b>'
       +'<p class="sq-ans"></p>'
       +'<div class="sq-btns">'
-      +'<button type="button" class="sq-mic">🎤 講</button>'
-      +'<button type="button" class="sq-hear" disabled>🔈 聽正解</button>'
+      +'<button type="button" class="sq-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>開始唸</span></button>'
+      +'<button type="button" class="sq-hear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>聽正解</span></button>'
       +'</div>'
       +'<p class="sq-res"></p>'
       +'<div class="sq-btns">'
       +'<button type="button" class="sq-next" disabled>下一題</button>'
-      +'<button type="button" class="sq-skip">這題免</button>'
+      +'<button type="button" class="sq-skip">跳過這題</button>'
       +'</div>'
       +'<p class="sq-demo"></p></div>';
     (document.getElementById("stage")||document.body).appendChild(box);
@@ -1374,9 +1397,9 @@ const SAY=(()=>{
     elW.textContent=q.w; elW.className="sq-ans on";
     bHear.disabled=false; bNext.disabled=false;
     if(r.ok) bSkip.disabled=false;
-    if(r.ok && r.pass){ right++; res.textContent="✓ 著咧！就係「"+q.w+"」。"; res.className="sq-res v2"; }
-    else if(r.ok){ res.textContent="發音還差兜仔。正解係「"+q.w+"」—— 撳「聽正解」跈等唸。"; res.className="sq-res v0"; countMiss(); }
-    else if(r.silent){ res.textContent="無聽著聲。正解係「"+q.w+"」。"; res.className="sq-res"; }
+    if(r.ok && r.pass){ right++; res.textContent="答對了！就是「"+q.w+"」。"; res.className="sq-res v2"; }
+    else if(r.ok){ res.textContent="發音還差一點點，正解是「"+q.w+"」—— 可點「聽正解」跟著唸。"; res.className="sq-res v0"; countMiss(); }
+    else if(r.silent){ res.textContent="沒聽到聲音，正解是「"+q.w+"」。"; res.className="sq-res"; }
     else { res.textContent=DOWN; res.className="sq-res sq-down"; elW.className="sq-ans"; bNext.disabled=true; bHear.disabled=true; bSkip.disabled=true; }   /* 服務暫停：鎖住、毋顯示正解 */
   }
   async function speak(){
@@ -1387,25 +1410,25 @@ const SAY=(()=>{
     if(method==="changwen"){
       let st0;
       try{ st0=await getMic(); }
-      catch(e){ res.textContent="麥克風用毋著。"; res.className="sq-res"; return; }
+      catch(e){ res.textContent="無法開啟麥克風，請確認瀏覽器權限。"; res.className="sq-res"; return; }
       busy=true;
       scoreSess=HAKKA_SCORE.startScoring(st0);
-      res.textContent="講啊⋯⋯"; res.className="sq-res";
+      res.textContent="聆聽中⋯⋯"; res.className="sq-res";
       recording=true; bMic.classList.add("on");
-      let left0=SEC; bMic.textContent="■ 停（"+left0+"）";
-      timer=setInterval(()=>{ left0--; bMic.textContent="■ 停（"+left0+"）"; if(left0<=0) stopRec(); },1000);
+      let left0=SEC; bMic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>停止（'+left0+'）</span>';
+      timer=setInterval(()=>{ left0--; bMic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>停止（'+left0+'）</span>'; if(left0<=0) stopRec(); },1000);
       return;
     }
     if(typeof ASR_URL!=="string" || !ASR_URL){
-      res.textContent="還吂設定辨識服務。"; res.className="sq-res"; return;
+      res.textContent="尚未設定語音辨識服務。"; res.className="sq-res"; return;
     }
     let st;
     try{ st=await getMic(); }
-    catch(e){ res.textContent="麥克風用毋著。"; res.className="sq-res"; return; }
+    catch(e){ res.textContent="無法開啟麥克風，請確認瀏覽器權限。"; res.className="sq-res"; return; }
     busy=true;
     const ok=await ASR.start(st,(kind,msg)=>{
       if(kind==="wait"){ res.textContent="連線中⋯⋯"; res.className="sq-res"; return; }
-      if(kind==="rec"){ res.textContent="講啊⋯⋯"; res.className="sq-res"; return; }
+      if(kind==="rec"){ res.textContent="聆聽中⋯⋯"; res.className="sq-res"; return; }
       if(kind==="err"){ stopRec(true); busy=false;
         res.textContent=DOWN; res.className="sq-res sq-down";
         bNext.disabled=true; bSkip.disabled=true; return; }
@@ -1413,13 +1436,13 @@ const SAY=(()=>{
     });
     if(!ok){ busy=false; return; }
     recording=true; bMic.classList.add("on");
-    let left=SEC; bMic.textContent="■ 停（"+left+"）";
-    timer=setInterval(()=>{ left--; bMic.textContent="■ 停（"+left+"）"; if(left<=0) stopRec(); },1000);
+    let left=SEC; bMic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>停止（'+left+'）</span>';
+    timer=setInterval(()=>{ left--; bMic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>停止（'+left+'）</span>'; if(left<=0) stopRec(); },1000);
   }
   function stopRec(silent){
     if(timer){ clearInterval(timer); timer=null; }
     if(!recording) return;
-    recording=false; bMic.classList.remove("on"); bMic.textContent="🎤 講";
+    recording=false; bMic.classList.remove("on"); bMic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>開始唸</span>';
     if(scoreSess){ if(silent){ scoreSess.abort(); scoreSess=null; busy=false; } else finishScore(); return; }
     if(!silent) ASR.stop();
     /* 麥克風留等 —— 考驗煞咧正關，免得逐題重討權限 */
@@ -1543,8 +1566,7 @@ function reset(){
   $("heat").style.transform="scaleX(0)";
   $("count").textContent=`0 / ${L.words.length}`;
   $("btnPlay").disabled=$("btnDemo").disabled=$("btnSkip").disabled=$("btnAns").disabled=false;
-  const n=L.words.reduce((a,o)=>a+o.w.length,0);
-  $("hint").textContent=`${L.name} —— 字盤有 ${n} 塊字磚，揣出正確个字照順序排。`;
+  $("hint").textContent="";
   $("textBox").classList.remove("on");
   if(sentAudio) sentAudio.pause();
   buildTray(); nextWord();
@@ -1566,6 +1588,14 @@ const line=(t,ms=2200)=>{say.textContent=t;say.classList.add("on");
   clearTimeout(line.t);line.t=setTimeout(()=>say.classList.remove("on"),ms);};
 function play(u){ if(audio) audio.pause(); audio=new Audio(BASE+u+".mp3"); audio.play().catch(()=>{}); }
 
+function syncSlotFocus(){
+  [...slotsEl.children].forEach((s, i)=>{
+    const isNext = (i === placed.length && cur && placed.length < cur.w.length);
+    s.classList.toggle("active", Boolean(isNext));
+    s.title = i < placed.length ? "點擊退回這個字磚" : "";
+  });
+}
+
 function nextWord(){
   renderDeveloperPanel();
   const left=L.words.map((o,i)=>i).filter(i=>!solved.has(i));
@@ -1580,6 +1610,7 @@ function nextWord(){
     d.className="slot"; d.onclick=()=>unplace(i);
     slotsEl.appendChild(d);
   });
+  syncSlotFocus();
   setTimeout(()=>play(cur.u),350);
 }
 
@@ -1588,6 +1619,7 @@ function pick(t,btn){
   placed.push({ch:t.ch,btn}); btn.classList.add("used");
   const s=slotsEl.children[placed.length-1];
   s.textContent=t.ch; s.classList.add("filled");
+  syncSlotFocus();
   if(placed.length===cur.w.length) check();
 }
 function unplace(i){
@@ -1597,6 +1629,7 @@ function unplace(i){
     const s=slotsEl.children[k]; s.textContent=""; s.classList.remove("filled");
   }
   placed.length=i;
+  syncSlotFocus();
 }
 
 function score(){
@@ -1619,11 +1652,11 @@ function check(){
     [...slotsEl.children].forEach(s=>{s.classList.remove("filled");s.classList.add("good");});
     play(cur.u); reveal(cur.w); solved.add(idx); score();
     showSentence(cur.w);
-    line(`${cur.w} —— 著咧！`,2200);
+    line(`${cur.w} —— 答對了！`,2200);
     setTimeout(nextWord,2500);
   }else{
     [...slotsEl.children].forEach(s=>s.classList.add("bad"));
-    line("毋著，再聽一擺看啊",2000);
+    line("順序或字不對喔，再聽一次試試看！",2000);
     setTimeout(()=>{
       [...slotsEl.children].forEach(s=>s.classList.remove("bad"));
       unplace(0); play(cur.u);
@@ -1662,7 +1695,7 @@ $("btnAns").onclick=()=>{
 };
 $("btnSkip").onclick=()=>{
   const left=L.words.map((o,i)=>i).filter(i=>!solved.has(i));
-  if(left.length<2) return line("賰這個爾咧",1800);
+  if(left.length<2) return line("只剩最後這題囉！",1800);
   window.track && window.track("skip_question", {lesson: L.tab || L.id, question: cur && cur.w});
   unplace(0);
   idx=left[(left.indexOf(idx)+1)%left.length];
@@ -1688,12 +1721,12 @@ function finish(){
   cur=null; slotsEl.innerHTML="";
   $("clue").textContent="全部好咧";
   $("btnPlay").disabled=$("btnDemo").disabled=$("btnSkip").disabled=$("btnAns").disabled=true;
-  line("全部到齊咧！",3600);
+  line("10 個詞全部拼完！即將進入「開口說挑戰」…",3600);
   const self=L.words.length-given.size;
   window.track && window.track("lesson_complete", {lesson: L.tab || L.id, correct: self, total: L.words.length});
   const base = given.size
-    ? `十個詞全部到齊。其中 ${self} 個係你自家拼出來个，${given.size} 個看過解答。`
-    : "十個詞全部係你自家拼出來个，一擺解答都無看。";
+    ? `10 個詞全部完成！其中 ${self} 個是自己拼對的，${given.size} 個看過解答。`
+    : "太厲害了！10 個詞全部自己拼對，沒有看解答！";
   $("hint").textContent = base;
   /* 到來上客繼續學：課 id「4-1-2」就是來上客「四年級(上) 第2課」 */
   const lsk = window.LaishangkeCTA && LaishangkeCTA.parseId(L.id);

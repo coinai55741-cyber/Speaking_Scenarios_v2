@@ -1290,32 +1290,32 @@ function renderQuestion(){
       <div class="rounded-2xl p-5 mb-5 border border-[#e2d9c2] shadow-sm fade-in" style="background:#fcfaf5;">
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2">
-            <span class="text-xl animate-spin">⏳</span>
-            <span class="text-[14px] font-bold" style="color:var(--indigo-5);">審題準備時間</span>
+            <svg width="18" height="18" style="width:18px;height:18px;flex-shrink:0" class="animate-spin text-[#33517A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            <span class="text-[14px] font-bold whitespace-nowrap" style="color:var(--indigo-5);">審題準備時間</span>
           </div>
-          <div class="text-[14px] font-extrabold text-[#A8462F]">
+          <div class="text-[14px] font-extrabold text-[#A8462F] whitespace-nowrap">
             剩餘 <span id="prep-timer-num" class="text-xl">${state.prepSecondsLeft}</span> 秒
           </div>
         </div>
         <div class="countdown-bar-wrap">
           <div id="prep-bar-fill" class="countdown-bar-fill" style="width:${pct}%; background:var(--gold);"></div>
         </div>
-        <div class="flex items-center justify-between mt-3 text-[12px] text-stone-500">
-          <span>🔔 準備時間結束時會自動「叮一聲」開始錄音作答</span>
-          <button type="button" onclick="skipPrep()" class="font-bold text-[#33517A] hover:underline cursor-pointer">跳過準備直接作答 ➔</button>
+        <div class="flex items-center justify-between gap-3 mt-3 text-[12px] text-stone-500">
+          <span class="inline-flex items-center gap-1.5"><svg width="15" height="15" style="width:15px;height:15px;flex-shrink:0" class="text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>準備時間結束時會自動「叮一聲」開始錄音作答</span></span>
+          <button type="button" onclick="skipPrep()" class="font-bold text-[#33517A] hover:underline cursor-pointer whitespace-nowrap">跳過準備直接作答 →</button>
         </div>
       </div>`;
     } else if (q.audio){
       prepBanner = `
-      <div class="rounded-2xl p-4 mb-5 border border-[#c9d6e3] shadow-sm fade-in flex items-center justify-between" style="background:#f0f4f9;">
+      <div class="rounded-2xl p-4 mb-5 border border-[#c9d6e3] shadow-sm fade-in flex items-center justify-between gap-3" style="background:#f0f4f9;">
         <div class="flex items-center gap-2.5">
-          <span class="text-xl ${isAudioPlaying ? 'animate-bounce' : 'animate-pulse'}">🔊</span>
+          <svg width="18" height="18" style="width:18px;height:18px;flex-shrink:0" class="text-[#33517A] ${isAudioPlaying ? 'animate-bounce' : 'animate-pulse'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <span class="text-[13.5px] font-bold" style="color:var(--indigo-5);">
             ${isAudioPlaying ? '題目語音播放中，請仔細聆聽…' : '聽取題目示範音'}
           </span>
         </div>
-        <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="text-[12px] font-semibold text-[#33517A] bg-white px-3 py-1 rounded-full border border-indigo-200 hover:bg-indigo-50 cursor-pointer">
-          ${isAudioPlaying ? '重聽一次 ↺' : '▶ 播放題目音'}
+        <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="text-[12px] font-semibold text-[#33517A] bg-white px-3 py-1 rounded-full border border-indigo-200 hover:bg-indigo-50 cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap">
+          ${isAudioPlaying ? '重聽一次' : '<svg width="13" height="13" style="width:13px;height:13px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>播放題目音</span>'}
         </button>
       </div>`;
     }
@@ -1330,8 +1330,8 @@ function renderQuestion(){
     <div class="rounded-2xl p-4 mb-5 border shadow-sm fade-in ${isUrgent ? 'border-red-300 bg-red-50/60' : 'border-amber-200 bg-amber-50/40'}">
       <div class="flex items-center justify-between mb-2">
         <div class="flex items-center gap-2">
-          <span class="text-lg ${isUrgent ? 'animate-bounce' : ''}">${isUrgent ? '⚠️' : '🎙️'}</span>
-          <span class="text-[13.5px] font-bold ${isUrgent ? 'text-red-700' : 'text-amber-900'}">作答倒數計時中</span>
+          <svg width="16" height="16" style="width:16px;height:16px;flex-shrink:0" class="${isUrgent ? 'animate-bounce text-red-600' : 'text-amber-700'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isUrgent ? '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>' : '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>'}</svg>
+          <span class="text-[13.5px] font-bold whitespace-nowrap ${isUrgent ? 'text-red-700' : 'text-amber-900'}">作答倒數計時中</span>
         </div>
         <div class="text-[13.5px] font-extrabold ${isUrgent ? 'text-red-600' : 'text-amber-800'}">
           限時剩餘 <span id="record-limit-seconds-num" class="text-xl">${state.recordLimitSecondsLeft}</span> 秒
@@ -1366,8 +1366,9 @@ function renderQuestion(){
     controls = `
     <div class="flex flex-col items-center gap-3 fade-in py-2">
       <div class="flex items-center gap-3">
-        <button type="button" onclick="playMyRecording()" class="play-btn rounded-full px-5 py-2.5 font-bold text-[13.5px] flex items-center gap-2 shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-transform">
-          <span>${isPreviewPlaying ? '⏸️ 正在播放作答…' : '▶ 試聽我的作答'}</span>
+        <button type="button" onclick="playMyRecording()" class="play-btn rounded-full px-5 py-2.5 font-bold text-[13.5px] inline-flex items-center gap-2 shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-transform whitespace-nowrap">
+          <svg width="15" height="15" style="width:15px;height:15px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isPreviewPlaying ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="6 4 20 12 6 20 6 4"/>'}</svg>
+          <span class="whitespace-nowrap">${isPreviewPlaying ? '正在播放作答…' : '試聽我的作答'}</span>
         </button>
         <button type="button" onclick="startRecording()" class="btn-ghost rounded-full px-4 py-2 font-medium text-[13px] border-stone-300 text-stone-600 hover:bg-stone-100">
           <span>↺</span> 重新錄音
@@ -1411,38 +1412,42 @@ function renderQuestion(){
           ${esc(q.type)}
         </span>
         ${q.audio ? `
-          <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="play-btn rounded-full px-3.5 py-1 text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer">
-            <span>🔊</span> ${isAudioPlaying ? '播放中…' : '播題目音'}
+          <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="play-btn rounded-full px-3.5 py-1 text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>${isAudioPlaying ? '播放中…' : '播題目音'}</span>
           </button>
         ` : ''}
       </div>
 
       ${q.rules ? `
         <div class="text-[12px] text-stone-500 bg-stone-50 p-3 rounded-xl border border-stone-100 mb-4 leading-relaxed font-sans">
-          <strong class="text-stone-700">📌 作答說明：</strong>${esc(q.rules)}
+          <strong class="text-stone-700">作答說明：</strong>${esc(q.rules)}
         </div>
       ` : ''}
 
       ${q.image ? `
         <div class="mb-4 text-center">
           <img src="${q.image}" alt="題目附圖" onclick="openImageModal('${q.image}')" class="img-zoomable max-h-56 mx-auto rounded-xl border border-stone-200 shadow-xs object-contain bg-stone-50 p-1" title="點擊可放大檢視圖片" />
-          <div class="text-[11px] text-stone-400 mt-1">🔍 點擊圖片可放大檢視</div>
+          <div class="text-[11px] text-stone-400 mt-1 inline-flex items-center justify-center gap-1"><svg width="12" height="12" style="width:12px;height:12px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>點擊圖片可放大檢視</span></div>
         </div>
       ` : ''}
 
       ${isRepetition ? `
         <!-- 複誦測驗專屬：隱藏文本與拼音，顯示專注聽音區塊 -->
         <div class="my-4 p-6 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-center">
-          <div class="text-4xl mb-2.5 ${isAudioPlaying ? 'animate-bounce' : ''}">🎧</div>
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-indigo-700 shadow-xs mb-2.5 ${isAudioPlaying ? 'animate-bounce' : ''}">
+            <svg width="24" height="24" style="width:24px;height:24px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </div>
           <div class="text-[16px] font-bold text-indigo-950 mb-1">
-            ${isAudioPlaying ? '🔊 題目示範語音播放中，請仔細聆聽…' : '請專心聆聽客語示範語音'}
+            ${isAudioPlaying ? '題目示範語音播放中，請仔細聆聽…' : '請專心聆聽客語示範語音'}
           </div>
           <div class="text-[12px] text-stone-500 mb-4">
             （正式認證考場不顯示文本與拼音；示範音播畢響鈴「叮！」一聲後請開口複誦）
           </div>
           <div class="flex items-center justify-center gap-3">
-            <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="play-btn rounded-full px-6 py-2.5 text-[13.5px] font-bold flex items-center gap-2 shadow-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer">
-              <span>${isAudioPlaying ? '🔄 重新播放示範語音' : '▶ 播放題目示範語音'}</span>
+            <button type="button" onclick="playQuestionAudio('${q.audio}', true)" class="play-btn rounded-full px-6 py-2.5 text-[13.5px] font-bold inline-flex items-center gap-2 shadow-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer whitespace-nowrap">
+              <svg width="15" height="15" style="width:15px;height:15px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>${isAudioPlaying ? '重新播放示範語音' : '播放題目示範語音'}</span>
             </button>
           </div>
         </div>
@@ -1453,13 +1458,14 @@ function renderQuestion(){
     </div>
 
     ${notice ? `
-    <div class="rounded-2xl p-4 mb-4 border shadow-sm fade-in ${notice.kind === 'ai' ? 'border-blue-300 bg-blue-50/70 text-blue-800' : (notice.down ? 'border-red-300 bg-red-50/70 text-red-800' : 'border-amber-200 bg-amber-50/60 text-amber-900')} text-[14px] font-bold text-center">
-      ⚠️ ${esc(notice.text)}
+    <div class="rounded-2xl p-4 mb-4 border shadow-sm fade-in flex items-center justify-center gap-2 ${notice.kind === 'ai' ? 'border-blue-300 bg-blue-50/70 text-blue-800' : (notice.down ? 'border-red-300 bg-red-50/70 text-red-800' : 'border-amber-200 bg-amber-50/60 text-amber-900')} text-[14px] font-bold text-center">
+      <svg width="16" height="16" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+      <span>${esc(notice.text)}</span>
     </div>` : ''}
 
     <!-- 錄音控制卡片 -->
     <div class="card rounded-2xl p-6 mb-4 border border-stone-200 shadow-sm">
-      ${state.evaluating ? `<div class="text-center py-6 text-[14px] font-bold pulse-text" style="color:var(--indigo-5);">⏳ 評分中，請稍候⋯</div>` : controls}
+      ${state.evaluating ? `<div class="text-center py-6 text-[14px] font-bold pulse-text inline-flex w-full items-center justify-center gap-2" style="color:var(--indigo-5);"><svg width="16" height="16" style="width:16px;height:16px;flex-shrink:0" class="animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>評分中，請稍候⋯</span></div>` : controls}
     </div>
 
     <!-- 備用音檔上傳 -->
@@ -1483,9 +1489,9 @@ function renderQuestion(){
 
     <!-- 右下角固定跳過此題按鈕（服務暫停鎖住時不顯示） -->
     <div class="fixed bottom-6 right-6 z-40" ${locked ? 'hidden' : ''}>
-      <button type="button" onclick="skipCurrentQuestion()" class="group flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 backdrop-blur border border-stone-300 text-stone-700 shadow-md hover:bg-amber-50 hover:text-amber-900 hover:border-amber-300 hover:shadow-lg transition-all text-[13.5px] font-semibold cursor-pointer active:scale-95">
+      <button type="button" onclick="skipCurrentQuestion()" class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 backdrop-blur border border-stone-300 text-stone-700 shadow-md hover:bg-amber-50 hover:text-amber-900 hover:border-amber-300 hover:shadow-lg transition-all text-[13.5px] font-semibold cursor-pointer active:scale-95 whitespace-nowrap">
         <span>跳過此題</span>
-        <span class="group-hover:translate-x-1 transition-transform">⏩</span>
+        <svg width="15" height="15" style="width:15px;height:15px;flex-shrink:0" class="group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
       </button>
     </div>
   </div>
@@ -1513,7 +1519,8 @@ function renderResultItem(item, idx){
         <span class="text-stone-400 font-normal">題目：</span>${esc(item.question)}
       </div>
       <div class="p-3.5 rounded-xl bg-indigo-50/40 text-indigo-900 text-[12.5px] flex items-center justify-center gap-2 border border-indigo-100">
-        <span>🎙️ 已完成作答（${item.seconds || 0} 秒），系統正在背景執行客語語音辨識與評審，完成後自動更新成績…</span>
+        <svg width="16" height="16" style="width:16px;height:16px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        <span>已完成作答（${item.seconds || 0} 秒），系統正在背景執行客語語音辨識與評審，完成後自動更新成績…</span>
       </div>
     </div>`;
   }
@@ -1533,12 +1540,14 @@ function renderResultItem(item, idx){
         <div>
           ${isAIEval 
             ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full text-indigo-700 border border-indigo-200" style="background:#eef2ff;">
-                <span>⭐️</span> AI 評閱建議
+                <svg width="13" height="13" style="width:13px;height:13px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>AI 評閱建議</span>
                </span>${modelUsed ? `<div class="text-[11px] text-stone-500" style="margin-top:4px;overflow-wrap:anywhere;">本次評閱：${esc(modelUsed)}</div>` : ''}`
             : (item.scoreType === 'skipped'
-                ? `<span class="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-500 border border-stone-200 font-medium">⏭️ 略過未作答</span>`
+                ? `<span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-500 border border-stone-200 font-medium"><svg width="12" height="12" style="width:12px;height:12px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg><span>略過未作答</span></span>`
                 : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    <span>🎙️</span> 發音聲學評量 (GOP)
+                    <svg width="13" height="13" style="width:13px;height:13px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    <span>發音聲學評量 (GOP)</span>
                    </span>`
               )
           }
@@ -1551,13 +1560,13 @@ function renderResultItem(item, idx){
 
       ${item.transcript ? `
         <div class="text-[12.5px] mb-3 text-stone-600 bg-stone-50 border border-stone-200 p-2.5 rounded-xl flex items-start gap-1.5">
-          <span class="text-indigo-600">🗣️</span>
+          <svg width="15" height="15" style="width:15px;height:15px;flex-shrink:0;margin-top:2px" class="text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <div style="white-space:pre-wrap;"><strong class="text-stone-700">考生作答語音轉譯：</strong>「${esc(item.transcript)}」</div>
         </div>
       ` : (
         item.seconds > 0 && item.scoreType !== 'skipped' ? `
           <div class="text-[12px] mb-3 text-stone-500 bg-stone-50/80 border border-stone-200/80 p-2 rounded-xl flex items-center gap-1.5 font-sans">
-            <span class="text-indigo-600">🎙️</span>
+            <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" class="text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
             <span>已完成口語錄音作答（${item.seconds} 秒）</span>
           </div>
         ` : ''
@@ -1567,20 +1576,23 @@ function renderResultItem(item, idx){
         <!-- AI 評審三大面向維度卡 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2 my-3.5">
           <div class="p-3 rounded-xl border border-indigo-100 bg-indigo-50/40 text-[12px]">
-            <div class="font-bold text-indigo-900 flex items-center gap-1 mb-1">
-              <span>🎯</span> 切題程度
+            <div class="font-bold text-indigo-900 flex items-center gap-1.5 mb-1">
+              <svg width="13" height="13" style="width:13px;height:13px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>切題程度</span>
             </div>
             <p class="text-stone-600 leading-relaxed">${esc(fb.relevance)}</p>
           </div>
           <div class="p-3 rounded-xl border border-purple-100 bg-purple-50/40 text-[12px]">
-            <div class="font-bold text-purple-900 flex items-center gap-1 mb-1">
-              <span>🗣️</span> 客語用詞道地度
+            <div class="font-bold text-purple-900 flex items-center gap-1.5 mb-1">
+              <svg width="13" height="13" style="width:13px;height:13px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>客語用詞道地度</span>
             </div>
             <p class="text-stone-600 leading-relaxed">${esc(fb.vocabulary)}</p>
           </div>
           <div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/40 text-[12px]">
-            <div class="font-bold text-emerald-900 flex items-center gap-1 mb-1">
-              <span>📝</span> 語法流暢度
+            <div class="font-bold text-emerald-900 flex items-center gap-1.5 mb-1">
+              <svg width="13" height="13" style="width:13px;height:13px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>語法流暢度</span>
             </div>
             <p class="text-stone-600 leading-relaxed">${esc(fb.grammar)}</p>
           </div>
@@ -1588,8 +1600,9 @@ function renderResultItem(item, idx){
 
         <!-- 考官講評 -->
         <div class="mb-3 text-[12.5px] bg-amber-50/60 border border-amber-200/80 p-3 rounded-xl">
-          <div class="font-bold text-amber-900 mb-1 flex items-center gap-1">
-            <span>💡</span> 考官總評：
+          <div class="font-bold text-amber-900 mb-1 flex items-center gap-1.5">
+            <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            <span>考官總評：</span>
           </div>
           <p class="text-stone-700 leading-relaxed" style="white-space:pre-wrap;">${esc(fb.critique)}</p>
         </div>
@@ -1638,7 +1651,7 @@ function renderResult(){
         <div class="rounded-2xl p-4 mb-6 bg-indigo-50/80 border border-indigo-200/80 flex items-center gap-3 shadow-xs">
           <span class="spinner" style="width:16px; height:16px; border-top-color: var(--indigo-4); border-color: rgba(51,81,122,0.2);"></span>
           <div class="text-[12.5px] text-indigo-950 leading-relaxed">
-            <strong>⚡ 背景非同步評分中：</strong>系統正在背景並行進行客語語音辨識與 AI 考官講評，評分完成時各題卡片會<strong>自動即時更新</strong>，無需重新整理頁面。
+            <strong>背景非同步評分中：</strong>系統正在背景並行進行客語語音辨識與 AI 考官講評，評分完成時各題卡片會<strong>自動即時更新</strong>，無需重新整理頁面。
           </div>
         </div>
       ` : ''}

@@ -1240,7 +1240,7 @@ h1 {
   z-index: 2;
   display: block;
   color: #1d2f5f;
-  font-size: 21px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.2;
 }
@@ -1278,8 +1278,8 @@ h1 {
 
 .bubble-two span {
   inset: 13px 34px 36px 18px;
-  font-size: 17px;
-  line-height: 1.18;
+  font-size: 12px;
+  line-height: 1.22;
 }
 
 .area-card .area-art {

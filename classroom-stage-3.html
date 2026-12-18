@@ -13,7 +13,7 @@
 <script src="./speech-api-config.js?v=20261201"></script>
 <script src="./hakka-pinyin-match.js?v=20261116-pinyin1"></script>
 <script src="./hakka-score.js?v=20261116-score1"></script>
-<script src="/laishangke-cta.js?v=20261203-corner3"></script>
+<script src="/laishangke-cta.js?v=20261218-pill1"></script>
 <style>
   :root{--indigo:#1F3A5F;--grain:#E8C87A;--paper:#FDFBF5;--bamboo:#4A7A5E;
         --lantern:#C0392B;--brick:#A8553A;--ink:#20242B}
@@ -346,22 +346,22 @@
   <div class="card">
     <div class="hak" id="hak"></div>
     <div class="gloss" id="gloss"></div>
-    <button class="listen" id="listen">聽一擺</button>
+    <button class="listen" id="listen" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>再聽一次</span></button>
 
     <div class="target">題目拼音</div>
     <div class="targ" id="targ"></div>
-    <button class="peek" id="peek">看一下</button>
+    <button class="peek" id="peek">看提示</button>
 
-    <div class="slot empty" id="slot">用下背个鍵盤拼出來</div>
+    <div class="slot empty" id="slot">請用下方鍵盤拼出客語拼音</div>
     <div class="verdict" id="verdict"></div>
   </div>
 
   <div class="say" id="say">
-    <h2>拼著咧，這下念看啊</h2>
-    <p>搉一下開始，對著麥克風念這隻詞，念煞再搉一下送出</p>
-    <button class="mic" id="mic">開始講</button>
+    <h2>拼對了，接下來開口唸看看！</h2>
+    <p>點擊「開始唸」，對著麥克風唸出這個詞，唸完再點一次「送出」</p>
+    <button class="mic" id="mic">開始唸</button>
     <div class="heard" id="heard"></div>
-    <button class="demo" id="demo" data-dev-only>（無接辨識服務？搉這位算佢念著）</button>
+    <button class="demo" id="demo" data-dev-only>（沒有辨識服務？點這裡直接通過）</button>
   </div>
 
   <div class="kb" id="kb">
@@ -377,8 +377,8 @@
   </div>
 
   <div class="row">
-    <button id="skip">跳過</button>
-    <button class="go" id="next" disabled>下一隻</button>
+    <button id="skip">跳過這題</button>
+    <button class="go" id="next" disabled>下一題</button>
   </div>
   <div id="lskSlot"></div>
 
@@ -562,7 +562,7 @@ function show(){
   $("targ").textContent = q.p;
   hidden = true;                       /* 逐題重新囥矇矇个，愛自家撳「看一下」 */
   $("targ").classList.add("hide");
-  $("peek").textContent = "看一下";
+  $("peek").textContent = "看提示";
   $("say").classList.remove("live");
   $("kb").classList.remove("hide");
   $("pass").classList.remove("on");
@@ -572,7 +572,7 @@ function show(){
   $("mic").disabled = false;
   $("next").disabled = true;
   $("verdict").textContent = ""; $("verdict").className = "verdict";
-  $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 隻";
+  $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 題";
   lanterns();
   draw();
   render();                       /* 輸入格歸零（毋做得留等頂一題个字） */
@@ -580,11 +580,11 @@ function show(){
 }
 
 function done(){
-  $("hak").textContent = "煞咧";
-  $("gloss").textContent = DATA[li].g + " 一課全過";
+  $("hak").textContent = "完成！";
+  $("gloss").textContent = DATA[li].g + " 本課全部通過";
   if(!doneTracked){ doneTracked = true; window.track && window.track("lesson_complete", {lesson: DATA[li].g, total: list.length}); }   /* 煞咧再撳「跳過」毋重記 */
   typed = "";
-  $("targ").textContent = ""; $("slot").textContent = "揀別課抑係再來一擺";
+  $("targ").textContent = ""; $("slot").textContent = "可選擇其他單元或再玩一次";
   $("slot").className = "slot empty";
   $("verdict").textContent = ""; $("verdict").className = "verdict";
   $("say").classList.remove("live"); $("kb").classList.add("hide");
@@ -608,7 +608,7 @@ $("listen").onclick = () => { if(list[at]) window.track && window.track("replay_
 $("peek").onclick = () => {
   hidden = !hidden;
   $("targ").classList.toggle("hide", hidden);
-  $("peek").textContent = hidden ? "看一下" : "遮起來";
+  $("peek").textContent = hidden ? "看提示" : "隱藏提示";
 };
 
 /* ── 鍵盤 ──────────────────────────────────────── */
@@ -618,8 +618,8 @@ function draw(){
   $("kbtone").innerHTML = TONES.filter(t => DIALECT_TONES.includes(t)).map(t =>
     '<button class="k tone" data-t="'+t+'">'+t+'</button>').join("")
     + '<button class="k fn" data-t=" ">空白</button>'
-    + '<button class="k fn" data-a="back">退一格</button>'
-    + '<button class="k fn" data-a="clear">清淨</button>';
+    + '<button class="k fn" data-a="back">退格</button>'
+    + '<button class="k fn" data-a="clear">清除</button>';
   document.querySelectorAll(".k").forEach(b => {
     b.onclick = () => press(b.dataset.a || null, b.dataset.t);
   });
@@ -652,14 +652,14 @@ function render(){
   const q = list[at]; if(!q) return;
   const s = $("slot"), v = $("verdict");
   if(!typed){
-    s.className = "slot empty"; s.textContent = "用下背个鍵盤拼出來";
+    s.className = "slot empty"; s.textContent = "請用下方鍵盤拼出客語拼音";
     v.textContent = ""; v.className = "verdict"; return;
   }
   s.textContent = typed;
   const t = norm(typed), goal = norm(q.p);
   if(t === goal){
     s.className = "slot ok";
-    v.textContent = "拼著咧"; v.className = "verdict ok";
+    v.textContent = "拼對了！"; v.className = "verdict ok";
     stage = "say";
     $("kb").classList.add("hide");
     $("say").classList.add("live");
@@ -669,7 +669,7 @@ function render(){
     v.textContent = ""; v.className = "verdict";
   }else{
     s.className = "slot bad";
-    v.textContent = "這下毋著咧，退一格試看啊"; v.className = "verdict bad";
+    v.textContent = "這裡拼錯囉，點「退格」試試看"; v.className = "verdict bad";
   }
 }
 
@@ -816,7 +816,7 @@ function onState(kind, msg){
   const h = $("heard");
   if(kind === "wait"){ h.textContent = msg || "連線中⋯⋯"; return; }
   if(kind === "rec"){
-    h.textContent = "聽等⋯⋯　念煞就搉「送出」";
+    h.textContent = "聆聽中⋯⋯唸完請點「送出」";
     $("mic").disabled = false;
     $("mic").classList.add("rec");
     $("mic").textContent = "送出";
@@ -840,7 +840,7 @@ async function getMic(){
 function releaseMic(){
   micOn = false; clearTimeout(capTimer);
   $("mic").disabled = false;                  /* 聲音軌留等，下一擺毋使再問 */
-  $("mic").classList.remove("rec"); $("mic").textContent = "開始講";
+  $("mic").classList.remove("rec"); $("mic").textContent = "開始唸";
 }
 addEventListener("pagehide", () => {
   if(micStream){ micStream.getTracks().forEach(t => t.stop()); micStream = null; }
@@ -860,18 +860,18 @@ async function judge(got){
   }
   if(heard) window.track && window.track("answer_result", {lesson: DATA[li].g, question: q.w, result: (a.ok === a.n && a.n > 0) ? "correct" : "wrong"});
   if(a.ok === a.n && a.n > 0){
-    $("heard").innerHTML = "念著咧：<b>" + q.w + "</b>";
+    $("heard").innerHTML = "唸對了：<b>" + q.w + "</b>";
     passed();
     return;
   }
   if(heard) countWrong();
   const marks = exp.map((c,i) => (a.hit[i] ? '<b>'+c+'</b>' : '<s>'+c+'</s>')).join("");
-  $("heard").innerHTML = (heard ? "" : "無聽著聲。　")
-    + marks + "　再念一擺看啊。"
+  $("heard").innerHTML = (heard ? "" : "沒聽到聲音。　")
+    + marks + "　再唸一次看看。"
     + (heard && wrongTries >= MAX_WRONG ? "<br>" + GIVE_UP_MSG : "");
 }
-/* ── 服務暫停：鎖住這隻（毋開「下一隻」），請稍後再試；念三擺毋著：放佢撳「下一隻」，毋算通過 ── */
-const MAX_WRONG = 3, GIVE_UP_MSG = "這題先到這裡，可以按「下一隻」繼續，也可以再念一次。";
+/* ── 服務暫停：鎖住這題，請稍後再試；念三擺不對開放跳下一題 ── */
+const MAX_WRONG = 3, GIVE_UP_MSG = "這題先到這裡，可以按「下一題」繼續，也可以再唸一次。";
 let wrongTries = 0;
 function serviceDown(){
   if(stage !== "say") return;
@@ -899,20 +899,20 @@ async function finishScore(){
   if(list[at] !== q || stage !== "say") return;
   if(r.ok) $("skip").disabled = false;
   if(r.ok) window.track && window.track("answer_result", {lesson: DATA[li].g, question: q.w, result: r.pass ? "correct" : "wrong"});
-  if(r.ok && r.pass){ $("heard").innerHTML = "念著咧：<b>" + q.w + "</b>"; passed(); return; }
-  if(r.ok){ countWrong(); $("heard").innerHTML = "還差兜仔，撳「聽一擺」再跈等念看啊。" + (wrongTries >= MAX_WRONG ? "<br>" + GIVE_UP_MSG : ""); return; }
-  if(r.silent){ $("heard").innerHTML = "無聽著聲。靠近麥克風再念一擺。"; return; }
+  if(r.ok && r.pass){ $("heard").innerHTML = "唸對了：<b>" + q.w + "</b>"; passed(); return; }
+  if(r.ok){ countWrong(); $("heard").innerHTML = "還差一點點，按「再聽一次」跟著唸看看。" + (wrongTries >= MAX_WRONG ? "<br>" + GIVE_UP_MSG : ""); return; }
+  if(r.silent){ $("heard").innerHTML = "沒聽到聲音，請靠近麥克風再唸一次。"; return; }
   serviceDown();                            /* 長問評分失敗：服務暫停，毋算念毋著 */
 }
 async function startRec(){
   if(stage !== "say" || micOn) return;
   const method = scoreMethod();
   if(method === "none"){ $("heard").innerHTML = "這題目前無法評分。"; return; }
-  if(method !== "changwen" && !ASR_URL){ $("heard").innerHTML = "還吂設定辨識服務。搉下背該條算佢念著。"; return; }
+  if(method !== "changwen" && !ASR_URL){ $("heard").innerHTML = "尚未設定語音辨識服務。"; return; }
   let st;
   try{ st = await getMic(); }
   catch(e){
-    $("heard").innerHTML = "開毋著麥克風。看下瀏覽器有無准。"; return;
+    $("heard").innerHTML = "無法開啟麥克風，請確認瀏覽器已允許權限。"; return;
   }
   if(method === "changwen"){
     micOn = true;

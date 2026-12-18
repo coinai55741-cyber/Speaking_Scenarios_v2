@@ -4,7 +4,7 @@
   <script src="/analytics.js?v=20261202-cta4"></script>
 <script src="/answer-sfx.js?v=20261209-sfx1"></script>
   <script src="/dev-lock.js?v=20261117"></script>
-  <script src="/laishangke-cta.js?v=20261203-corner3"></script>
+  <script src="/laishangke-cta.js?v=20261218-pill1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>庄頭廣播電台</title>
@@ -37,7 +37,7 @@
     padding:13px 17px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
   .logo{font-family:"HAKKAsong","Noto Serif TC",serif;font-size:16px;font-weight:900;letter-spacing:.14em}
   .logo b{color:var(--gold)}
-  .lsk-top{margin:-4px 4px 10px;text-align:right;color:var(--ink)}
+  .lsk-top{margin:0 0 12px;text-align:center;color:var(--ink)}
   #lskSlot .lsk-cta{text-align:left}
   .sig{flex:1;min-width:170px;display:flex;align-items:center;gap:9px}
   .sig span{font-size:11px;color:var(--dim);letter-spacing:.16em;white-space:nowrap}
@@ -48,16 +48,19 @@
   .combo b{color:var(--gold);font-size:17px}
 
   /* 波形與播放按鈕 */
-  .wave-wrap{display:flex;align-items:center;gap:12px;background:#0E141A;border:1px solid var(--line);border-radius:12px;padding:0 12px 0 10px;margin-bottom:12px;height:46px;overflow:hidden}
-  .wave-play{width:32px;height:32px;border-radius:50%;background:var(--gold);color:#12191F;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .16s,background .2s}
-  .wave-play:hover{transform:scale(1.1);filter:brightness(1.1)}
-  .wave-play svg{width:16px;height:16px;fill:currentColor}
+  .wave-wrap{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .wave-play{height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--gold);color:#12191F;border:0;
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;flex-shrink:0;
+    font-family:"Noto Sans TC";font-size:13.5px;font-weight:900;white-space:nowrap;transition:transform .16s,background .2s}
+  .wave-play:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  .wave-play svg{width:16px;height:16px;fill:currentColor;flex:none}
   .wave-play .icon-pause{display:none}
   .wave-play.playing{background:var(--rose);color:#fff}
   .wave-play.playing .icon-play{display:none}
   .wave-play.playing .icon-pause{display:block}
-  .wave{height:100%;flex:1;display:flex;align-items:center;gap:2px;justify-content:center;overflow:hidden}
-  .wv{width:3px;border-radius:2px;background:var(--line);transition:background .4s,height .3s}
+  .wave{height:46px;flex:1;min-width:0;display:flex;align-items:center;gap:2.5px;justify-content:center;
+    background:#0E141A;border:1px solid var(--line);border-radius:12px;padding:0 16px;overflow:hidden}
+  .wv{width:3.5px;flex:none;border-radius:2px;background:var(--line);transition:background .4s,height .3s}
   .wv.on{background:var(--cyan)}
   .wv.gap{background:var(--rose);opacity:.55}
   .wave.play .wv.on{animation:jig .5s infinite}
@@ -73,6 +76,14 @@
     padding:9px 20px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:"Noto Sans TC"}
   .spk:hover{filter:brightness(1.1)}
 
+  .guide-steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;
+    margin:0 0 12px;padding:7px 12px;border-radius:10px;background:rgba(217,174,95,.09);
+    border:1px solid rgba(217,174,95,.22);font-size:12.5px;color:var(--ink);line-height:1.4}
+  .guide-steps span{display:inline-flex;align-items:center;gap:5px}
+  .guide-steps i{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;
+    background:var(--gold);color:#12191F;font-style:normal;font-size:11px;font-weight:900;line-height:1}
+  .guide-steps em{font-style:normal;color:var(--dim)}
+  @media(max-width:600px){.guide-steps{font-size:11.5px;gap:4px 8px;padding:6px 10px}}
   .line{display:flex;flex-wrap:wrap;gap:3px 2px;justify-content:center;padding:4px 0}
   .u{min-width:34px;text-align:center;padding:3px 2px;border-radius:8px;transition:background .25s}
   .u .h{font-family:"HAKKAsong","Noto Serif TC",serif;font-size:22px;font-weight:600;line-height:1.5}
@@ -81,6 +92,7 @@
   .slot{display:inline-block;min-width:50px;height:21px;line-height:21px;margin-top:2px;
     border-bottom:2px dashed var(--rose);background:rgba(176,96,92,.14);border-radius:5px;
     font-size:11.5px;color:var(--gold);transition:.2s}
+  .slot.next-slot{border-bottom:2px solid var(--gold);background:rgba(217,174,95,.22);box-shadow:0 0 0 2px rgba(217,174,95,.28)}
   .slot.hot{background:rgba(217,174,95,.34);border-color:var(--gold)}
   .slot.done{border-bottom:2px solid var(--jade);background:rgba(78,140,116,.26);color:var(--ink)}
   .slot.bad{animation:flash .7s}
@@ -94,7 +106,7 @@
   .scene svg{display:block;width:100%;height:auto}
   .tray{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .syl{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;
-    padding:9px 15px;cursor:grab;font-size:15px;transition:.16s;touch-action:none}
+    padding:9px 15px;cursor:pointer;font-size:15px;transition:.16s;touch-action:none}
   .syl:hover{transform:translateY(-4px);border-color:var(--gold)}
   .syl.hold{opacity:.28}
   .syl.used{display:none}
@@ -106,7 +118,9 @@
 
   .bar{margin-top:13px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
   .t{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;
-    padding:9px 16px;font-size:13.5px;cursor:pointer;font-family:"Noto Sans TC";transition:.18s}
+    padding:9px 16px;font-size:13.5px;cursor:pointer;font-family:"Noto Sans TC";transition:.18s;
+    display:inline-flex;align-items:center;gap:6px}
+  .t svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
   .t:hover{border-color:var(--gold)}
   .t:disabled{opacity:.3;cursor:default}
   .t.go{background:var(--gold);color:#12191F;border-color:var(--gold);font-weight:700}
@@ -361,7 +375,7 @@
   <div class="top">
     <div class="logo">客庄<b>廣播電台</b></div>
     <div class="sig"><span>訊 號</span><div class="sbar"><i id="sig"></i></div></div>
-    <div class="combo">連紲 <b id="combo">0</b>　修好 <b id="fix">0</b>/10</div>
+    <div class="combo">連續答對 <b id="combo">0</b>　已修復 <b id="fix">0</b>/10</div>
     <label class="mode-toggle" title="顯示內部檢視與開發者面板" data-dev-toggle>
       <input id="debugToggle" type="checkbox">
       <span>開發者模式</span>
@@ -373,15 +387,22 @@
     <button class="wave-play" id="btnWavePlay" type="button" aria-label="播放或暫停廣播" title="播放 / 暫停">
       <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z"/></svg>
       <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      <span id="wavePlayLabel">聽廣播</span>
     </button>
     <div class="wave" id="wave"></div>
   </div>
 
   <div class="card">
+    <div class="guide-steps" aria-label="操作步驟">
+      <span><i>1</i> 點左側播放聽錄音</span>
+      <em>→</em>
+      <span><i>2</i> 點擊或拖曳下方拼音補齊空格</span>
+      <em>→</em>
+      <span><i>3</i> 修好後可練習跟讀或直接下一段</span>
+    </div>
     <div class="meta">
       <span class="who" id="who">阿婆</span>
       <span class="word" id="word"></span>
-      <button class="spk" id="spk">🔊 聽錄音</button>
     </div>
     <div class="line" id="line"></div>
     <div id="asrOut"></div>
@@ -392,11 +413,11 @@
   <div class="tray" id="tray"></div>
 
   <div class="bar">
-    <button class="t" id="bAns">解答</button>
-    <button class="t rec" id="bRec" disabled>● 跟等唸</button>
-    <button class="t" id="bMine" disabled>▶ 聽自家个</button>
-    <button class="t go" id="bNext" disabled>下一段 →</button>
-    <span class="note" id="note">訊號分雜音蓋忒咧 —— 聽錄音，將無去个音節補轉來。</span>
+    <button class="t" id="bAns">看解答</button>
+    <button class="t rec" id="bRec" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>跟著唸（錄音）</span></button>
+    <button class="t" id="bMine" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>重聽我的錄音</span></button>
+    <button class="t go" id="bNext" disabled><span>下一段</span><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    <span class="note" id="note">聽上方廣播錄音，點擊或拖曳下方拼音方塊補齊缺漏的音節。</span>
   </div>
 </div>
 <div id="gt"></div>
@@ -411,16 +432,16 @@
     <path d="M45 66 h22 M42 78 h28" stroke="#D9AE5F" stroke-width="2.6"/>
     <circle cx="56" cy="20" r="5.5" fill="#FFE3AE"/>
   </svg>
-  <h2>訊號通咧！</h2>
+  <h2>訊號恢復正常！</h2>
   <p class="sub" id="overSub"></p>
   <div class="stats">
-    <div class="st gold"><b id="oSig">0%</b><span>訊 號</span></div>
-    <div class="st"><b id="oClean">0</b><span>一擺就著</span></div>
-    <div class="st"><b id="oBest">0</b><span>最長連紲</span></div>
+    <div class="st gold"><b id="oSig">0%</b><span>訊號強度</span></div>
+    <div class="st"><b id="oClean">0</b><span>一次答對</span></div>
+    <div class="st"><b id="oBest">0</b><span>最高連勝</span></div>
   </div>
   <div class="overbtn">
-    <button class="t go" id="oPlay">▶ 連紲播十段</button>
-    <button class="t" id="oAgain">再修一擺</button>
+    <button class="t go" id="oPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>連續播放十段</span></button>
+    <button class="t" id="oAgain">再玩一次</button>
   </div>
   <div id="lskSlot"></div>
 </div></div>
@@ -727,16 +748,18 @@ function build(){
     const b=document.createElement("button");
     b.className="syl"; b.dataset.s=y; b.textContent=y;
     b.addEventListener("pointerdown",e=>{
-      e.preventDefault(); drag={s:y,btn:b};
-      b.classList.add("hold"); gt.textContent=y; gt.classList.add("on");
-      mv(e.clientX,e.clientY); b.setPointerCapture?.(e.pointerId);
+      e.preventDefault(); drag={s:y,btn:b,x0:e.clientX,y0:e.clientY,moved:false};
+      b.setPointerCapture?.(e.pointerId);
     });
     tray.appendChild(b);
   });
+  syncNextSlot();
   $("bNext").disabled=true; $("bRec").disabled=true; $("bMine").disabled=true; $("bAns").disabled=false;
+  $("bRec").classList.remove("on");
+  $("bRec").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>跟著唸（錄音）</span>';
   myUrl=null;
   $("asrOut").textContent="";
-  $("note").textContent="訊號分雜音蓋忒咧 —— 聽錄音，將無去个音節補轉來。";
+  $("note").textContent="聽上方廣播錄音，點擊或拖曳下方拼音方塊補齊缺漏的音節。";
   setTimeout(()=>play(S[q.si].u),400);
   renderDeveloperPanel();
 }
@@ -745,6 +768,8 @@ function stopKara(){
   waveEl.classList.remove("play");
   const pBtn=$("btnWavePlay");
   if(pBtn) pBtn.classList.remove("playing");
+  const pLab=$("wavePlayLabel");
+  if(pLab) pLab.textContent="聽廣播";
 }
 function play(u){
   stopKara();
@@ -756,11 +781,15 @@ function play(u){
     waveEl.classList.add("play");
     const pBtn=$("btnWavePlay");
     if(pBtn) pBtn.classList.add("playing");
+    const pLab=$("wavePlayLabel");
+    if(pLab) pLab.textContent="播放中";
   };
   audio.play().catch(()=>{});
   waveEl.classList.add("play");
   const pBtn=$("btnWavePlay");
   if(pBtn) pBtn.classList.add("playing");
+  const pLab=$("wavePlayLabel");
+  if(pLab) pLab.textContent="播放中";
 }
 function togglePlay(){
   if(audio && !audio.paused && !audio.ended){
@@ -773,26 +802,21 @@ function togglePlay(){
 }
 
 const slots=()=>[...document.querySelectorAll("#line .slot:not(.done)")];
+function syncNextSlot(){
+  document.querySelectorAll("#line .slot").forEach(s=>s.classList.remove("next-slot"));
+  const next=slots()[0];
+  if(next) next.classList.add("next-slot");
+}
 function slotAt(x,y){
   return slots().find(s=>{const r=s.getBoundingClientRect();
     return x>=r.left-8&&x<=r.right+8&&y>=r.top-8&&y<=r.bottom+8;});
 }
-window.addEventListener("pointermove",e=>{
-  if(!drag) return; mv(e.clientX,e.clientY);
-  const s=slotAt(e.clientX,e.clientY);
-  slots().forEach(x=>x.classList.toggle("hot",x===s));
-});
-window.addEventListener("pointerup",e=>{
-  if(!drag) return;
-  const {s:syl,btn}=drag, g=slotAt(e.clientX,e.clientY);
-  btn.classList.remove("hold"); gt.classList.remove("on");
-  slots().forEach(x=>x.classList.remove("hot"));
-  drag=null;
+function placeSyl(g, syl, btn){
   if(!g) return;
   const q=Q[i], sen=S[q.si], k=+g.dataset.k;
   if(sen.sy[k]===syl){
     g.textContent=syl; g.classList.add("done"); done[k]=1;
-    btn.classList.add("used"); waveFix(k);
+    btn.classList.add("used"); waveFix(k); syncNextSlot();
     if(Object.keys(done).length===q.span.length){
       window.track && window.track("answer_result", { lesson: LESSON_NAME, question: q.w, result: "correct" });
       finish();
@@ -804,9 +828,30 @@ window.addEventListener("pointerup",e=>{
     quake();
     const cor=sen.sy[k], strip=x=>x.replace(/[ˊˇˋ+]/g,"");
     $("note").innerHTML = strip(cor)===strip(syl)
-      ? "音對咧，<b>聲調毋著</b> —— 聽聽看這隻音真正在㖠位。"
-      : "毋係這隻音 —— 聽聽看佢真正在㖠位。";
+      ? "拼音對了，但<b>聲調不對喔</b> —— 再聽一次確認聲調。"
+      : "不是這個音節喔 —— 再聽一次廣播試試看！";
   }
+}
+window.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  if(!drag.moved && Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0)>6){
+    drag.moved=true;
+    drag.btn.classList.add("hold");
+    gt.textContent=drag.s; gt.classList.add("on");
+  }
+  if(!drag.moved) return;
+  mv(e.clientX,e.clientY);
+  const s=slotAt(e.clientX,e.clientY);
+  slots().forEach(x=>x.classList.toggle("hot",x===s));
+});
+window.addEventListener("pointerup",e=>{
+  if(!drag) return;
+  const {s:syl,btn,moved}=drag;
+  btn.classList.remove("hold"); gt.classList.remove("on");
+  slots().forEach(x=>x.classList.remove("hot"));
+  drag=null;
+  const g = moved ? slotAt(e.clientX,e.clientY) : slots()[0];
+  placeSyl(g, syl, btn);
 });
 
 function showScene(si){
@@ -825,15 +870,14 @@ function finish(){
   $("bNext").disabled = i>=Q.length-1;
   $("bRec").disabled=false; $("bAns").disabled=true;
   showScene(q.si);
-  const cheer = combo>=3 ? `連紲 ${combo} 段一擺就著！訊號當強。`
-              : clean ? "一擺就著 —— 這段修好咧，播出去！"
-              : "修好咧，播出去！";
-  $("note").innerHTML=`<b>${cheer}</b> 照拼音自家唸一擺看啊。`;
+  const cheer = combo>=3 ? `連續 ${combo} 段一次答對！訊號超強！`
+              : clean ? "一次答對，這段訊號修好了！"
+              : "這段訊號修好了！";
+  $("note").innerHTML=`<b>${cheer}</b> 可按「跟著唸」練習口說，或直接按「下一段」繼續。`;
   if(fixed===Q.length) setTimeout(showOver,2400);
 }
 
 $("btnWavePlay").onclick=togglePlay;
-$("spk").onclick=togglePlay;
 $("bAns").onclick=()=>{
   const q=Q[i], s=S[q.si];
   window.track && window.track("skip_question", { lesson: LESSON_NAME, question: q.w });
@@ -844,6 +888,7 @@ $("bAns").onclick=()=>{
     const b=[...tray.children].find(x=>x.dataset.s===s.sy[k]&&!x.classList.contains("used"));
     if(b) b.classList.add("used");
   });
+  syncNextSlot();
   finish();
 };
 $("bNext").onclick=()=>{ if(i<Q.length-1){ i++; build(); } };
@@ -856,7 +901,7 @@ function asrState(kind,msg){
   if(kind==="err"){ asrClear(); console.warn("[vocab-high] 客委會辨識：", msg); out.textContent=SERVICE_DOWN_MSG; return; }
   /* kind === "done" */
   const q=Q[i], sen=S[q.si];
-  if(!msg){ asrClear(); out.textContent="（無辨識著內容，再唸一擺看啊。）"; return; }
+  if(!msg){ asrClear(); out.textContent="（未辨識到內容，請再唸一次看看。）"; return; }
   const currentLang = (window.HAKKA_REALTIME_ASR?.getLanguage?.() || (function(){ try { return localStorage.getItem("speakingDemoAsrLanguage"); }catch(e){ return null; } })() || "hak");
   const isMandarin = (currentLang === "zh");
 
@@ -878,8 +923,8 @@ function asrState(kind,msg){
   });
   const miss=[];
   r.hit.forEach((h,k)=>{ if(!h) miss.push(sen.ch[k]+" "+sen.sy[k]); });
-  out.innerHTML="<b>"+r.ok+" / "+r.n+"</b> 隻音節對著咧。"
-    +(miss.length?"　無對著个："+miss.slice(0,6).join("、")+(miss.length>6?"⋯":""):"　規句攏著！")
+  out.innerHTML="<b>"+r.ok+" / "+r.n+"</b> 個音節唸對了。"
+    +(miss.length?"　待加強："+miss.slice(0,6).join("、")+(miss.length>6?"⋯":""):"　整句全部唸對！")
     +'<span class="raw">辨識結果：'+r.got+"（" + (isMandarin ? "華語模式" : "客語模式") + "）</span>";
 }
 
@@ -890,7 +935,7 @@ $("bRec").onclick=async()=>{
     const st=await navigator.mediaDevices.getUserMedia({audio:true});
     rec=new MediaRecorder(st); chunks=[];
     let useAsr=false;
-    $("asrOut").textContent="🎙️ 正在收音⋯⋯照拼音唸，撳「停止」開始辨識";
+    $("asrOut").textContent="正在收音⋯⋯請照拼音唸，按「停止錄音」開始辨識";
     if(typeof ASR_URL==="string" && ASR_URL){
       useAsr=await ASR.start(st,asrState);
     }
@@ -900,13 +945,14 @@ $("bRec").onclick=async()=>{
       setTimeout(()=>st.getTracks().forEach(t=>t.stop()), useAsr?1200:0);
       const audioBlob = new Blob(chunks,{type:"audio/webm"});
       myUrl=URL.createObjectURL(audioBlob);
-      btn.classList.remove("on"); btn.textContent="● 再唸一擺";
+      btn.classList.remove("on");
+      btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>再唸一次</span>';
       $("bMine").disabled=false;
-      $("note").textContent="唸好咧 —— 撳「聽自家个」比比看。";
+      $("note").textContent="錄音完成！可點「重聽我的錄音」或按「下一段」。";
 
       // 若 WebSocket 即時串流未連上或無結果，直接連線本機 Port 5000 進行辨識
       if (!useAsr || $("asrOut").textContent.includes("連毋著") || $("asrOut").textContent.includes("收音") || $("asrOut").textContent.includes("連線中")) {
-        $("asrOut").textContent = "⏳ 正在送出檔案辨識中⋯⋯";
+        $("asrOut").textContent = "正在傳送錄音進行辨識中⋯⋯";
         try {
           const form = new FormData();
           form.append("audio", audioBlob, "recording.webm");
@@ -937,10 +983,11 @@ $("bRec").onclick=async()=>{
         }
       }
     };
-    rec.start(); btn.classList.add("on"); btn.textContent="■ 停止";
-    $("note").textContent="錄音中⋯⋯照拼音唸，撳「停止」結束。";
+    rec.start(); btn.classList.add("on");
+    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>停止錄音</span>';
+    $("note").textContent="錄音中⋯⋯請照拼音唸，按「停止錄音」結束。";
   }catch(e){
-    $("note").textContent="麥克風用毋得 —— 毋唸乜做得繼續。"; btn.disabled=true;
+    $("note").textContent="無法開啟麥克風 —— 可直接按「下一段」繼續。"; btn.disabled=true;
   }
 };
 $("bMine").onclick=()=>{ if(!myUrl) return; if(audio) audio.pause();
@@ -971,8 +1018,8 @@ function showOver(){
   $("oClean").textContent=cleanN+" / "+Q.length;
   $("oBest").textContent=best;
   $("overSub").innerHTML = cleanN===Q.length
-    ? "十段全部一擺就著 —— 你个耳公當利！<br>今晡日个廣播，庄頭全部聽得著咧。"
-    : `十段錄音全部修好，庄頭聽得著今晡日个廣播咧。<br>賰 ${Q.length-cleanN} 段愛聽兩擺以上，下擺再試看啊。`;
+    ? "十段全部一次答對 —— 你的聽力超強！<br>今天的客庄廣播，大家都能聽得清清楚楚囉。"
+    : `十段廣播全部修復完成！<br>有 ${Q.length-cleanN} 段答錯過一次以上，歡迎再挑戰一次。`;
   $("over").classList.add("on");
   /* 到來上客繼續學：本課係來上客 5年上 第1課 */
   window.LaishangkeCTA && LaishangkeCTA.show($("lskSlot"), LSK_LESSON);

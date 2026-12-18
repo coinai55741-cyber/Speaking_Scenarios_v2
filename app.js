@@ -18,7 +18,7 @@ const scenarios = [
     artClass: "art-zoo",
     image: "./assets/zoo_chain-card.webp",
     description: "走入動物園等連鎖生活情境，體驗購票、問路、美食等連貫任務與多分支路線！",
-    href: "https://speaking-scenarios-v2.vercel.app/chain-quest-prototype/",
+    href: "./chain-quest-prototype/",
     ctaLabel: "開始闖關任務",
     flow: [
       "學習購票與問候對話。",
@@ -215,7 +215,7 @@ const participationVoteGroups = [
           { title: "課文朗誦", value: "口說詞彙卡｜課文朗誦", description: "課文短句朗讀評測，挑戰逐字對齊命中率。", image: "./assets/scenario-picture-book-reading.webp" }
         ]
       },
-      { title: "聽音辨字", value: "基礎學習｜聽音辨字", description: "聽客語原音，練習辨識與輸入。", image: "./assets/area-basic-learning2.webp" },
+      { title: "聽音辨字", value: "基礎學習｜聽音辨字", description: "聽客語原音，請使用客語鍵盤輸入客語正字。", image: "./assets/area-basic-learning2.webp" },
       { title: "口說生活短句", value: "基礎學習｜口說生活短句", description: "從問候、吃飯、上課等短句開始。", image: "./assets/area-life-situations.webp" }
     ]
   },

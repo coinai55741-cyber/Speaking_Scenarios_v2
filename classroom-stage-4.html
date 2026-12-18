@@ -10,7 +10,7 @@
 <script src="./speech-api-config.js?v=20261201"></script>
 <script src="./hakka-pinyin-match.js?v=20261116-pinyin1"></script>
 <script src="./hakka-score.js?v=20261116-score1"></script>
-<script src="/laishangke-cta.js?v=20261203-corner3"></script>
+<script src="/laishangke-cta.js?v=20261218-pill1"></script>
 <link rel="stylesheet" href="./hakka-font.css?v=20261201">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -815,23 +815,19 @@ html body .row button,html body #skip,html body #next{border-radius:999px !impor
   <p class="prog" id="prog"></p>
 
   <div class="card">
-    <span class="pill">聽示範，照這句念</span>
+    <span class="pill">聽示範音檔，跟著朗讀這句</span>
     <div class="sent" id="sent"></div>
-    <button class="listen" id="listen">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M7 2.5 4 5.2H2v5.6h2L7 13.5z"/>
-        <path d="M10 5.4a3.4 3.4 0 0 1 0 5.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M12.2 3.3a6.3 6.3 0 0 1 0 9.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
-      再聽一擺
+    <button class="listen" id="listen" style="display:inline-flex;align-items:center;gap:6px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      再聽一次
     </button>
   </div>
 
   <div class="say">
-    <p>搉一下開始，照上背該句念，念煞再搉一下送出</p>
+    <p>點擊下方「開始朗讀」，照上方課文唸出後再點一次「送出」</p>
     <span class="micwrap" id="micwrap">
       <span class="halo"></span>
-      <button class="mic" id="mic">開始講</button>
+      <button class="mic" id="mic">開始朗讀</button>
     </span>
     <div class="heard" id="heard"></div>
     <div class="judge" id="judge">
@@ -845,7 +841,7 @@ html body .row button,html body #skip,html body #next{border-radius:999px !impor
   </div>
 
   <div class="row">
-    <button id="skip">這句免</button>
+    <button id="skip">跳過這句</button>
     <button class="go" id="next">下一句 →</button>
   </div>
   <div id="lskSlot"></div>
@@ -1029,8 +1025,8 @@ function show(){
   $("sent").innerHTML = paint(q.s);
   $("heard").innerHTML = "";
   $("judge").className = "judge";
-  $("mic").disabled = false; $("mic").textContent = "開始講";
-  $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 句　（過 " + passed.size + "）";
+  $("mic").disabled = false; $("mic").textContent = "開始朗讀";
+  $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 句　（已通過 " + passed.size + "）";
   lanterns();
   renderDeveloperPanel();
   setTimeout(play, 350);
@@ -1040,8 +1036,8 @@ function done(){
   stage = "done";
   document.querySelector(".card").classList.add("end");   /* 藏掉標籤同播音鈕 */
   $("next").disabled = true;
-  $("sent").textContent = "一課念煞咧";
-  $("prog").textContent = DATA[li].g + "　過 " + passed.size + " / " + list.length + " 句";
+  $("sent").textContent = "本課朗讀完成！";
+  $("prog").textContent = DATA[li].g + "　共通過 " + passed.size + " / " + list.length + " 句";
   $("heard").innerHTML = ""; $("judge").className = "judge";
   $("mic").disabled = true;
   lanterns();
@@ -1210,7 +1206,7 @@ async function getMic(){
 function releaseMic(){
   micOn = false; clearTimeout(capTimer);
   $("mic").disabled = false;
-  $("mic").classList.remove("rec"); $("mic").textContent = "開始講";
+  $("mic").classList.remove("rec"); $("mic").textContent = "開始朗讀";
 }
 addEventListener("pagehide", () => {
   if(micStream){ micStream.getTracks().forEach(t => t.stop()); micStream = null; }
@@ -1220,7 +1216,7 @@ function onState(kind, msg){
   const h = $("heard");
   if(kind === "wait"){ h.textContent = msg || "連線中⋯⋯"; return; }
   if(kind === "rec"){
-    h.textContent = "聽等⋯⋯　念煞就搉「送出」";
+    h.textContent = "聆聽中⋯⋯唸完請點擊「送出」";
     $("mic").disabled = false;
     $("mic").classList.add("rec"); $("mic").textContent = "送出";
     clearTimeout(capTimer);
@@ -1259,26 +1255,26 @@ async function finishScore(){
     if(!r.silent){                                   /* 評分服務連毋著：統一暫停說明，毋算念毋著 */
       lockForServiceDown(); return;
     }
-    $("jtit").textContent = "無聽著聲";
+    $("jtit").textContent = "沒聽到聲音，請再唸一次";
     $("score").textContent = ""; $("bar").style.width = "0%";
     $("judge").className = "judge on part"; return;
   }
   $("bar").style.width = r.score + "%";
   $("bar").className = r.pass ? "pass" : "part";
   $("score").textContent = "";
-  $("jtit").textContent = r.pass ? (r.score >= 90 ? "全中，蓋𠢕！" : "過咧") : "還差兜仔";
+  $("jtit").textContent = r.pass ? (r.score >= 90 ? "全部念對了，非常棒！" : "通過了！") : "還差一點點，再試試看！";
   $("judge").className = "judge on " + (r.pass ? "pass" : "part");
   if(r.pass){ passed.add(at); lanterns();
-    $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 句　（過 " + passed.size + "）"; }
+    $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 句　（已通過 " + passed.size + "）"; }
 }
 async function startRec(){
   if(micOn || !list[at]) return;
   const method = scoreMethod();
   if(method === "none"){ $("heard").innerHTML = "這句目前無法評分。"; return; }
-  if(method !== "changwen" && !ASR_URL){ $("heard").innerHTML = "還吂設定辨識服務。搉下背該條算佢念著。"; return; }
+  if(method !== "changwen" && !ASR_URL){ $("heard").innerHTML = "尚未設定語音辨識服務。"; return; }
   let st;
   try{ st = await getMic(); }
-  catch(e){ $("heard").innerHTML = "開毋著麥克風。看下瀏覽器有無准。"; return; }
+  catch(e){ $("heard").innerHTML = "無法開啟麥克風，請確認瀏覽器已允許權限。"; return; }
   if(method === "changwen"){
     micOn = true;
     $("judge").className = "judge";
@@ -1325,15 +1321,15 @@ async function judge(got){
     '<span class="mk'+(a.hit[i]?" hit":"")+'">'+c+'</span>').join("");
   $("bar").style.width = Math.round(rate*100) + "%";
   $("bar").className = ok ? "pass" : "part";
-  $("score").textContent = "中 " + a.ok + " / " + a.n + " 字　" + Math.round(rate*100) + "%";
-  $("raw").textContent = heard ? "" : "無聽著聲";
-  $("jtit").textContent = ok ? (a.ok === a.n ? "全中，蓋𠢕！" : "過咧") : "還差兜仔";
+  $("score").textContent = "命中 " + a.ok + " / " + a.n + " 字　" + Math.round(rate*100) + "%";
+  $("raw").textContent = heard ? "" : "沒聽到聲音";
+  $("jtit").textContent = ok ? (a.ok === a.n ? "全部念對了，非常棒！" : "通過了！") : "還差一點點，再試試看！";
   $("judge").className = "judge on " + (ok ? "pass" : "part");
   if(ok){ passed.add(at); lanterns();
-    $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 句　（過 " + passed.size + "）"; }
+    $("prog").textContent = DATA[li].g + "　第 " + (at+1) + " / " + list.length + " 句　（已通過 " + passed.size + "）"; }
 }
 $("demo").onclick = () => { if(list[at]){ passed.add(at); lanterns();
-  $("jtit").textContent = "算過咧"; $("marks").innerHTML = "";
+  $("jtit").textContent = "算通過"; $("marks").innerHTML = "";
   $("bar").style.width = "100%"; $("bar").className = "pass";
   $("score").textContent = ""; $("raw").textContent = "（示範模式）";
   $("judge").className = "judge on pass"; } };
@@ -1342,7 +1338,7 @@ function go(n){ if(scoreSess){ scoreSess.abort(); scoreSess = null; } if(micOn){
 $("next").onclick = () => { if(!$("next").disabled) go(at + 1); };
 $("skip").onclick = () => { if($("skip").disabled) return; if(list[at]) window.track && window.track("skip_question", {lesson: DATA[li].g, question: (list[at].s || "").replace(/\[|\]/g, "")}); go(at + 1); };
 
-$("foot").textContent = ASR_URL ? "" : "（還吂設定客語語音辨識 —— 這下用示範模式）";
+$("foot").textContent = ASR_URL ? "" : "（尚未連線語音辨識服務，目前為示範模式）";
 
 /* 錄音个時節，麥克風外圈該輪光暈跈等著 */
 (function(){

@@ -5,7 +5,7 @@
   <script src="/analytics.js?v=20261202-cta4"></script>
 <script src="/answer-sfx.js?v=20261209-sfx1"></script>
   <script src="/dev-lock.js?v=20261117"></script>
-  <script src="/laishangke-cta.js?v=20261203-corner3"></script>
+  <script src="/laishangke-cta.js?v=20261218-pill1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>客字磚｜基礎第一、二階</title>
@@ -410,7 +410,7 @@
       align-items: center;
       gap: 10px;
       justify-content: center;
-      margin: 6px 0 14px;
+      margin: 28px 0 16px;
       font-size: 12.5px;
       opacity: .64;
       font-variant-numeric: tabular-nums
@@ -466,7 +466,28 @@
       font-family: inherit;
       font-weight: 700;
       font-size: 13px;
-      transition: .18s
+      transition: .18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ui-ico {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .kb-guide-note {
+      margin: 8px 2px 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--paper);
+      opacity: .72;
+      text-align: center;
     }
 
     .peekwrap {
@@ -1066,7 +1087,10 @@
       font-family: inherit;
       font-weight: 700;
       font-size: 13.5px;
-      transition: .18s
+      transition: .18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .row button:hover:not(:disabled) {
@@ -1179,28 +1203,29 @@
   <div class="wrap">
     <header>
       <h1>客 字 磚</h1>
-      <em>聽音辨字、打出正確个客語字</em>
+      <em>請使用客語鍵盤輸入客語正字</em>
     </header>
 
     <div class="tabs" id="tabs"></div>
     <p class="lsk-top" id="lskTop"></p>
-    <div class="prog"><span id="pn">1 / 10</span><span class="pbar"><i id="pi"></i></span><span id="ps">著 0</span></div>
+    <div class="prog"><span id="pn">1 / 10</span><span class="pbar"><i id="pi"></i></span><span id="ps">答對 0</span></div>
 
     <div class="q">
-      <p class="lab">聽錄音打出客語字</p>
+      <p class="lab">聽錄音輸入客語正字</p>
       <div class="word" id="qw" style="display: none;"></div>
-      <button id="play">🔊 再聽一擺</button>
+      <button id="play"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>再聽一次</span></button>
       <div class="peekwrap">
-        <button id="peek" class="peekbtn" type="button">提示（搉著毋好放）</button>
+        <button id="peek" class="peekbtn" type="button">按住看提示</button>
         <div class="peekbox" id="peekbox"><span id="peekw"></span></div>
       </div>
     </div>
 
     <div class="ask">
-      <input id="inp" type="text" maxlength="12" placeholder="打客語字" autocomplete="off">
-      <button id="kbToggleBtn" class="kb-toggle-btn" type="button" title="開啟客語懸浮鍵盤">⌨️ 客語鍵盤</button>
+      <input id="inp" type="text" maxlength="12" placeholder="輸入客語正字" autocomplete="off">
+      <button id="kbToggleBtn" class="kb-toggle-btn" type="button" title="開啟客語懸浮鍵盤"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg><span>客語鍵盤</span></button>
       <button id="send">送出</button>
     </div>
+    <p class="kb-guide-note">不會輸入客語漢字？請點「客語鍵盤」用拼音查字，或使用上方「按住看提示」。</p>
     <div class="pal" id="pal"></div>
     <p class="hintline" id="hint"></p>
 
@@ -1212,8 +1237,8 @@
     </div>
 
     <div class="row">
-      <button id="skip">這題免</button>
-      <button class="go" id="next" disabled>下一隻 →</button>
+      <button id="skip">跳過這題</button>
+      <button class="go" id="next" disabled><span>下一題</span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
     </div>
     <p class="foot" id="foot"></p>
   </div>
@@ -1295,8 +1320,8 @@
       <div class="sc" id="oS"></div>
       <p id="oP"></p>
       <div class="row">
-        <button id="oAgain">再來一擺</button>
-        <button class="go" id="oNext">下一課 →</button>
+        <button id="oAgain">再練一次</button>
+        <button class="go" id="oNext"><span>下一課</span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
       <div id="lskSlot"></div>
     </div>
@@ -1461,7 +1486,7 @@
       const q = list[at];
       if (!q) return;
       $("pn").textContent = (at + 1) + " / " + list.length;
-      $("ps").textContent = "著 " + right;
+      $("ps").textContent = "答對 " + right;
       $("pi").style.width = (at / list.length * 100) + "%";
       $("qw").textContent = q.c;          /* 題目出華語（看華語、打客語字） */
       $("peekw").textContent = q.w;       /* 客語字先囥等，搉「提示」正看得著 */
@@ -1486,7 +1511,7 @@
       const need = RARE.filter(ch => word.indexOf(ch) >= 0);
       const p = $("pal");
       if (!need.length) { p.innerHTML = ""; return; }
-      p.innerHTML = '<span>打毋出來个字：</span>' +
+      p.innerHTML = '<span>快捷難字：</span>' +
         need.map(ch => '<button type="button" data-c="' + ch + '">' + ch + '</button>').join("");
       [...p.querySelectorAll("button")].forEach(b => b.onclick = () => {
         const i = $("inp");
@@ -1502,7 +1527,7 @@
       const q = list[at];
       if (!q) return;
       const ans = clean($("inp").value);
-      if (!ans) { $("hint").innerHTML = "先打字正送得出。"; return; }
+      if (!ans) { $("hint").innerHTML = "請先輸入客語正字再送出。"; return; }
 
       // 判斷是否正確：只收客語正字（打華語釋義毋算）
       const isCorrect = (ans === clean(q.w));
@@ -1513,16 +1538,16 @@
         const i = $("inp");
         i.className = "bad"; setTimeout(() => { i.className = ""; }, 400);
         $("hint").innerHTML = tries >= 3
-          ? '<span class="bad">還係毋著。</span>細義聽音 —— 毋知得點「這題免」看答案。'
-          : '<span class="bad">同錄音講个無共。</span>再聽一擺比比看。';
+          ? '<span class="bad">還是不對喔。</span>再仔細聽一次 —— 也可以點「跳過這題」看答案。'
+          : '<span class="bad">和錄音不太一樣喔。</span>再聽一次試試看。';
         return;
       }
 
-      /* 打著咧 */
+      /* 答對了 */
       done = true; busy = true; right++;
-      $("ps").textContent = "著 " + right;
+      $("ps").textContent = "答對 " + right;
       $("inp").disabled = true; $("send").disabled = true; $("next").disabled = false;
-      $("hint").innerHTML = tries === 0 ? "✓ 一擺就打著！" : "✓ 打著咧（試 " + (tries + 1) + " 擺）";
+      $("hint").innerHTML = tries === 0 ? "一次就答對了！" : "答對了（共試了 " + (tries + 1) + " 次）";
       $("book").textContent = MT_URL ? "課本解釋：" + q.c : "";
       $("zh").textContent = MT_URL ? "翻譯中⋯⋯" : q.c;
       $("rev").classList.add("on");
@@ -1576,7 +1601,7 @@
     $("inp").onkeydown = e => { if (e.key === "Enter") submit(); };
     $("inp").addEventListener("paste", e => {
       e.preventDefault();
-      $("hint").innerHTML = "毋做得貼上 —— 愛自家打正有練著。";
+      $("hint").innerHTML = "不可直接貼上喔 —— 自己輸入才能練習拼字。";
     });
 
     /* 圖片：img/<詞>.png → .jpg → .webp，若無就讀 IMG_DATA Base64 */
@@ -1607,7 +1632,7 @@
       const q = list[at];
       window.track && window.track("skip_question", { lesson: lessonName(), question: q && q.w });
       $("inp").disabled = true; $("send").disabled = true; $("next").disabled = false;
-      $("hint").innerHTML = "這題先過。答案係「" + (q ? q.w : "") + "」。";
+      $("hint").innerHTML = "已跳過這題，正確答案是「" + (q ? q.w : "") + "」。";
       document.body.classList.add("has-reveal");
       $("book").textContent = q ? "課本解釋：" + q.c : "";
       $("rev").classList.add("on");
@@ -1623,10 +1648,10 @@
     function over() {
       $("pi").style.width = "100%";
       window.track && window.track("lesson_complete", { lesson: lessonName(), correct: right, total: list.length, score: list.length ? Math.round(right / list.length * 100) : 0 });
-      $("oT").textContent = (DATA[li].g ? DATA[li].g + "　" : "") + DATA[li].n + " 煞咧";
+      $("oT").textContent = (DATA[li].g ? DATA[li].g + "　" : "") + DATA[li].n + " 完成！";
       $("oS").textContent = right + " / " + list.length;
-      $("oP").textContent = right === list.length ? "逐隻都打著咧！"
-        : "賰个再打一擺就會熟。";
+      $("oP").textContent = right === list.length ? "全部都答對了！"
+        : "再多練習幾次就會更熟練囉。";
       const nx = li + 1 < DATA.length;
       $("oNext").style.display = nx ? "" : "none";
       $("oNext").onclick = () => { li++; start(); };

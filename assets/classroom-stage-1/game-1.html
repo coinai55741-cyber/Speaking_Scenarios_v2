@@ -28,20 +28,25 @@
   .lamp.lit .off{opacity:0}
   .lamp image{filter:drop-shadow(0 3px 5px rgba(60,40,20,.3))}
   .lamp.lit image{filter:drop-shadow(0 0 10px rgba(255,190,90,.9)) drop-shadow(0 3px 5px rgba(60,40,20,.3))}
-  .spot{cursor:pointer}
+  .spot{cursor:default;outline:none}
+  .picking .spot{cursor:pointer}
   .spot image{transition:transform .22s cubic-bezier(.3,1.4,.5,1);transform-origin:center bottom;
     filter:drop-shadow(0 6px 10px rgba(60,40,20,.28))}
-  .spot:hover image{transform:translateY(-6px) scale(1.04)}
+  .picking .spot:hover image{transform:translateY(-6px) scale(1.04)}
   #me image,#seeker image{filter:drop-shadow(0 5px 8px rgba(60,40,20,.3))}
   #hen image{filter:drop-shadow(0 4px 6px rgba(60,40,20,.28))}
+  #seeker{cursor:default}
+  .calling #seeker{cursor:pointer}
+  #hen{cursor:default;pointer-events:none}
+  .quiet-hen #hen{cursor:pointer;pointer-events:auto}
   .spot .hit{fill:transparent}
   .spot .glow{opacity:0;transition:opacity .25s}
-  .spot:hover .glow,.spot:focus-visible .glow{opacity:.5}
+  .picking .spot:hover .glow,.picking .spot:focus-visible .glow{opacity:.5}
   .spot .tag{opacity:0;transition:opacity .2s;pointer-events:none}
-  .spot:hover .tag,.spot:focus-visible .tag,.picking .spot .tag{opacity:1}
+  .picking .spot:hover .tag,.picking .spot:focus-visible .tag,.picking .spot .tag{opacity:1}
   .picking .spot .glow{opacity:.3;animation:breathe 2.4s ease-in-out infinite}
   @keyframes breathe{50%{opacity:.6}}
-  .spot:focus-visible{outline:3px solid var(--lantern);outline-offset:2px}
+  .picking .spot:focus-visible{outline:3px solid var(--lantern);outline-offset:2px}
 
   /* 燈籠收集 */
   .lamp{cursor:default}
@@ -55,7 +60,7 @@
   @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
   .lamp .bulb{transform-box:fill-box;transform-origin:center}
 
-  #callHint{animation:bob 1.3s ease-in-out infinite}
+  #callHint{animation:bob 1.25s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes bob{50%{transform:translateY(-7px)}}
 
   .say{position:absolute;left:50%;top:16px;transform:translateX(-50%);
@@ -110,7 +115,15 @@
   svg.scene .paper-overlay{pointer-events:none;mix-blend-mode:multiply;opacity:.11;}
   /* 可互動物件的微小浮動，不碰 hitbox */
   .spot .art,.fruit .art,#mozzy .art{filter:drop-shadow(0 4px 3px rgba(38,31,22,.18));}
-  .spot:hover .art{filter:drop-shadow(0 7px 5px rgba(38,31,22,.25));}
+  .picking .spot:hover .art{filter:drop-shadow(0 7px 5px rgba(38,31,22,.25));}
+  .start-tip{position:absolute;right:16px;bottom:14px;z-index:12;
+    background:rgba(255,253,246,.95);color:#203467;padding:9px 18px;border-radius:999px;
+    font-weight:700;font-size:14px;letter-spacing:.02em;box-shadow:0 8px 22px rgba(20,32,56,.22);
+    border:1.5px solid rgba(47,148,111,.45);pointer-events:none;opacity:0;transform:translateY(4px);
+    transition:opacity .25s,transform .25s}
+  .stage.prestart .start-tip{opacity:1;transform:translateY(0)}
+  button.go.nudge{animation:goNudge .55s ease}
+  @keyframes goNudge{0%,100%{transform:scale(1)}35%{transform:scale(1.1)}70%{transform:scale(.97)}}
   /* UI 也從「硬方塊」改成繪本卡片 */
   .card{border:2px solid rgba(253,251,245,.42);border-radius:22px;backdrop-filter:blur(3px);}
   .say{border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);}
@@ -132,7 +145,9 @@
   .echo-btns{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:13px 0 11px}
   .echo-btns button{border:1.5px solid rgba(32,36,43,.22);background:#fff;color:var(--ink);
     border-radius:999px;padding:8px 15px;font-family:"Noto Sans TC",sans-serif;
-    font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s}
+    font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;
+    display:inline-flex;align-items:center;gap:5px}
+  .echo-btns button svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .echo-btns button:hover:not(:disabled){background:var(--grain);border-color:var(--grain)}
   .echo-btns button:disabled{opacity:.3;cursor:default}
   .echo-btns #echoRec.recording{background:var(--lantern);border-color:var(--lantern);
@@ -154,7 +169,7 @@
 </head>
 <body>
 <div class="frame">
-  <div class="stage" id="stage">
+  <div class="stage prestart" id="stage">
     <svg class="scene" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
       <image href="/assets/classroom-stage-1/a44a523a76a0.webp" x="0" y="0" width="800" height="460" preserveAspectRatio="xMidYMid slice"/>
       <rect width="800" height="460" fill="#3A2A18" opacity="0"/>
@@ -202,17 +217,18 @@
       </g>
 
       <!-- 阿松（鬼） -->
-      <g id="seeker" transform="translate(760,0)" style="cursor:pointer">
+      <g id="seeker" transform="translate(760,0)">
         <ellipse cx="0" cy="410" rx="24" ry="7" fill="#20242B" opacity=".18"/>
         <image id="seekerImg" href="/assets/classroom-stage-1/8077ce9a4d1f.webp" x="-34" y="312" width="68" height="98" preserveAspectRatio="xMidYMax meet"/>
         <g id="callHint" opacity="0">
-          <circle cx="0" cy="288" r="15" fill="#FDFBF5"/>
-          <text x="0" y="294" text-anchor="middle" font-size="17" font-weight="700" fill="#C0392B">!</text>
+          <circle cx="0" cy="288" r="17" fill="#FDFBF5" stroke="#C0392B" stroke-width="3"/>
+          <text x="0" y="295" text-anchor="middle" font-size="19" font-weight="900" fill="#C0392B"
+                font-family="Noto Sans TC,sans-serif">!</text>
         </g>
-        <rect x="-36" y="306" width="72" height="108" fill="transparent"/>
+        <rect x="-36" y="268" width="72" height="146" fill="transparent"/>
       </g>
       <!-- 雞（誘惑） -->
-      <g id="hen" opacity="0" style="cursor:pointer">
+      <g id="hen" opacity="0">
         <ellipse cx="0" cy="398" rx="18" ry="5" fill="#20242B" opacity=".16"/>
         <image href="/assets/classroom-stage-1/9b3d0a79bd11.webp" x="-26" y="352" width="52" height="46" preserveAspectRatio="xMidYMax meet"/>
         <rect x="-28" y="350" width="56" height="52" fill="transparent"/>
@@ -222,10 +238,11 @@
     <div class="say" id="say"></div>
     <div class="card" id="card"><b id="cw"></b><span id="cc"></span></div>
     <div class="quiet" id="quiet"><p>恬　恬</p><div class="bar"><i id="qbar"></i></div></div>
+    <div class="start-tip" id="startTip">請先點擊右下角「開始」才會開始遊戲 ↘</div>
   </div>
 
   <div class="bottom">
-    <p class="hint" id="hint">聲音來自客委會「來上客」教材，請先開啟音量。</p>
+    <p class="hint" id="hint">請先點擊右下角「開始」按鈕才會開始遊戲。</p>
     <p class="count" id="count">燈籠 0 / 7</p>
     <button class="go" id="go">開始</button>
   </div>
@@ -253,11 +270,11 @@ let state="idle",mySpot=null,audio=null;
 
 
 const LAN_ON="/assets/classroom-stage-1/4e590780c165.webp", LAN_OFF="/assets/classroom-stage-1/d7f9050add90.webp";
-const LW=46, LH=71;                       // 燈籠顯示大細
+const LW=44, LH=68;                       // 燈籠顯示大細
 WORDS.forEach((w,i)=>{
   const x=112+i*96;
-  // 跈等繩仔个弧度：中央較低
-  const t=(x-28)/744, y=96+Math.sin(Math.PI*t)*30;
+  // 移至上方天空處，避免遮擋三合院屋頂與門匾
+  const t=(x-28)/744, y=6+Math.sin(Math.PI*t)*6;
   const g=document.createElementNS(NS,"g");
   g.setAttribute("class","lamp"); g.dataset.k=w.k;
   g.innerHTML=`<ellipse class="halo" cx="${x}" cy="${y+LH*0.42}" rx="30" ry="34" fill="#FFE9A8"/>
@@ -539,15 +556,15 @@ const ECHO=(()=>{
     box=document.createElement("div");
     box.className="echo";
     box.innerHTML='<div class="echo-card">'
-      +'<p class="echo-tip">跈等唸一擺</p>'
+      +'<p class="echo-tip">跟著唸一次</p>'
       +'<b class="echo-w"></b><span class="cn"></span>'
       +'<div class="echo-btns">'
-      +'<button type="button" class="echo-hear">🔈 原音</button>'
-      +'<button type="button" class="echo-rec">● 錄音</button>'
-      +'<button type="button" class="echo-mine" disabled>▶ 我个聲</button>'
+      +'<button type="button" class="echo-hear"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>聽示範</span></button>'
+      +'<button type="button" class="echo-rec">錄音</button>'
+      +'<button type="button" class="echo-mine" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>重聽錄音</span></button>'
       +'</div>'
       +'<div class="echo-stars"></div>'
-      +'<button type="button" class="echo-next" disabled>好了，續下去</button>'
+      +'<button type="button" class="echo-next" disabled>完成，繼續</button>'
       +'<p class="echo-note"></p></div>';
     (document.getElementById("stage")||document.body).appendChild(box);
     elW=box.querySelector(".echo-w");      elC=box.querySelector(".cn");
@@ -575,13 +592,13 @@ const ECHO=(()=>{
 
   function why(e){
     const n=(e&&e.name)||"Error";
-    if(n==="NotAllowedError")  return "瀏覽器毋分用麥克風（權限抑係 iframe 政策擋著）";
-    if(n==="NotFoundError")    return "尋無麥克風";
-    if(n==="NotReadableError") return "麥克風分別隻程式佔等";
-    if(n==="SecurityError")    return "毋係安全連線，瀏覽器擋著";
-    if(n==="NoMic")            return "頂高該隻「開麥克風」還吂撳";
-    if(n==="NoResponse")       return "外背个頁面無回應";
-    if(n==="NoMediaDevices"||n==="NoMediaRecorder") return "這隻瀏覽器無支援錄音";
+    if(n==="NotAllowedError")  return "瀏覽器未允許使用麥克風權限";
+    if(n==="NotFoundError")    return "找不到麥克風裝置";
+    if(n==="NotReadableError") return "麥克風正被其他程式使用中";
+    if(n==="SecurityError")    return "非安全連線，瀏覽器無法啟用麥克風";
+    if(n==="NoMic")            return "請先點擊左下角「開麥克風」按鈕";
+    if(n==="NoResponse")       return "頁面沒有回應，請再試一次";
+    if(n==="NoMediaDevices"||n==="NoMediaRecorder") return "目前瀏覽器不支援錄音功能";
     return n;
   }
 
@@ -605,24 +622,24 @@ const ECHO=(()=>{
     const ok=canRec();
     bRec.disabled=!ok;
     bNext.disabled=!!ok;
-    note.textContent = ok ? "撳「錄音」開始，再撳一擺停。"
-      : (inFrame ? "這隻視窗討毋著麥克風。撳頂高个「開麥克風」，抑係開單課檔。"
-                 : "這台機器用毋著錄音，直接續下去就好。");
+    note.textContent = ok ? "按「錄音」開始，再按一次停止。"
+      : (inFrame ? "請先點左下角「開麥克風」開啟錄音權限。"
+                 : "此裝置無法錄音，可直接繼續。");
   }
   function startedUI(){
     recording=true; t0=Date.now();
     bRec.disabled=false;
-    bRec.classList.add("recording"); bRec.textContent="■ 停 0.0秒";
-    note.textContent="唸啊 —— 唸忒撳「停」。";
+    bRec.classList.add("recording"); bRec.textContent="停止 0.0秒";
+    note.textContent="請唸出上方詞語，唸完按「停止」。";
     tickT=setInterval(()=>{ if(recording)
-      bRec.textContent="■ 停 "+((Date.now()-t0)/1000).toFixed(1)+"秒"; },100);
+      bRec.textContent="停止 "+((Date.now()-t0)/1000).toFixed(1)+"秒"; },100);
     capT=setTimeout(()=>{ if(recording){ stopRec();
-      note.textContent="錄二十秒了，自動停忒。"; } },20000);
+      note.textContent="已錄滿 20 秒，自動停止。"; } },20000);
   }
   function gotAudio(u){
     dropUrl(); url=u||null;
     finishRec();
-    note.textContent = url ? "聽看啊，像毋像？無像就再錄一擺。" : "無收著聲，再錄一擺看啊。";
+    note.textContent = url ? "聽聽看像不像？不滿意可再錄一次。" : "沒收到聲音，請再錄一次看看。";
     if(url && curW) grade(url, curW);
   }
 
@@ -685,9 +702,9 @@ const ECHO=(()=>{
   let gradeTag=null, gradeWarned=false;
   function recFailed(name){
     recording=false; asking=false; stopTick();
-    bRec.classList.remove("recording"); bRec.textContent="● 錄音"; bRec.disabled=false;
+    bRec.classList.remove("recording"); bRec.textContent="錄音"; bRec.disabled=false;
     bNext.disabled=false;
-    note.textContent="錄音用毋著："+why({name:name})+"。做得直接撳「好了，續下去」。";
+    note.textContent="錄音無法使用："+why({name:name})+"。可直接點「完成，繼續」。";
   }
   function dropUrl(){
     if(url && url.indexOf("blob:")===0){ try{ URL.revokeObjectURL(url); }catch(e){} }
@@ -702,7 +719,7 @@ const ECHO=(()=>{
     if(host && !rec){
       tellHost({echo:"rec-stop"});
       waitT=setTimeout(()=>{ if(open) recFailed("NoResponse"); },6000);
-      bRec.textContent="⋯處理中"; bRec.disabled=true;
+      bRec.textContent="處理中⋯"; bRec.disabled=true;
       return;
     }
     try{ if(rec&&rec.state==="recording") rec.stop(); else finishRec(); }
@@ -712,7 +729,7 @@ const ECHO=(()=>{
   function finishRec(){
     recording=false; stopTick();
     bRec.classList.remove("recording");
-    bRec.textContent = url ? "● 再錄一擺" : "● 錄音";
+    bRec.textContent = url ? "再錄一次" : "錄音";
     bRec.disabled=false;
     bMine.disabled=!url;
     bNext.disabled=false;
@@ -730,12 +747,12 @@ const ECHO=(()=>{
       waitT=setTimeout(()=>{ if(open) recFailed("NoResponse"); },6000);
       return;
     }
-    asking=true; bRec.disabled=true; note.textContent="等一下 —— 愛先分麥克風权限⋯⋯";
+    asking=true; bRec.disabled=true; note.textContent="請稍候 —— 需要允許麥克風權限⋯⋯";
     let s;
     try{ s=await ensure(); }
     catch(e){
       asking=false; bRec.disabled=false;
-      note.textContent="錄音用毋著："+why(e)+"。做得直接撳「好了，續下去」。";
+      note.textContent="錄音無法使用："+why(e)+"。可直接點「完成，繼續」。";
       bNext.disabled=false;
       return;
     }
@@ -744,11 +761,11 @@ const ECHO=(()=>{
     chunks=[];
     try{ rec=new MediaRecorder(s); }
     catch(e){
-      note.textContent="錄音用毋著："+why(e)+"。做得直接撳「好了，續下去」。";
+      note.textContent="錄音無法使用："+why(e)+"。可直接點「完成，繼續」。";
       bNext.disabled=false; return;
     }
     rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
-    rec.onerror=()=>{ note.textContent="錄音斷忒了，再試一擺。"; finishRec(); };
+    rec.onerror=()=>{ note.textContent="錄音中斷了，請再試一次。"; finishRec(); };
     rec.onstop=()=>{
       dropUrl();
       if(chunks.length){
@@ -756,20 +773,20 @@ const ECHO=(()=>{
         catch(e){ url=null; }
       }
       finishRec();
-      note.textContent = url ? "聽看啊，像毋像？無像就再錄一擺。"
-                             : "無收著聲，再錄一擺看啊。";
+      note.textContent = url ? "聽聽看像不像？不滿意可再錄一次。"
+                             : "沒收到聲音，請再錄一次看看。";
     };
     try{ rec.start(); }
-    catch(e){ note.textContent="錄音開毋起來："+why(e); bNext.disabled=false; return; }
+    catch(e){ note.textContent="無法開啟錄音："+why(e); bNext.disabled=false; return; }
     recording=true; t0=Date.now();
-    bRec.classList.add("recording"); bRec.textContent="■ 停 0.0秒";
-    note.textContent="唸啊 —— 唸忒撳「停」。";
+    bRec.classList.add("recording"); bRec.textContent="停止 0.0秒";
+    note.textContent="請唸出上方詞語，唸完按「停止」。";
     tickT=setInterval(()=>{
       if(!recording) return;
-      bRec.textContent="■ 停 "+((Date.now()-t0)/1000).toFixed(1)+"秒";
+      bRec.textContent="停止 "+((Date.now()-t0)/1000).toFixed(1)+"秒";
     },100);
     capT=setTimeout(()=>{ if(recording){ stopRec();
-      note.textContent="錄二十秒了，自動停忒。"; } },20000);   /* 保底：毋會卡等 */
+      note.textContent="已錄滿 20 秒，自動停止。"; } },20000);   /* 保底：毋會卡等 */
   }
 
   function close(){
@@ -798,7 +815,7 @@ const ECHO=(()=>{
     elW.textContent=w.k; elC.textContent=w.c;
     starsEl.textContent=""; starsEl.className="echo-stars"; lastInfo=null; gradeTag={};
     bMine.disabled=true; bRec.disabled=false;
-    bRec.classList.remove("recording"); bRec.textContent="● 錄音";
+    bRec.classList.remove("recording"); bRec.textContent="錄音";
     const ready = canRec();
     refresh();
     box.classList.add("on");
@@ -827,7 +844,7 @@ async function play(k,replay){
     const g=document.querySelector(`.lamp[data-k="${k}"]`);
     g.classList.add("lit","pop"); setTimeout(()=>g.classList.remove("pop"),600);
     $("count").textContent=`燈籠 ${lit.size} / 7`;
-    if(lit.size===7) $("hint").textContent="七盞全亮了。任何時候點燈籠都會再唸一擺。";
+    if(lit.size===7) $("hint").textContent="7 盞燈籠全亮了！隨時點擊燈籠都能重聽發音。";
   }
 }
 const line=(t,ms=1900)=>{say.textContent=t;say.classList.add("on");
@@ -845,17 +862,18 @@ const glide=(el,from,to,ms)=>new Promise(res=>{
 
 /* ---- 流程 ---- */
 async function start(){
+  stage.classList.remove("prestart","picking","quiet-hen");
   go.disabled=true; go.textContent="遊戲中";
   me.setAttribute("opacity","0"); hen.setAttribute("opacity","0");
   trail.setAttribute("opacity","0"); mv(seeker,760);
-  state="calling"; callHint.setAttribute("opacity","1");
+  state="calling"; stage.classList.add("calling"); callHint.setAttribute("opacity","1");
   line("阿松在該片，喊佢過來",2600);
-  $("hint").textContent="點阿松，喊佢過來一起搞。";
+  $("hint").textContent="請點擊右邊的阿松，叫他過來一起玩！";
 }
 
 seeker.addEventListener("click",async()=>{
   if(state!=="calling") return;
-  state="busy"; callHint.setAttribute("opacity","0");
+  state="busy"; stage.classList.remove("calling"); callHint.setAttribute("opacity","0");
   const p1=play("喊"); line("你：阿松——！"); await p1;
   await wait(1300);
   await glide(seeker,760,430,1100);
@@ -865,7 +883,7 @@ seeker.addEventListener("click",async()=>{
   await wait(1700);
   state="picking"; stage.classList.add("picking");
   line("點一个所在囥起來",2600);
-  $("hint").textContent="點發光的地方躲起來。想換地方就再點別的。";
+  $("hint").textContent="請點擊發光的位置躲起來；想換地方可再點其他位置。";
 });
 
 async function hide(i){
@@ -880,7 +898,7 @@ async function search(){
   state="quiet"; stage.classList.remove("picking");
   me.setAttribute("opacity",".38");
   const p5=play("恬恬"); quiet.classList.add("on"); await p5;
-  $("hint").textContent="阿松來尋了 —— 這下麼个都毋好點，恬恬等佢過。";
+  $("hint").textContent="阿松來找了！現在什麼都不要點，安靜等他走過去。";
   const total=8000,t0=performance.now();
   const henT=setTimeout(showHen,2400);
   const walk=setInterval(()=>{
@@ -902,10 +920,11 @@ async function search(){
 function showHen(){
   if(state!=="quiet") return;
   hen.setAttribute("opacity","1");
+  stage.classList.add("quiet-hen");
   let x=-40;
   const fly=setInterval(()=>{
     x+=4.4; hen.setAttribute("transform",`translate(${x},${384+Math.sin(x/28)*10})`);
-    if(x>860||state!=="quiet"){clearInterval(fly);hen.setAttribute("opacity","0");}
+    if(x>860||state!=="quiet"){clearInterval(fly);hen.setAttribute("opacity","0");stage.classList.remove("quiet-hen");}
   },28);
 }
 
@@ -922,7 +941,7 @@ async function finish(caught){
   }
   await wait(2300);
   // 跈：玩家跟在阿松後背行轉屋下
-  $("hint").textContent="看：你跈在阿松後背行。";
+  $("hint").textContent="看：你正跟在阿松後面走回去。";
   const p8=play("跈"); line("轉屋下咧，跈等阿松行。",2600); await p8;
   const sx=caught?SPOTS[mySpot]+60:400, mx=SPOTS[mySpot];
   trail.setAttribute("d",`M${mx} 400 L${sx} 400 L400 400`);
@@ -931,15 +950,24 @@ async function finish(caught){
     (async()=>{ await wait(650); await glide(me,mx,340,2000); })() ]);
   trail.setAttribute("opacity","0");
   await wait(600);
-  go.disabled=false; go.textContent="再搞一擺"; state="idle";
-  if(lit.size<7) $("hint").textContent="再搞一擺，就會收到齊全个燈籠。";
+  go.disabled=false; go.textContent="再玩一次"; state="idle";
+  if(lit.size<7) $("hint").textContent="再玩一次，就能集滿全部的燈籠囉！";
 }
 
 document.querySelectorAll(".spot").forEach(el=>{
   const i=+el.dataset.spot;
-  el.addEventListener("click",e=>{e.stopPropagation();hide(i);});
+  el.addEventListener("click",e=>{
+    if(state!=="picking") return;
+    e.stopPropagation();hide(i);
+  });
   el.addEventListener("keydown",e=>{
+    if(state!=="picking") return;
     if(e.key==="Enter"||e.key===" "){e.preventDefault();hide(i);}});
+});
+stage.addEventListener("click",e=>{
+  if(state!=="idle"||e.target.closest(".lamp.lit")) return;
+  go.classList.remove("nudge"); void go.offsetWidth; go.classList.add("nudge");
+  if(stage.classList.contains("prestart")) line("請先點擊右下角「開始」按鈕喔！",1800);
 });
 go.onclick=start;
 </script>

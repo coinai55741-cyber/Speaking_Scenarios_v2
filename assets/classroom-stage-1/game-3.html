@@ -30,7 +30,8 @@
   .lamp.pop .bulb{animation:pop .6s ease-out}
   @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 
-  #arm{cursor:grab}
+  #arm{cursor:default}
+  .armable #arm{cursor:grab}
   .lamp .on{opacity:0;transition:opacity .5s}
   .lamp.lit .on{opacity:1}
   .lamp .off{transition:opacity .5s}
@@ -116,6 +117,14 @@
   /* 可互動物件的微小浮動，不碰 hitbox */
   .spot .art,.fruit .art,#mozzy .art{filter:drop-shadow(0 4px 3px rgba(38,31,22,.18));}
   .spot:hover .art{filter:drop-shadow(0 7px 5px rgba(38,31,22,.25));}
+  .start-tip{position:absolute;right:16px;bottom:14px;z-index:12;
+    background:rgba(255,253,246,.95);color:#203467;padding:9px 18px;border-radius:999px;
+    font-weight:700;font-size:14px;letter-spacing:.02em;box-shadow:0 8px 22px rgba(20,32,56,.22);
+    border:1.5px solid rgba(47,148,111,.45);pointer-events:none;opacity:0;transform:translateY(4px);
+    transition:opacity .25s,transform .25s}
+  .stage.prestart .start-tip{opacity:1;transform:translateY(0)}
+  button.go.nudge{animation:goNudge .55s ease}
+  @keyframes goNudge{0%,100%{transform:scale(1)}35%{transform:scale(1.1)}70%{transform:scale(.97)}}
   /* UI 也從「硬方塊」改成繪本卡片 */
   .card{border:2px solid rgba(253,251,245,.42);border-radius:22px;backdrop-filter:blur(3px);}
   .say{border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);}
@@ -137,7 +146,9 @@
   .echo-btns{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:13px 0 11px}
   .echo-btns button{border:1.5px solid rgba(32,36,43,.22);background:#fff;color:var(--ink);
     border-radius:999px;padding:8px 15px;font-family:"Noto Sans TC",sans-serif;
-    font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s}
+    font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;
+    display:inline-flex;align-items:center;gap:5px}
+  .echo-btns button svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .echo-btns button:hover:not(:disabled){background:var(--grain);border-color:var(--grain)}
   .echo-btns button:disabled{opacity:.3;cursor:default}
   .echo-btns #echoRec.recording{background:var(--lantern);border-color:var(--lantern);
@@ -159,7 +170,7 @@
 </head>
 <body>
 <div class="frame">
-  <div class="stage" id="stage">
+  <div class="stage prestart" id="stage">
     <svg class="scene" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
       <image href="/assets/classroom-stage-1/0c637801277c.webp" x="0" y="0" width="800" height="460" preserveAspectRatio="xMidYMid slice"/>
       <g id="lamps"></g>
@@ -226,10 +237,11 @@
     <div class="card" id="card"><b id="cw"></b><span id="cc"></span></div>
     <div class="hold" id="hold"><p>莫　停　動</p><div class="bar"><i id="hbar"></i></div></div>
     <div class="next" id="next">▸ 點畫面繼續</div>
+    <div class="start-tip" id="startTip">請先點擊右下角「開始」才會開始遊戲 ↘</div>
   </div>
 
   <div class="bottom">
-    <p class="hint" id="hint">聲音來自客委會「來上客」教材，請先開啟音量。</p>
+    <p class="hint" id="hint">請先點擊右下角「開始」按鈕才會開始遊戲。</p>
     <p class="count" id="count">燈籠 0 / 10</p>
     <button class="go" id="go">開始</button>
   </div>
@@ -540,15 +552,15 @@ const ECHO=(()=>{
     box=document.createElement("div");
     box.className="echo";
     box.innerHTML='<div class="echo-card">'
-      +'<p class="echo-tip">跈等唸一擺</p>'
+      +'<p class="echo-tip">跟著唸一次</p>'
       +'<b class="echo-w"></b><span class="cn"></span>'
       +'<div class="echo-btns">'
-      +'<button type="button" class="echo-hear">🔈 原音</button>'
-      +'<button type="button" class="echo-rec">● 錄音</button>'
-      +'<button type="button" class="echo-mine" disabled>▶ 我个聲</button>'
+      +'<button type="button" class="echo-hear"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>聽示範</span></button>'
+      +'<button type="button" class="echo-rec">錄音</button>'
+      +'<button type="button" class="echo-mine" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>重聽錄音</span></button>'
       +'</div>'
       +'<div class="echo-stars"></div>'
-      +'<button type="button" class="echo-next" disabled>好了，續下去</button>'
+      +'<button type="button" class="echo-next" disabled>完成，繼續</button>'
       +'<p class="echo-note"></p></div>';
     (document.getElementById("stage")||document.body).appendChild(box);
     elW=box.querySelector(".echo-w");      elC=box.querySelector(".cn");
@@ -576,13 +588,13 @@ const ECHO=(()=>{
 
   function why(e){
     const n=(e&&e.name)||"Error";
-    if(n==="NotAllowedError")  return "瀏覽器毋分用麥克風（權限抑係 iframe 政策擋著）";
-    if(n==="NotFoundError")    return "尋無麥克風";
-    if(n==="NotReadableError") return "麥克風分別隻程式佔等";
-    if(n==="SecurityError")    return "毋係安全連線，瀏覽器擋著";
-    if(n==="NoMic")            return "頂高該隻「開麥克風」還吂撳";
-    if(n==="NoResponse")       return "外背个頁面無回應";
-    if(n==="NoMediaDevices"||n==="NoMediaRecorder") return "這隻瀏覽器無支援錄音";
+    if(n==="NotAllowedError")  return "瀏覽器未允許使用麥克風權限";
+    if(n==="NotFoundError")    return "找不到麥克風裝置";
+    if(n==="NotReadableError") return "麥克風正被其他程式使用中";
+    if(n==="SecurityError")    return "非安全連線，瀏覽器無法啟用麥克風";
+    if(n==="NoMic")            return "請先點擊左下角「開麥克風」按鈕";
+    if(n==="NoResponse")       return "頁面沒有回應，請再試一次";
+    if(n==="NoMediaDevices"||n==="NoMediaRecorder") return "目前瀏覽器不支援錄音功能";
     return n;
   }
 
@@ -606,24 +618,24 @@ const ECHO=(()=>{
     const ok=canRec();
     bRec.disabled=!ok;
     bNext.disabled=!!ok;
-    note.textContent = ok ? "撳「錄音」開始，再撳一擺停。"
-      : (inFrame ? "這隻視窗討毋著麥克風。撳頂高个「開麥克風」，抑係開單課檔。"
-                 : "這台機器用毋著錄音，直接續下去就好。");
+    note.textContent = ok ? "按「錄音」開始，再按一次停止。"
+      : (inFrame ? "請先點左下角「開麥克風」開啟錄音權限。"
+                 : "此裝置無法錄音，可直接繼續。");
   }
   function startedUI(){
     recording=true; t0=Date.now();
     bRec.disabled=false;
-    bRec.classList.add("recording"); bRec.textContent="■ 停 0.0秒";
-    note.textContent="唸啊 —— 唸忒撳「停」。";
+    bRec.classList.add("recording"); bRec.textContent="停止 0.0秒";
+    note.textContent="請唸出上方詞語，唸完按「停止」。";
     tickT=setInterval(()=>{ if(recording)
-      bRec.textContent="■ 停 "+((Date.now()-t0)/1000).toFixed(1)+"秒"; },100);
+      bRec.textContent="停止 "+((Date.now()-t0)/1000).toFixed(1)+"秒"; },100);
     capT=setTimeout(()=>{ if(recording){ stopRec();
-      note.textContent="錄二十秒了，自動停忒。"; } },20000);
+      note.textContent="已錄滿 20 秒，自動停止。"; } },20000);
   }
   function gotAudio(u){
     dropUrl(); url=u||null;
     finishRec();
-    note.textContent = url ? "聽看啊，像毋像？無像就再錄一擺。" : "無收著聲，再錄一擺看啊。";
+    note.textContent = url ? "聽聽看像不像？不滿意可再錄一次。" : "沒收到聲音，請再錄一次看看。";
     if(url && curW) grade(url, curW);
   }
 
@@ -686,9 +698,9 @@ const ECHO=(()=>{
   let gradeTag=null, gradeWarned=false;
   function recFailed(name){
     recording=false; asking=false; stopTick();
-    bRec.classList.remove("recording"); bRec.textContent="● 錄音"; bRec.disabled=false;
+    bRec.classList.remove("recording"); bRec.textContent="錄音"; bRec.disabled=false;
     bNext.disabled=false;
-    note.textContent="錄音用毋著："+why({name:name})+"。做得直接撳「好了，續下去」。";
+    note.textContent="錄音無法使用："+why({name:name})+"。可直接點「完成，繼續」。";
   }
   function dropUrl(){
     if(url && url.indexOf("blob:")===0){ try{ URL.revokeObjectURL(url); }catch(e){} }
@@ -703,7 +715,7 @@ const ECHO=(()=>{
     if(host && !rec){
       tellHost({echo:"rec-stop"});
       waitT=setTimeout(()=>{ if(open) recFailed("NoResponse"); },6000);
-      bRec.textContent="⋯處理中"; bRec.disabled=true;
+      bRec.textContent="處理中⋯"; bRec.disabled=true;
       return;
     }
     try{ if(rec&&rec.state==="recording") rec.stop(); else finishRec(); }
@@ -713,7 +725,7 @@ const ECHO=(()=>{
   function finishRec(){
     recording=false; stopTick();
     bRec.classList.remove("recording");
-    bRec.textContent = url ? "● 再錄一擺" : "● 錄音";
+    bRec.textContent = url ? "再錄一次" : "錄音";
     bRec.disabled=false;
     bMine.disabled=!url;
     bNext.disabled=false;
@@ -731,12 +743,12 @@ const ECHO=(()=>{
       waitT=setTimeout(()=>{ if(open) recFailed("NoResponse"); },6000);
       return;
     }
-    asking=true; bRec.disabled=true; note.textContent="等一下 —— 愛先分麥克風权限⋯⋯";
+    asking=true; bRec.disabled=true; note.textContent="請稍候 —— 需要允許麥克風權限⋯⋯";
     let s;
     try{ s=await ensure(); }
     catch(e){
       asking=false; bRec.disabled=false;
-      note.textContent="錄音用毋著："+why(e)+"。做得直接撳「好了，續下去」。";
+      note.textContent="錄音無法使用："+why(e)+"。可直接點「完成，繼續」。";
       bNext.disabled=false;
       return;
     }
@@ -745,11 +757,11 @@ const ECHO=(()=>{
     chunks=[];
     try{ rec=new MediaRecorder(s); }
     catch(e){
-      note.textContent="錄音用毋著："+why(e)+"。做得直接撳「好了，續下去」。";
+      note.textContent="錄音無法使用："+why(e)+"。可直接點「完成，繼續」。";
       bNext.disabled=false; return;
     }
     rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
-    rec.onerror=()=>{ note.textContent="錄音斷忒了，再試一擺。"; finishRec(); };
+    rec.onerror=()=>{ note.textContent="錄音中斷了，請再試一次。"; finishRec(); };
     rec.onstop=()=>{
       dropUrl();
       if(chunks.length){
@@ -757,20 +769,20 @@ const ECHO=(()=>{
         catch(e){ url=null; }
       }
       finishRec();
-      note.textContent = url ? "聽看啊，像毋像？無像就再錄一擺。"
-                             : "無收著聲，再錄一擺看啊。";
+      note.textContent = url ? "聽聽看像不像？不滿意可再錄一次。"
+                             : "沒收到聲音，請再錄一次看看。";
     };
     try{ rec.start(); }
-    catch(e){ note.textContent="錄音開毋起來："+why(e); bNext.disabled=false; return; }
+    catch(e){ note.textContent="無法開啟錄音："+why(e); bNext.disabled=false; return; }
     recording=true; t0=Date.now();
-    bRec.classList.add("recording"); bRec.textContent="■ 停 0.0秒";
-    note.textContent="唸啊 —— 唸忒撳「停」。";
+    bRec.classList.add("recording"); bRec.textContent="停止 0.0秒";
+    note.textContent="請唸出上方詞語，唸完按「停止」。";
     tickT=setInterval(()=>{
       if(!recording) return;
-      bRec.textContent="■ 停 "+((Date.now()-t0)/1000).toFixed(1)+"秒";
+      bRec.textContent="停止 "+((Date.now()-t0)/1000).toFixed(1)+"秒";
     },100);
     capT=setTimeout(()=>{ if(recording){ stopRec();
-      note.textContent="錄二十秒了，自動停忒。"; } },20000);   /* 保底：毋會卡等 */
+      note.textContent="已錄滿 20 秒，自動停止。"; } },20000);   /* 保底：毋會卡等 */
   }
 
   function close(){
@@ -799,7 +811,7 @@ const ECHO=(()=>{
     elW.textContent=w.k; elC.textContent=w.c;
     starsEl.textContent=""; starsEl.className="echo-stars"; lastInfo=null; gradeTag={};
     bMine.disabled=true; bRec.disabled=false;
-    bRec.classList.remove("recording"); bRec.textContent="● 錄音";
+    bRec.classList.remove("recording"); bRec.textContent="錄音";
     const ready = canRec();
     refresh();
     box.classList.add("on");
@@ -875,6 +887,7 @@ function face(mode){
 
 /* ---------- 流程 ---------- */
 async function start(){
+  stage.classList.remove("prestart");
   go.disabled=true; go.textContent="進行中";
   bump.setAttribute("r","0"); $("shot").setAttribute("r","0");
   show(syringe,0); show(cal,0); show(mozzy,0);
@@ -882,7 +895,7 @@ async function start(){
   stage.classList.remove("armhot");
   face("normal"); stage.classList.remove("armable","holding");
   state="story";
-  $("hint").textContent="點畫面可以加快，毋點就自動行下去。";
+  $("hint").textContent="點擊畫面可加速對話，不點也會自動繼續。";
 
   await beat(null,"今晡日來衛生所，一年生愛打預防針",3600);
   await beat("注射","醫生：等下就會同你注射",3800);
@@ -908,7 +921,7 @@ function flyIn(){
     mozzy.setAttribute("transform",`translate(${mx},${my})`);
     show(mozzy,1);
     mozzy.classList.add("grabbable");
-    $("hint").textContent="用滑鼠拖蚊仔 —— 看佢想飛去㖠位。";
+    $("hint").textContent="請拖曳畫面中的蚊子到小朋友的手臂上。";
     say.textContent="蚊仔飛入來咧！拖佢看啊"; say.classList.add("on");
 
     const nudge=setTimeout(()=>{ if(!landed)
@@ -964,7 +977,7 @@ function holdPhase(){
   state="hold";
   stage.classList.add("armable");
   hold.classList.add("on");
-  $("hint").textContent="用手指按等手㧡毋好放 —— 撐四秒鐘。";
+  $("hint").textContent="請按住小朋友的手臂不要放開，撐滿 4 秒鐘！";
   const NEED=4000; let acc=0,last=null,raf=null,down=false;
 
   const tick=now=>{
@@ -1028,11 +1041,19 @@ async function done(){
   await beat("天光日","醫生：天光日就毋會痛咧",4200);
   show(cal,0);
   $("shot").setAttribute("r","0"); $("bump").setAttribute("r","0");
-  go.disabled=false; go.textContent="再來一擺"; state="idle";
+  go.disabled=false; go.textContent="再玩一次"; state="idle";
   $("hint").textContent = lit.size===10
-    ? "十盞全亮了。任何時候點燈籠就會再唸一擺。"
-    : "再來一擺，就會收到齊全个燈籠。";
+    ? "10 盞燈籠全亮了！隨時點擊燈籠都能重聽發音。"
+    : "再玩一次，就能集滿全部的燈籠囉！";
 }
+stage.addEventListener("click",e=>{
+  if(state!=="idle"||e.target.closest(".lamp.lit")) return;
+  go.classList.remove("nudge"); void go.offsetWidth; go.classList.add("nudge");
+  if(stage.classList.contains("prestart")){
+    say.textContent="請先點擊右下角「開始」按鈕喔！"; say.classList.add("on");
+    setTimeout(()=>{ if(state==="idle") say.classList.remove("on"); },1800);
+  }
+});
 go.onclick=start;
 </script>
 </body>

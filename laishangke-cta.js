@@ -76,10 +76,21 @@
     ".lsk-cta .lsk-ico{width:38px;height:38px;font-size:18px}.lsk-cta .lsk-title{font-size:17px}" +
     ".lsk-cta .lsk-sub{font-size:12px}.lsk-cta .lsk-go{font-size:21px}}" +
     "@media(prefers-reduced-motion:reduce){.lsk-cta{transition:none}}" +
-    ".lsk-inline{display:inline-block;font-family:'Noto Sans TC',sans-serif;font-size:13px;" +
-    "color:inherit;opacity:.78;text-decoration:none;border-bottom:1px dashed currentColor;" +
-    "padding-bottom:1px;transition:opacity .18s}" +
-    ".lsk-inline:hover{opacity:1;border-bottom-style:solid}" +
+    "html body .lsk-inline{display:inline-flex;align-items:center;gap:6px;" +
+    "padding:5px 14px;border-radius:999px;border:0!important;" +
+    "background:#eef5ee;color:#246b50;" +
+    "font-family:'GenSekiGothic2TW','Noto Sans TC',sans-serif;font-size:13px;font-weight:700;" +
+    "line-height:1.35;letter-spacing:.01em;" +
+    "text-decoration:none!important;text-shadow:none!important;opacity:1!important;" +
+    "transition:background-color .16s ease,color .16s ease,transform .16s ease}" +
+    "html body .lsk-inline::before{content:'';flex:none;width:14px;height:14px;background:currentColor;" +
+    "-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E\") center/contain no-repeat;" +
+    "mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E\") center/contain no-repeat}" +
+    "html body .lsk-inline:hover{background:#dff0e2;color:#1b543e;transform:translateY(-1px);border:0!important;text-decoration:none!important}" +
+    "html body .lsk-inline.lsk-inline-related{background:#f5eed8;color:#6d5420}" +
+    "html body .lsk-inline.lsk-inline-related:hover{background:#ece1bf;color:#533f15}" +
+    "@media(max-width:600px){html body .lsk-inline{font-size:11.5px;padding:4px 11px;gap:5px}" +
+    "html body .lsk-inline::before{width:12px;height:12px}}" +
     ".lsk-corner{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:40;" +
     "padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:#1F3A5F;" +
     "font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:700;text-decoration:none;opacity:.85;transition:opacity .18s}" +
@@ -107,7 +118,7 @@
       a.rel = "noopener";
       a.setAttribute("data-placement", "end_screen");
       a.innerHTML =
-        '<span class="lsk-ico" aria-hidden="true">📖</span>' +
+        '<span class="lsk-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>' +
         '<span class="lsk-txt"><span class="lsk-kicker">想學更多客語？</span>' +
         '<span class="lsk-title">到來上客繼續學</span><span class="lsk-sub"></span></span>' +
         '<span class="lsk-go" aria-hidden="true">→</span>';
@@ -143,10 +154,13 @@
       a.setAttribute("data-placement", "lesson_header");
       container.appendChild(a);
     }
+    var isRelated = !!(o.related || (o.prefix && /^相關/.test(o.prefix)));
+    a.className = isRelated ? "lsk-inline lsk-inline-related" : "lsk-inline";
     var key = o.step + "-" + o.semester + "-" + o.no;
     a.setAttribute("data-lesson", key);
     a.href = buildUrl(o, DIALECTS[dialect]);
-    var base = (o.prefix || "這課在來上客：") + gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
+    var prefix = isRelated ? "相關：" : (o.prefix || "這課在來上客：");
+    var base = prefix + gradeLabel(o.step, o.semester) + " 第" + o.no + "課";
     a.textContent = base + " ↗";
     a.hidden = false;
     loadData().then(function (d) {
@@ -170,7 +184,7 @@
       a.rel = "noopener";
       a.setAttribute("data-placement", "end_screen");
       a.innerHTML =
-        '<span class="lsk-ico" aria-hidden="true">📖</span>' +
+        '<span class="lsk-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>' +
         '<span class="lsk-txt"><span class="lsk-kicker"></span>' +
         '<span class="lsk-title">到來上客繼續學</span><span class="lsk-sub"></span></span>' +
         '<span class="lsk-go" aria-hidden="true">→</span>';
