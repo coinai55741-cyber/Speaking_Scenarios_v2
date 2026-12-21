@@ -79,6 +79,6 @@
   }
 
   var st = document.createElement("style");
-  st.textContent = "html.has-site-shell :is(" + HIDE + "){display:none!important}";
+  st.textContent = "html.has-site-shell :is(" + HIDE + "){display:none!important}html.has-site-shell :is(" + HIDE + ")::before,html.has-site-shell :is(" + HIDE + ")::after{content:none!important}";
   document.head.appendChild(st);
 })();

@@ -84,7 +84,7 @@
   .count{font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.08em;white-space:nowrap;opacity:.9}
   button.go{background:var(--grain);color:var(--ink);border:0;border-radius:999px;
     padding:12px 30px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;font-family:"Noto Sans TC"}
-  button.go:hover{background:var(--paper)}
+  button.go:hover:not(:disabled){background:var(--paper)}
   button.go:disabled{opacity:.4;cursor:default}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -118,8 +118,8 @@
   .card{border:2px solid rgba(253,251,245,.42);border-radius:22px;backdrop-filter:blur(3px);}
   .say{border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);}
   button.go{box-shadow:0 5px 0 rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.16);transition:transform .16s,box-shadow .16s;}
-  button.go:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.12),0 13px 25px rgba(0,0,0,.18);}
-  button.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14),0 5px 12px rgba(0,0,0,.12);}
+  button.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.12),0 13px 25px rgba(0,0,0,.18);}
+  button.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14),0 5px 12px rgba(0,0,0,.12);}
 
   /* ===== 覆誦關卡 ===== */
   .echo{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;

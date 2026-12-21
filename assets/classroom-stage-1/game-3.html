@@ -95,7 +95,7 @@
   .count{font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.08em;white-space:nowrap;opacity:.9}
   button.go{background:var(--grain);color:var(--ink);border:0;border-radius:999px;
     padding:12px 30px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;font-family:"Noto Sans TC"}
-  button.go:hover{background:var(--paper)}
+  button.go:hover:not(:disabled){background:var(--paper)}
   button.go:disabled{opacity:.4;cursor:default}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -129,8 +129,8 @@
   .card{border:2px solid rgba(253,251,245,.42);border-radius:22px;backdrop-filter:blur(3px);}
   .say{border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);}
   button.go{box-shadow:0 5px 0 rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.16);transition:transform .16s,box-shadow .16s;}
-  button.go:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.12),0 13px 25px rgba(0,0,0,.18);}
-  button.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14),0 5px 12px rgba(0,0,0,.12);}
+  button.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.12),0 13px 25px rgba(0,0,0,.18);}
+  button.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14),0 5px 12px rgba(0,0,0,.12);}
 
   /* ===== 覆誦關卡 ===== */
   .echo{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
@@ -178,13 +178,13 @@
 
       <!-- 玩家 -->
       <g id="kid">
-        <ellipse cx="288" cy="420" rx="46" ry="10" fill="#20242B" opacity=".14"/>
+        <ellipse cx="300" cy="436" rx="64" ry="13" fill="#20242B" opacity=".14"/>
         <g id="eyeNormal" class="fade">
-          <image href="/assets/classroom-stage-1/a7fb91507a4e.webp" x="226" y="252" width="124" height="168" preserveAspectRatio="xMidYMax meet"/></g>
+          <image href="/assets/classroom-stage-1/a7fb91507a4e.webp" x="218" y="218" width="164" height="220" preserveAspectRatio="xMidYMax meet"/></g>
         <g id="eyeScared" class="fade" opacity="0">
-          <image href="/assets/classroom-stage-1/fcdc4149c85b.webp" x="228" y="252" width="120" height="168" preserveAspectRatio="xMidYMax meet"/></g>
+          <image href="/assets/classroom-stage-1/fcdc4149c85b.webp" x="218" y="206" width="165" height="232" preserveAspectRatio="xMidYMax meet"/></g>
         <g id="eyeHappy" class="fade" opacity="0">
-          <image href="/assets/classroom-stage-1/d4ed227252c2.webp" x="228" y="252" width="120" height="168" preserveAspectRatio="xMidYMax meet"/></g>
+          <image href="/assets/classroom-stage-1/d4ed227252c2.webp" x="218" y="206" width="165" height="232" preserveAspectRatio="xMidYMax meet"/></g>
         <path id="browL" class="fade" d="M0 0" opacity="0"/>
         <path id="browR" class="fade" d="M0 0" opacity="0"/>
         <g id="mNormal" class="fade"></g>
@@ -193,22 +193,22 @@
         <g id="sweat" class="fade" opacity="0"></g>
         <g id="blush" class="fade" opacity="0"></g>
         <g id="arm">
-          <ellipse id="armGlow" cx="286" cy="338" rx="34" ry="27" fill="#FDFBF5"/>
-          <circle id="bump" cx="280" cy="328" r="0" fill="#C0392B" opacity=".8"/>
-          <circle id="shot" cx="289" cy="334" r="0" fill="#C0392B" opacity=".8"/>
-          <rect id="armTarget" x="256" y="308" width="64" height="62"/>
+          <ellipse id="armGlow" cx="316" cy="316" rx="42" ry="34" fill="#FDFBF5"/>
+          <circle id="bump" cx="320" cy="312" r="0" fill="#C0392B" opacity=".8"/>
+          <circle id="shot" cx="326" cy="322" r="0" fill="#C0392B" opacity=".8"/>
+          <rect id="armTarget" x="268" y="280" width="94" height="74"/>
         </g>
         <g id="thumb" class="fade" opacity="0">
-          <image href="/assets/classroom-stage-1/a2a05b531e74.webp" x="196" y="268" width="52" height="54" preserveAspectRatio="xMidYMid meet"/>
+          <image href="/assets/classroom-stage-1/a2a05b531e74.webp" x="178" y="236" width="58" height="60" preserveAspectRatio="xMidYMid meet"/>
         </g>
       </g>
 
       <!-- 醫生 -->
-      <g id="doc" transform="translate(470,0)">
-        <ellipse cx="0" cy="420" rx="44" ry="10" fill="#20242B" opacity=".14"/>
-        <image href="/assets/classroom-stage-1/2f60c7d69615.webp" x="-72" y="220" width="144" height="200" preserveAspectRatio="xMidYMax meet"/>
-        <g id="syringe" class="fade" opacity="0" transform="translate(-52,262)">
-          <image href="/assets/classroom-stage-1/e5f5f96cda41.webp" x="0" y="14" width="104" height="32" transform="scale(-1,1)" preserveAspectRatio="xMidYMid meet"/>
+      <g id="doc" transform="translate(506,0)">
+        <ellipse cx="0" cy="436" rx="64" ry="13" fill="#20242B" opacity=".14"/>
+        <image href="/assets/classroom-stage-1/2f60c7d69615.webp" x="-114" y="122" width="227" height="316" preserveAspectRatio="xMidYMax meet"/>
+        <g id="syringe" class="fade" opacity="0" transform="translate(-46,282)">
+          <image href="/assets/classroom-stage-1/e5f5f96cda41.webp" x="0" y="14" width="124" height="38" transform="scale(-1,1)" preserveAspectRatio="xMidYMid meet"/>
         </g>
       </g>
 
@@ -219,8 +219,8 @@
         </g>
       </g>
 
-      <g id="cal" class="fade" opacity="0" transform="translate(470,158)">
-        <image href="/assets/classroom-stage-1/88d22c71a896.webp" x="-72" y="-58" width="144" height="116" preserveAspectRatio="xMidYMid meet"/>
+      <g id="cal" class="fade" opacity="0" transform="translate(626,196)">
+        <image href="/assets/classroom-stage-1/88d22c71a896.webp" x="-78" y="-63" width="156" height="126" preserveAspectRatio="xMidYMid meet"/>
       </g>
     
       <g class="paper-overlay" aria-hidden="true">
@@ -890,6 +890,7 @@ async function start(){
   stage.classList.remove("prestart");
   go.disabled=true; go.textContent="進行中";
   bump.setAttribute("r","0"); $("shot").setAttribute("r","0");
+  syringe.setAttribute("transform","translate(-46,282)");
   show(syringe,0); show(cal,0); show(mozzy,0);
   mozzy.classList.remove("grabbable","dragging");
   stage.classList.remove("armhot");
@@ -953,7 +954,7 @@ function flyIn(){
       window.removeEventListener("pointermove",mvE);
       window.removeEventListener("pointerup",up);
       say.classList.remove("on");
-      mozzy.setAttribute("transform","translate(392,232)");
+      mozzy.setAttribute("transform","translate(322,312)");
       bite().then(res); };
 
     mozzy.addEventListener("pointerdown",dn);
@@ -990,11 +991,11 @@ function holdPhase(){
   };
   const dn=e=>{ e.preventDefault(); if(state!=="hold") return;
     down=true; last=null; stage.classList.add("holding");
-    syringe.setAttribute("transform","translate(-30,262)");
+    syringe.setAttribute("transform","translate(-62,282)");
     if(!raf) raf=requestAnimationFrame(tick); };
   const up=()=>{ if(state!=="hold"||!down) return;
     down=false; last=null; stage.classList.remove("holding");
-    syringe.setAttribute("transform","translate(-52,262)");
+    syringe.setAttribute("transform","translate(-46,282)");
     kid.classList.add("shake"); setTimeout(()=>kid.classList.remove("shake"),440);
     acc=Math.max(0,acc-900); hbar.style.transform=`scaleX(${acc/NEED})`;
     play("停動",true); say.textContent="停動了！手㧡愛揢等"; say.classList.add("on");

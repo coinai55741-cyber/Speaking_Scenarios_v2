@@ -37,6 +37,8 @@ body {
 }
 
 [hidden] { display: none !important; }
+[hidden] ::before,
+[hidden] ::after { content: none !important; }
 
 h1,
 h2,
@@ -329,6 +331,8 @@ h1 {
 }
 
 .complete-badge[hidden] { display: none !important; }
+[hidden] ::before,
+[hidden] ::after { content: none !important; }
 
 .play-screen {
   position: relative;
@@ -851,6 +855,8 @@ h1 {
 }
 
 .result-list[hidden] { display: none !important; }
+[hidden] ::before,
+[hidden] ::after { content: none !important; }
 
 .result-list span {
   display: inline-flex;
@@ -864,7 +870,7 @@ h1 {
   font-weight: 900;
 }
 
-.result-list span::before { content: "#"; }
+.result-list span::before { content: "#" / ""; }
 
 @media (max-width: 900px) {
   .game-topbar,

@@ -1255,7 +1255,7 @@ h1 {
 .hero-bubble span {
   font-family: "GenSekiGothic2TW", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   position: absolute;
-  inset: 13px 20px 29px 12px;
+  inset: 8% 10% 24% 10%;
   display: grid;
   place-items: center;
   text-align: center;
@@ -1266,6 +1266,7 @@ h1 {
   left: 2%;
   top: 8%;
   width: 150px;
+  font-size: 17px;
   transform: rotate(-5deg);
 }
 
@@ -1277,9 +1278,9 @@ h1 {
 }
 
 .bubble-two span {
-  inset: 13px 34px 36px 18px;
-  font-size: 12px;
-  line-height: 1.22;
+  inset: 8% 10% 22% 10%;
+  font-size: 18px;
+  line-height: 1.24;
 }
 
 .area-card .area-art {

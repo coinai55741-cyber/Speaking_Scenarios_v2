@@ -2923,8 +2923,180 @@ class UIController {
 
   applyDevAccess() {
     if (!this.isDevUnlocked() && this.els.layoutShell) this.els.layoutShell.classList.remove("is-dev-open");
-    // 解鎖成功後直接打開開發者面板
-    window.addEventListener("devlock:unlocked", () => this.setDevMode(true));
+    // 已解鎖的分頁：向後端驗證環境變數與 token 後動態掛載 DEV MODE 面板
+    if (this.isDevUnlocked()) {
+      this.ensureDevDockMounted().then((mounted) => {
+        if (mounted) {
+          this.restorePersistedSettings();
+          this.render();
+          this.detectLlmService();
+        }
+      });
+    }
+    // 解鎖成功後才從後端取得並掛載開發者面板
+    window.addEventListener("devlock:unlocked", async () => {
+      const mounted = await this.ensureDevDockMounted();
+      if (mounted) {
+        this.setDevMode(true);
+        this.render();
+        this.detectLlmService();
+      }
+    });
+    // 環境變數關閉或鎖定時：立即從前端 DOM 移除開發者面板
+    window.addEventListener("devlock:locked", () => {
+      this.setDevMode(false);
+      this.unmountDevDock();
+    });
+  }
+
+  async ensureDevDockMounted() {
+    if (!this.isDevUnlocked() || !window.DevLock || typeof window.DevLock.fetchPanel !== "function") return false;
+    if (this.els.devDockSidebar && document.body.contains(this.els.devDockSidebar)) return true;
+    if (this._mountingDevDock) return this._mountingDevDock;
+
+    this._mountingDevDock = (async () => {
+      const html = await window.DevLock.fetchPanel("chain-quest");
+      if (!html || !this.els.layoutShell || !this.isDevUnlocked()) return false;
+      if (!document.getElementById("devDockSidebar")) {
+        this.els.layoutShell.insertAdjacentHTML("afterbegin", html);
+      }
+      const headerActions = document.querySelector(".header-right-actions");
+      if (headerActions && !document.getElementById("devModeToggleWrap")) {
+        headerActions.insertAdjacentHTML(
+          "beforeend",
+          '<label class="dev-mode-toggle" id="devModeToggleWrap" title="切換顯示左側內部顯示與即時比對面板" data-dev-toggle><input id="debugToggle" type="checkbox"><span class="toggle-slider"></span><span class="toggle-label">開發者模式</span></label>'
+        );
+      }
+      this.refreshDevElements();
+      this.bindDevDockEvents();
+      return Boolean(this.els.devDockSidebar);
+    })().finally(() => {
+      this._mountingDevDock = null;
+    });
+
+    return this._mountingDevDock;
+  }
+
+  unmountDevDock() {
+    const existing = document.getElementById("devDockSidebar");
+    if (existing) existing.remove();
+    const toggleWrap = document.getElementById("devModeToggleWrap");
+    if (toggleWrap) toggleWrap.remove();
+    this._devDockBound = false;
+    this.refreshDevElements();
+  }
+
+  refreshDevElements() {
+    const byId = (id) => document.getElementById(id);
+    Object.assign(this.els, {
+      debugToggle: byId("debugToggle"),
+      devModeToggleWrap: byId("devModeToggleWrap"),
+      closeDevDockBtn: byId("closeDevDockBtn"),
+      devDockSidebar: byId("devDockSidebar"),
+      devResizer: byId("devResizer"),
+      devNodeIdText: byId("devNodeIdText"),
+      devNodeTypeTag: byId("devNodeTypeTag"),
+      devTargetLocText: byId("devTargetLocText"),
+      devBranchSection: byId("devBranchSection"),
+      devBranchGrid: byId("devBranchGrid"),
+      devTargetHakka: byId("devTargetHakka"),
+      devTargetMandarin: byId("devTargetMandarin"),
+      devKeywordsList: byId("devKeywordsList"),
+      devStatusText: byId("devStatusText"),
+      devTranscriptText: byId("devTranscriptText"),
+      devSkipNextBtn: byId("devSkipNextBtn"),
+      devAutoFillSuccessBtn: byId("devAutoFillSuccessBtn"),
+      devAutoFillFailBtn: byId("devAutoFillFailBtn"),
+      devCustomInputBtn: byId("devCustomInputBtn"),
+      toggleLlmBtn: byId("toggleLlmBtn"),
+      llmViewer: byId("llmViewer"),
+      devLlmStatusTag: byId("devLlmStatusTag"),
+      toggleJsonBtn: byId("toggleJsonBtn"),
+      jsonViewer: byId("jsonViewer"),
+      pipeStep1Card: byId("pipeStep1Card"),
+      pipeAsrBadge: byId("pipeAsrBadge"),
+      pipeAsrText: byId("pipeAsrText"),
+      pipeStep2Card: byId("pipeStep2Card"),
+      pipeMtBadge: byId("pipeMtBadge"),
+      pipeMtText: byId("pipeMtText"),
+      pipeStep3Card: byId("pipeStep3Card"),
+      pipeLlmBadge: byId("pipeLlmBadge"),
+      pipeLlmResult: byId("pipeLlmResult"),
+      pipeLlmIntent: byId("pipeLlmIntent"),
+      pipeLlmScore: byId("pipeLlmScore"),
+      pipeLlmNpc: byId("pipeLlmNpc")
+    });
+  }
+
+  bindDevDockEvents() {
+    if (this._devDockBound || !this.els.devDockSidebar) return;
+    this._devDockBound = true;
+
+    if (this.els.devResizer && this.els.devDockSidebar && this.els.layoutShell) {
+      const resizer = this.els.devResizer;
+      const sidebar = this.els.devDockSidebar;
+      const layout = this.els.layoutShell;
+      let isResizing = false;
+      let startX = 0;
+      let startWidth = 0;
+
+      const onMouseDown = (e) => {
+        isResizing = true;
+        startX = e.clientX;
+        startWidth = sidebar.getBoundingClientRect().width;
+        layout.classList.add("is-resizing");
+        window.addEventListener("mousemove", onMouseMove);
+        window.addEventListener("mouseup", onMouseUp);
+        e.preventDefault();
+      };
+      const onMouseMove = (e) => {
+        if (!isResizing) return;
+        const deltaX = e.clientX - startX;
+        const newWidth = Math.max(200, Math.min(window.innerWidth * 0.65, startWidth + deltaX));
+        sidebar.style.setProperty("--dev-sidebar-width", `${newWidth}px`);
+      };
+      const onMouseUp = () => {
+        if (!isResizing) return;
+        isResizing = false;
+        layout.classList.remove("is-resizing");
+        window.removeEventListener("mousemove", onMouseMove);
+        window.removeEventListener("mouseup", onMouseUp);
+      };
+      resizer.addEventListener("mousedown", onMouseDown);
+    }
+
+    if (this.els.debugToggle) {
+      this.els.debugToggle.addEventListener("change", (e) => this.setDevMode(e.target.checked));
+    }
+    if (this.els.closeDevDockBtn) {
+      this.els.closeDevDockBtn.addEventListener("click", () => this.setDevMode(false));
+    }
+    if (this.els.devAutoFillSuccessBtn) {
+      this.els.devAutoFillSuccessBtn.addEventListener("click", () => this.handleSpeechInteraction(true));
+    }
+    if (this.els.devAutoFillFailBtn) {
+      this.els.devAutoFillFailBtn.addEventListener("click", () => this.handleSpeechInteraction(false));
+    }
+    if (this.els.devCustomInputBtn) {
+      this.els.devCustomInputBtn.addEventListener("click", () => this.handleCustomSpeechInput());
+    }
+    if (this.els.devSkipNextBtn) {
+      this.els.devSkipNextBtn.addEventListener("click", () => this.advanceToNextNode());
+    }
+    if (this.els.toggleLlmBtn && this.els.llmViewer) {
+      this.els.toggleLlmBtn.addEventListener("click", () => {
+        const isHidden = this.els.llmViewer.hidden;
+        this.els.llmViewer.hidden = !isHidden;
+        this.els.toggleLlmBtn.textContent = isHidden ? "🤖 關閉 LLM Prompt 與語意結構" : "🤖 展開本題 LLM Prompt 與語意結構";
+      });
+    }
+    if (this.els.toggleJsonBtn && this.els.jsonViewer) {
+      this.els.toggleJsonBtn.addEventListener("click", () => {
+        const isHidden = this.els.jsonViewer.hidden;
+        this.els.jsonViewer.hidden = !isHidden;
+        this.els.toggleJsonBtn.textContent = isHidden ? "📋 關閉 Live JSON 結構" : "📋 展開本題 Live JSON 結構";
+      });
+    }
   }
 
   restorePersistedSettings() {
@@ -3108,49 +3280,15 @@ class UIController {
   }
 
   bindEvents() {
-    // 1. 拖曳側邊欄
-    if (this.els.devResizer && this.els.devDockSidebar && this.els.layoutShell) {
-      const resizer = this.els.devResizer;
-      const sidebar = this.els.devDockSidebar;
-      const layout = this.els.layoutShell;
-      let isResizing = false;
-      let startX = 0;
-      let startWidth = 0;
+    // 1. 開發者側邊欄事件（若面板已掛載則綁定，否則於解鎖掛載後由 bindDevDockEvents 綁定）
+    this.bindDevDockEvents();
 
-      const onMouseDown = (e) => {
-        isResizing = true;
-        startX = e.clientX;
-        startWidth = sidebar.getBoundingClientRect().width;
-        layout.classList.add("is-resizing");
-        window.addEventListener("mousemove", onMouseMove);
-        window.addEventListener("mouseup", onMouseUp);
-        e.preventDefault();
-      };
-
-      const onMouseMove = (e) => {
-        if (!isResizing) return;
-        const deltaX = e.clientX - startX;
-        const newWidth = Math.max(200, Math.min(window.innerWidth * 0.65, startWidth + deltaX));
-        sidebar.style.setProperty("--dev-sidebar-width", `${newWidth}px`);
-      };
-
-      const onMouseUp = () => {
-        if (!isResizing) return;
-        isResizing = false;
-        layout.classList.remove("is-resizing");
-        window.removeEventListener("mousemove", onMouseMove);
-        window.removeEventListener("mouseup", onMouseUp);
-      };
-
-      resizer.addEventListener("mousedown", onMouseDown);
-    }
-
-    // 2. 開發者模式切換
+    // 2. 開發者模式頂部開關
     if (this.els.debugToggle) {
-      this.els.debugToggle.addEventListener("change", (e) => this.setDevMode(e.target.checked));
-    }
-    if (this.els.closeDevDockBtn) {
-      this.els.closeDevDockBtn.addEventListener("click", () => this.setDevMode(false));
+      this.els.debugToggle.addEventListener("change", async (e) => {
+        if (e.target.checked) await this.ensureDevDockMounted();
+        this.setDevMode(e.target.checked);
+      });
     }
 
     // 2.3 方案 C：對話歷史抽屜開關事件
@@ -3212,41 +3350,9 @@ class UIController {
       this.els.recordBtn.addEventListener("click", () => this.toggleRealRecording());
     }
 
-    // 5. 開發者快速測試
-    if (this.els.devAutoFillSuccessBtn) {
-      this.els.devAutoFillSuccessBtn.addEventListener("click", () => this.handleSpeechInteraction(true));
-    }
-    if (this.els.devAutoFillFailBtn) {
-      this.els.devAutoFillFailBtn.addEventListener("click", () => this.handleSpeechInteraction(false));
-    }
-    if (this.els.devCustomInputBtn) {
-      this.els.devCustomInputBtn.addEventListener("click", () => this.handleCustomSpeechInput());
-    }
-    if (this.els.devSkipNextBtn) {
-      this.els.devSkipNextBtn.addEventListener("click", () => this.advanceToNextNode());
-    }
-
     // 6. 前進下一關按鈕
     if (this.els.nextStepBtn) {
       this.els.nextStepBtn.addEventListener("click", () => this.advanceToNextNode());
-    }
-
-    // 7. 切換 LLM Prompt 結構檢視
-    if (this.els.toggleLlmBtn && this.els.llmViewer) {
-      this.els.toggleLlmBtn.addEventListener("click", () => {
-        const isHidden = this.els.llmViewer.hidden;
-        this.els.llmViewer.hidden = !isHidden;
-        this.els.toggleLlmBtn.textContent = isHidden ? "🤖 關閉 LLM Prompt 與語意結構" : "🤖 展開本題 LLM Prompt 與語意結構";
-      });
-    }
-
-    // 10. 切換 JSON 檢視
-    if (this.els.toggleJsonBtn && this.els.jsonViewer) {
-      this.els.toggleJsonBtn.addEventListener("click", () => {
-        const isHidden = this.els.jsonViewer.hidden;
-        this.els.jsonViewer.hidden = !isHidden;
-        this.els.toggleJsonBtn.textContent = isHidden ? "📋 關閉 Live JSON 結構" : "📋 展開本題 Live JSON 結構";
-      });
     }
 
     // 11. 結算畫面按鈕
@@ -4889,8 +4995,9 @@ class UIController {
     }
   }
 
-  // 渲染開發者側邊欄 (包含分支直接切換器)
+  // 渲染開發者側邊欄 (未解鎖或面板未掛載時完全略過，不寫入任何 DOM)
   renderDevSidebar(nodeConfig, runtimeResult) {
+    if (!this.isDevUnlocked() || !this.els.devDockSidebar) return;
     const isMandarin = this.state.speechMode === "mandarin";
     if (this.els.devNodeIdText) this.els.devNodeIdText.textContent = nodeConfig.id || this.state.currentNodeId;
     if (this.els.devNodeTypeTag) this.els.devNodeTypeTag.textContent = nodeConfig.nodeType || "主線";

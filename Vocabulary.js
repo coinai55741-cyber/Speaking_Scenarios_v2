@@ -248,7 +248,7 @@ function renderQuestionImage(question) {
   const food = findFood(question.food || question.answer);
   els.imageStage.innerHTML = food
     ? `<img src="${food.image}" alt="${food.alt}">`
-    : `<img src="./assets/lesson-1-foods-cards.jpg" alt="早餐圖卡">`;
+    : `<img src="./assets/lesson-card-1-breakfast.webp" alt="早餐圖卡">`;
 }
 
 function renderQuestion() {

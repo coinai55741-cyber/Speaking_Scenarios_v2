@@ -94,7 +94,7 @@
   button.go{background:var(--grain);color:var(--ink);border:0;border-radius:999px;
     padding:12px 30px;font-family:"Noto Sans TC";font-weight:700;font-size:15px;
     cursor:pointer;white-space:nowrap}
-  button.go:hover{background:var(--paper)}
+  button.go:hover:not(:disabled){background:var(--paper)}
   button.go:disabled{opacity:.4;cursor:default}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -128,8 +128,8 @@
   .card{border:2px solid rgba(253,251,245,.42);border-radius:22px;backdrop-filter:blur(3px);}
   .say{border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);}
   button.go{box-shadow:0 5px 0 rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.16);transition:transform .16s,box-shadow .16s;}
-  button.go:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.12),0 13px 25px rgba(0,0,0,.18);}
-  button.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14),0 5px 12px rgba(0,0,0,.12);}
+  button.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.12),0 13px 25px rgba(0,0,0,.18);}
+  button.go:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14),0 5px 12px rgba(0,0,0,.12);}
 
   /* ===== 覆誦關卡 ===== */
   .echo{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
@@ -176,34 +176,34 @@
       <!-- 七盞燈籠＝七個詞 -->
       <g id="lamps"></g>
 
-      <!-- 躲藏點 -->
-      <g class="spot" data-spot="0" tabindex="0" role="button" aria-label="水缸">
-        <ellipse class="glow" cx="120" cy="390" rx="62" ry="17" fill="#FDFBF5"/>
-        <image href="/assets/classroom-stage-1/9e602a3cac42.webp" x="62" y="278" width="116" height="112" preserveAspectRatio="xMidYMax meet"/>
-        <g class="tag"><rect x="87" y="398" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
-          <text x="120" y="413" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">水缸</text></g>
-        <rect class="hit" x="60" y="272" width="120" height="124"/>
+      <!-- 躲藏點：由左至右 1.大樹 → 2.柴堆 → 3.水缸 → 4.稻草堆 -->
+      <g class="spot" data-spot="0" tabindex="0" role="button" aria-label="大樹">
+        <ellipse class="glow" cx="134" cy="398" rx="92" ry="22" fill="#FDFBF5"/>
+        <image href="/assets/classroom-stage-1/f602d21c0f7f.webp" x="16" y="176" width="236" height="236" preserveAspectRatio="xMidYMax meet"/>
+        <g class="tag"><rect x="101" y="414" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
+          <text x="134" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">大樹</text></g>
+        <rect class="hit" x="22" y="176" width="224" height="260"/>
       </g>
-      <g class="spot" data-spot="1" tabindex="0" role="button" aria-label="大樹">
-        <ellipse class="glow" cx="311" cy="394" rx="74" ry="19" fill="#FDFBF5"/>
-        <image href="/assets/classroom-stage-1/f602d21c0f7f.webp" x="236" y="206" width="150" height="186" preserveAspectRatio="xMidYMax meet"/>
-        <g class="tag"><rect x="278" y="400" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
-          <text x="311" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">大樹</text></g>
-        <rect class="hit" x="234" y="204" width="154" height="192"/>
+      <g class="spot" data-spot="1" tabindex="0" role="button" aria-label="柴堆">
+        <ellipse class="glow" cx="316" cy="398" rx="74" ry="19" fill="#FDFBF5"/>
+        <image href="/assets/classroom-stage-1/efae2efd7b2d.webp" x="248" y="291" width="136" height="136" preserveAspectRatio="xMidYMax meet"/>
+        <g class="tag"><rect x="283" y="414" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
+          <text x="316" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">柴堆</text></g>
+        <rect class="hit" x="246" y="302" width="140" height="134"/>
       </g>
-      <g class="spot" data-spot="2" tabindex="0" role="button" aria-label="稻草堆">
-        <ellipse class="glow" cx="530" cy="394" rx="66" ry="17" fill="#FDFBF5"/>
-        <image href="/assets/classroom-stage-1/b99d7e3f6c63.webp" x="464" y="268" width="132" height="124" preserveAspectRatio="xMidYMax meet"/>
-        <g class="tag"><rect x="497" y="400" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
-          <text x="530" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">稻草堆</text></g>
-        <rect class="hit" x="462" y="266" width="136" height="130"/>
+      <g class="spot" data-spot="2" tabindex="0" role="button" aria-label="水缸">
+        <ellipse class="glow" cx="496" cy="398" rx="54" ry="16" fill="#FDFBF5"/>
+        <image href="/assets/classroom-stage-1/9e602a3cac42.webp" x="453" y="325" width="86" height="83" preserveAspectRatio="xMidYMax meet"/>
+        <g class="tag"><rect x="463" y="414" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
+          <text x="496" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">水缸</text></g>
+        <rect class="hit" x="444" y="322" width="104" height="114"/>
       </g>
-      <g class="spot" data-spot="3" tabindex="0" role="button" aria-label="柴堆">
-        <ellipse class="glow" cx="706" cy="394" rx="66" ry="16" fill="#FDFBF5"/>
-        <image href="/assets/classroom-stage-1/efae2efd7b2d.webp" x="640" y="282" width="132" height="110" preserveAspectRatio="xMidYMax meet"/>
-        <g class="tag"><rect x="673" y="400" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
-          <text x="706" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">柴堆</text></g>
-        <rect class="hit" x="638" y="280" width="136" height="116"/>
+      <g class="spot" data-spot="3" tabindex="0" role="button" aria-label="稻草堆">
+        <ellipse class="glow" cx="642" cy="398" rx="90" ry="21" fill="#FDFBF5"/>
+        <image href="/assets/classroom-stage-1/b99d7e3f6c63.webp" x="553" y="248" width="178" height="176" preserveAspectRatio="xMidYMax meet"/>
+        <g class="tag"><rect x="609" y="414" width="66" height="22" rx="11" fill="#20242B" opacity=".78"/>
+          <text x="642" y="429" text-anchor="middle" font-size="13" font-weight="700" fill="#FDFBF5" font-family="Noto Sans TC,sans-serif">稻草堆</text></g>
+        <rect class="hit" x="554" y="258" width="176" height="178"/>
       </g>
 
       <!-- 跟隨足跡 -->
@@ -212,26 +212,26 @@
 
       <!-- 玩家 -->
       <g id="me" opacity="0">
-        <ellipse cx="0" cy="410" rx="24" ry="7" fill="#20242B" opacity=".18"/>
-        <image href="/assets/classroom-stage-1/85dbf230c1f7.webp" x="-34" y="316" width="68" height="94" preserveAspectRatio="xMidYMax meet"/>
+        <ellipse cx="0" cy="424" rx="30" ry="8" fill="#20242B" opacity=".18"/>
+        <image href="/assets/classroom-stage-1/85dbf230c1f7.webp" x="-42" y="306" width="85" height="118" preserveAspectRatio="xMidYMax meet"/>
       </g>
 
       <!-- 阿松（鬼） -->
-      <g id="seeker" transform="translate(760,0)">
-        <ellipse cx="0" cy="410" rx="24" ry="7" fill="#20242B" opacity=".18"/>
-        <image id="seekerImg" href="/assets/classroom-stage-1/8077ce9a4d1f.webp" x="-34" y="312" width="68" height="98" preserveAspectRatio="xMidYMax meet"/>
+      <g id="seeker" transform="translate(752,0)">
+        <ellipse cx="0" cy="426" rx="30" ry="8" fill="#20242B" opacity=".18"/>
+        <image id="seekerImg" href="/assets/classroom-stage-1/8077ce9a4d1f.webp" x="-45" y="306" width="91" height="120" preserveAspectRatio="xMidYMax meet"/>
         <g id="callHint" opacity="0">
-          <circle cx="0" cy="288" r="17" fill="#FDFBF5" stroke="#C0392B" stroke-width="3"/>
-          <text x="0" y="295" text-anchor="middle" font-size="19" font-weight="900" fill="#C0392B"
+          <circle cx="0" cy="280" r="18" fill="#FDFBF5" stroke="#C0392B" stroke-width="3"/>
+          <text x="0" y="287" text-anchor="middle" font-size="19" font-weight="900" fill="#C0392B"
                 font-family="Noto Sans TC,sans-serif">!</text>
         </g>
-        <rect x="-36" y="268" width="72" height="146" fill="transparent"/>
+        <rect x="-46" y="260" width="92" height="170" fill="transparent"/>
       </g>
       <!-- 雞（誘惑） -->
       <g id="hen" opacity="0">
-        <ellipse cx="0" cy="398" rx="18" ry="5" fill="#20242B" opacity=".16"/>
-        <image href="/assets/classroom-stage-1/9b3d0a79bd11.webp" x="-26" y="352" width="52" height="46" preserveAspectRatio="xMidYMax meet"/>
-        <rect x="-28" y="350" width="56" height="52" fill="transparent"/>
+        <ellipse cx="0" cy="0" rx="14" ry="4" fill="#20242B" opacity=".16"/>
+        <image href="/assets/classroom-stage-1/9b3d0a79bd11.webp" x="-19" y="-36" width="38" height="36" preserveAspectRatio="xMidYMax meet"/>
+        <rect x="-26" y="-42" width="52" height="48" fill="transparent"/>
       </g>
       </svg>
 
@@ -265,7 +265,7 @@ const NS="http://www.w3.org/2000/svg";
 const $=id=>document.getElementById(id);
 const stage=$("stage"),say=$("say"),card=$("card"),quiet=$("quiet"),qbar=$("qbar");
 const seeker=$("seeker"),me=$("me"),hen=$("hen"),go=$("go"),trail=$("trail"),callHint=$("callHint");
-const SPOTS=[120,311,530,706];
+const SPOTS=[134,316,496,642];
 let state="idle",mySpot=null,audio=null;
 
 
@@ -865,7 +865,7 @@ async function start(){
   stage.classList.remove("prestart","picking","quiet-hen");
   go.disabled=true; go.textContent="遊戲中";
   me.setAttribute("opacity","0"); hen.setAttribute("opacity","0");
-  trail.setAttribute("opacity","0"); mv(seeker,760);
+  trail.setAttribute("opacity","0"); mv(seeker,752);
   state="calling"; stage.classList.add("calling"); callHint.setAttribute("opacity","1");
   line("阿松在該片，喊佢過來",2600);
   $("hint").textContent="請點擊右邊的阿松，叫他過來一起玩！";
@@ -876,7 +876,7 @@ seeker.addEventListener("click",async()=>{
   state="busy"; stage.classList.remove("calling"); callHint.setAttribute("opacity","0");
   const p1=play("喊"); line("你：阿松——！"); await p1;
   await wait(1300);
-  await glide(seeker,760,430,1100);
+  await glide(seeker,752,414,1100);
   const p2=play("搞"); line("阿松：來搞！"); await p2;
   await wait(1500);
   const p3=play("囥人尋"); line("阿松：來搞囥人尋！"); await p3;
@@ -904,7 +904,7 @@ async function search(){
   const walk=setInterval(()=>{
     const p=(performance.now()-t0)/total;
     qbar.style.transform=`scaleX(${Math.max(0,1-p)})`;
-    mv(seeker,400+Math.sin(p*Math.PI*2.2)*300);
+    mv(seeker,400+Math.sin(p*Math.PI*2.2)*290);
   },40);
   let done=false;
   const caught=()=>{done=true;};
@@ -923,7 +923,7 @@ function showHen(){
   stage.classList.add("quiet-hen");
   let x=-40;
   const fly=setInterval(()=>{
-    x+=4.4; hen.setAttribute("transform",`translate(${x},${384+Math.sin(x/28)*10})`);
+    x+=4.4; hen.setAttribute("transform",`translate(${x},${424+Math.sin(x/28)*8})`);
     if(x>860||state!=="quiet"){clearInterval(fly);hen.setAttribute("opacity","0");stage.classList.remove("quiet-hen");}
   },28);
 }
@@ -932,7 +932,7 @@ function showHen(){
 async function finish(caught){
   state="busy";
   if(caught){
-    mv(seeker,SPOTS[mySpot]+60);
+    mv(seeker,SPOTS[mySpot]+68);
     line("阿松：尋著你了！",1800); await wait(1500);
     const p6=play("仰會"); line("你：仰會恁遽就分佢尋著？",2400); await p6;
   }else{
@@ -943,8 +943,8 @@ async function finish(caught){
   // 跈：玩家跟在阿松後背行轉屋下
   $("hint").textContent="看：你正跟在阿松後面走回去。";
   const p8=play("跈"); line("轉屋下咧，跈等阿松行。",2600); await p8;
-  const sx=caught?SPOTS[mySpot]+60:400, mx=SPOTS[mySpot];
-  trail.setAttribute("d",`M${mx} 400 L${sx} 400 L400 400`);
+  const sx=caught?SPOTS[mySpot]+68:400, mx=SPOTS[mySpot];
+  trail.setAttribute("d",`M${mx} 420 L${sx} 420 L400 420`);
   trail.setAttribute("opacity",".6");
   await Promise.all([ glide(seeker,sx,400,2200),
     (async()=>{ await wait(650); await glide(me,mx,340,2000); })() ]);
