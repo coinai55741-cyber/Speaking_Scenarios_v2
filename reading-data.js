@@ -1,3 +1,5 @@
+// Illustrations: Wiehan de Jager / African Storybook Initiative, CC BY 4.0.
+// Source: https://curioclass.org/library/sw-i-like-to-read/
 window.READING_LESSON = {
   "id": "reading-1",
   "title": "𠊎中意讀書",
@@ -14,7 +16,7 @@ window.READING_LESSON = {
         3,
         4
       ],
-      "image": "https://dn9mvjhbyvvpc.cloudfront.net/self_study/reading/1/image/1.png",
+      "image": "./assets/reading/i-like-to-read/01.jpg",
       "lines": [
         "𠊎中意讀書。",
         "𠊎做得讀分麼人聽呢？",
@@ -35,7 +37,7 @@ window.READING_LESSON = {
         6,
         7
       ],
-      "image": "https://dn9mvjhbyvvpc.cloudfront.net/self_study/reading/1/image/5.png",
+      "image": "./assets/reading/i-like-to-read/05.jpg",
       "lines": [
         "阿姆同阿婆都在該無閒。",
         "𠊎做得讀分麼人聽呢？",
@@ -52,7 +54,7 @@ window.READING_LESSON = {
       "pages": [
         8
       ],
-      "image": "https://dn9mvjhbyvvpc.cloudfront.net/self_study/reading/1/image/8.png",
+      "image": "./assets/reading/i-like-to-read/08.jpg",
       "lines": [
         "𠊎做得讀分麼人聽呢？ 𠊎做得讀分你聽啊！"
       ],
