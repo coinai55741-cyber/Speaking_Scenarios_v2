@@ -23,7 +23,7 @@ node dev-server.js
 
 共用工具在 `api/_lib/`（底線開頭的資料夾不會被部署成路由）：來源檢查與 CORS、請求大小上限、逾時 fetch、客委會登入 token 快取。
 
-所有 API 只接受這些來源：`localhost`、`127.0.0.1`、`speaking-scenarios-v2.vercel.app`、`speaking-scenarios-v2-*.vercel.app` 預覽網址，以及環境變數 `ALLOWED_ORIGINS`（逗號分隔）額外列出的網域。
+所有 API 只接受這些來源：`localhost`、`127.0.0.1`、`speaking-scenarios-v2.vercel.app`、`speaking-scenarios-v2-*.vercel.app` 預覽網址、`speaking-scenarios-v3.vercel.app`（來上客客庄），以及環境變數 `ALLOWED_ORIGINS`（逗號分隔）額外列出的網域。
 
 ## AI 評審（`/api/judge`）
 

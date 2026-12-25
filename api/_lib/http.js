@@ -49,6 +49,7 @@ function isAllowedOriginValue(origin) {
   }
   if (host === "localhost" || host === "127.0.0.1") return true;
   if (host === "speaking-scenarios-v2.vercel.app") return true;
+  if (origin === "https://speaking-scenarios-v3.vercel.app") return true; // 來上客客庄（v3）共用這裡的 API
   if (/^speaking-scenarios-v2-[a-z0-9-]+\.vercel\.app$/.test(host)) return true;
   return extraAllowedOrigins().includes(origin);
 }
